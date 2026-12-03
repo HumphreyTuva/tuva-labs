@@ -5,3 +5,8 @@ create table if not exists projects(
   source text default 'github', overrides text[] default '{}', updated_at timestamptz default now());
 alter table projects enable row level security;
 create policy "public read" on projects for select using (true);
+
+-- API access (needed when "Grant API access to new tables automatically" is off)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.projects to anon, authenticated;
+grant all on public.projects to service_role;

@@ -9,7 +9,8 @@ export default function AskSheet() {
     setMsgs((m) => [...m, { r: 'u', t: text }]); setQ(''); setBusy(true);
     try {
       const r = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: text }) });
-      setMsgs((m) => [...m, { r: 'a', t: (await r.json()).a }]);
+      const j = await r.json();
+      setMsgs((m) => [...m, { r: 'a', t: j.a }]);
     } catch { setMsgs((m) => [...m, { r: 'a', t: 'Something went wrong. Please try again.' }]); }
     setBusy(false);
   }
