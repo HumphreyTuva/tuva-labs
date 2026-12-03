@@ -1,0 +1,30 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef } from 'react';
+import Icon from './Icon';
+const T = [['/', 'Home', 'home'], ['/projects', 'Projects', 'grid'], ['/services', 'Services', 'sparkles'], ['/contact', 'Contact', 'mail']];
+export default function Nav() {
+  const path = usePathname(), top = useRef(), bar = useRef();
+  const on = (h) => (h === '/' ? path === '/' : path.startsWith(h));
+  useEffect(() => {
+    const b = bar.current;
+    const pos = () => [top.current, b].forEach((n) => { const p = n?.querySelector('.pill'), a = n?.querySelector('a.on'); if (!p || !a || !a.offsetWidth) return; p.style.width = a.offsetWidth + 'px'; p.style.transform = `translateX(${a.offsetLeft}px)`; });
+    let ly = 0;
+    const sc = () => { const y = scrollY; b.classList.toggle('min', y > ly && y > 80); ly = y; pos(); };
+    const te = (e) => { if (e.target === b) pos(); };
+    const pm = (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', e.clientX - r.left + 'px'); b.style.setProperty('--my', e.clientY - r.top + 'px'); };
+    pos(); addEventListener('scroll', sc, { passive: true }); addEventListener('resize', pos); addEventListener('load', pos);
+    b.addEventListener('transitionend', te); b.addEventListener('pointermove', pm);
+    return () => { removeEventListener('scroll', sc); removeEventListener('resize', pos); removeEventListener('load', pos); b.removeEventListener('transitionend', te); b.removeEventListener('pointermove', pm); };
+  }, [path]);
+  return (<>
+    <nav className="top" ref={top}>
+      <Link className="brand" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src="/logo/tuva-labs-logo-800.png" /></Link>
+      <span className="pill" />{T.map(([h, l]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}>{l}</Link>)}
+    </nav>
+    <nav className="tabs" ref={bar}>
+      <span className="pill" />{T.map(([h, l, i]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
+    </nav>
+  </>);
+}
