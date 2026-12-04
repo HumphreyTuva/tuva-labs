@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from './Icon';
 export function Shot({ p, big }) {
   const cls = big ? 'big' : 'shot';
   return p.image_url
@@ -7,5 +8,9 @@ export function Shot({ p, big }) {
 }
 export const Tags = ({ list }) => <div className="tags">{(list || []).map((t) => <span key={t} className="tag">{t}</span>)}</div>;
 export default function ProjectCard({ p }) {
-  return <Link className="card" href={`/projects/${p.slug}`}><Shot p={p} /><div className="bd"><h3>{p.title}</h3><p>{p.description}</p><Tags list={p.languages} /></div></Link>;
+  return (<Link className="card" href={`/projects/${p.slug}`}>
+    <Shot p={p} />
+    <div className="bd"><h3>{p.title}</h3><p>{p.description}</p><Tags list={p.languages} />
+      <span className="vp">View project <Icon n="arrow" /></span></div>
+  </Link>);
 }

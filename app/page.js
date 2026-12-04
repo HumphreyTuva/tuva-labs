@@ -1,18 +1,30 @@
 import Link from 'next/link';
 import { getProjects } from '@/lib/projects';
 import ProjectCard from '@/components/ProjectCard';
+import Icon from '@/components/Icon';
 export const revalidate = 300;
 export default async function Home() {
-  const ps = (await getProjects()).slice(0, 3);
+  const all = await getProjects();
+  const ps = all.slice(0, 3);
+  const stats = [
+    ['code', all.length, 'Projects'],
+    ['zap', all.filter((p) => p.live_url).length, 'Live sites'],
+    ['layers', new Set(all.flatMap((p) => p.languages || [])).size, 'Technologies'],
+    ['globe', 'Remote', 'Open to roles'],
+  ];
   return (<div className="wrap page">
     <div className="hero">
       <div className="eyebrow"><span className="dot" />Full-stack software engineer · Nairobi</div>
-      <h1>Software that <span className="hl">businesses</span> run on.</h1>
+      <h1>Software that <span className="hl">businesses</span> run on<span className="hl">.</span></h1>
       <p className="lead">Web apps, M-Pesa integrations and business automation, built end to end and running in production.</p>
-      <div className="row"><Link className="btn p" href="/projects">See my work</Link><Link className="btn" href="/contact">Start a project</Link></div>
+      <div className="row">
+        <Link className="btn cta" href="/projects">See my work <Icon n="arrow" /></Link>
+        <Link className="btn" href="/contact">Start a project <Icon n="rocket" /></Link>
+      </div>
     </div>
-    <h2 style={{ marginTop: 56, fontSize: 30 }}>Selected work</h2>
+    <div className="sec" style={{ marginTop: 44 }}>Selected work</div>
     <div className="grid">{ps.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+    <div className="stats">{stats.map(([i, n, l]) => <div key={l}><Icon n={i} /><b>{n}</b><span>{l}</span></div>)}</div>
     <Link className="more" href="/projects">All projects →</Link>
   </div>);
 }
