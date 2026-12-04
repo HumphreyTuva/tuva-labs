@@ -1,11 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
+import { SITE } from '@/lib/config';
 const T = [['/', 'Home', 'home'], ['/projects', 'Projects', 'grid'], ['/services', 'Services', 'sparkles'], ['/contact', 'Contact', 'mail']];
 export default function Nav() {
-  const path = usePathname(), top = useRef(), bar = useRef();
+  const path = usePathname(), top = useRef(), bar = useRef(), [menu, setMenu] = useState(false);
+  useEffect(() => setMenu(false), [path]);
   const on = (h) => (h === '/' ? path === '/' : path.startsWith(h));
   useEffect(() => {
     const b = bar.current;
@@ -26,5 +28,14 @@ export default function Nav() {
     <nav className="tabs" ref={bar}>
       <span className="pill" />{T.map(([h, l, i]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
+    <button className="menu" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}><Icon n={menu ? 'x' : 'menu'} /></button>
+    <div className={'dim' + (menu ? ' o' : '')} onClick={() => setMenu(false)} />
+    <div className={'sheet' + (menu ? ' o' : '')} role="dialog" aria-hidden={!menu}>
+      <div className="grab" />
+      <div className="mlinks">
+        {T.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
+        {[[SITE.github, 'GitHub'], [SITE.linkedin, 'LinkedIn'], [`mailto:${SITE.email}`, 'Email']].map(([h, l]) => <a key={l} href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noopener">{l}</a>)}
+      </div>
+    </div>
   </>);
 }

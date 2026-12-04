@@ -1,4 +1,7 @@
 import './globals.css';
+import { Inter, JetBrains_Mono } from 'next/font/google';
+const inter = Inter({ subsets: ['latin'], variable: '--f1' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--f2' });
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import AskSheet from '@/components/AskSheet';
@@ -11,7 +14,7 @@ export const metadata = {
 };
 export const viewport = { viewportFit: 'cover', themeColor: '#0a0a0a' };
 export default function Root({ children }) {
-  return (<html lang="en"><body>
+  return (<html lang="en" className={`${inter.variable} ${mono.variable}`}><body>
     <Nav />
     <main><div className="wrap"><Link className="mlogo" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src="/logo/tuva-labs-logo-800.png" /></Link></div>{children}</main>
     <AskSheet />
