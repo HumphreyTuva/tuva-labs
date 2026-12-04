@@ -6,7 +6,7 @@ export function Shot({ p, big }) {
     ? <div className={cls} style={{ padding: 0, overflow: 'hidden' }}><img src={p.image_url} alt={`${p.title} screenshot`} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} /></div>
     : <div className={cls} style={{ fontWeight: 700, color: 'var(--mut)', fontSize: big ? 64 : 42 }}>{p.title[0]}</div>;
 }
-export const Tags = ({ list }) => <div className="tags">{(list || []).map((t) => <span key={t} className="tag">{t}</span>)}</div>;
+export const Tags = ({ list, max }) => <div className="tags">{(list || []).slice(0, max || 99).map((t) => <span key={t} className="tag">{t}</span>)}</div>;
 export default function ProjectCard({ p }) {
   return (<Link className="card" href={`/projects/${p.slug}`}>
     <Shot p={p} />

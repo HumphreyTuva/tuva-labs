@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import Icon from './Icon';
-import { Shot, Tags } from './ProjectCard';
+import { Tags } from './ProjectCard';
 export default function FeaturedCarousel({ projects }) {
   const ref = useRef(), [i, setI] = useState(0);
   const onScroll = () => {
@@ -16,8 +16,8 @@ export default function FeaturedCarousel({ projects }) {
     <div className="fc" ref={ref} onScroll={onScroll}>
       {projects.map((p) => (
         <Link key={p.slug} href={`/projects/${p.slug}`} className="fcard">
-          <Shot p={p} />
-          <div className="fi"><h3>{p.title}</h3><p>{p.description}</p><Tags list={p.languages} /><span className="vp">View project <Icon n="arrow" /></span></div>
+          <div className="fshot">{p.image_url ? <img src={p.image_url} alt={`${p.title} screenshot`} loading="lazy" /> : <span>{p.title[0]}</span>}</div>
+          <div className="fi"><h3>{p.title}</h3><p>{p.description}</p><Tags list={p.languages} max={3} /><span className="vp">View project <Icon n="arrow" /></span></div>
         </Link>
       ))}
     </div>
