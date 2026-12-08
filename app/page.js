@@ -1,34 +1,63 @@
 import Link from 'next/link';
 import { getProjects } from '@/lib/projects';
-import FeaturedCarousel from '@/components/FeaturedCarousel';
+import { SERVICES } from '@/lib/services';
+import { CtaBand } from '@/components/Sections';
+import WorkCarousel from '@/components/WorkCarousel';
 import Testimonials from '@/components/Testimonials';
 import Icon from '@/components/Icon';
 export const revalidate = 300;
 export default async function Home() {
-  const bg = { '--hero': 'url(/hero/hero.webp)', '--hero-m': 'url(/hero/hero-mobile.webp)' };
   const all = await getProjects();
   const stats = [
-    ['code', all.length, 'Projects'],
+    ['rocket', all.length, 'Projects built'],
     ['zap', all.filter((p) => p.live_url).length, 'Live sites'],
     ['layers', new Set(all.flatMap((p) => p.languages || [])).size, 'Technologies'],
-    ['globe', 'Remote', 'Open to roles'],
+    ['shield', 'End to end', 'Design to deployment'],
   ];
-  return (<div className="wrap page">
-    <div className={'hero' + (bg ? ' has-bg' : '')} style={bg || undefined}>
-      {bg && <div className="herobg" aria-hidden="true" />}
-      <div className="eyebrow"><span className="dot" />Full-stack software engineer · Nairobi</div>
-      <h1><span className="h1l">Software that</span><span className="h1l"><span className="hl">businesses</span> run on<span className="hl">.</span></span></h1>
-      <p className="lead">Build scalable web apps, M-Pesa integrations and business automation for Kenyan companies.</p>
-      <div className="row">
-        <Link className="btn cta" href="/projects">See my work <Icon n="arrow" /></Link>
-        <Link className="btn ring" href="/contact">Start a project <Icon n="rocket" /></Link>
+  return (<>
+    <section className="hero" style={{ '--hero': 'url(/graphics/hero-mobile.webp)', '--hero-d': 'url(/graphics/hero.webp)' }}>
+      <div className="wrap"><div className="in">
+        <div className="eyebrow">Software engineering · Digital solutions</div>
+        <h1>Transform Your Ideas into <span className="hl">Powerful</span> Digital Solutions.</h1>
+        <p className="lead">At Tuva Labs, we design, build and scale modern software — websites, mobile apps, desktop solutions and business automation tools that help you achieve more.</p>
+        <div className="row">
+          <Link className="btn p" href="/contact">Start a Project <Icon n="arrow" /></Link>
+          <Link className="btn o" href="/projects">View Our Work</Link>
+        </div>
+        <div className="trust"><Icon n="shield" /><span>Production-ready software<br />for businesses in Kenya and beyond</span></div>
+      </div></div>
+    </section>
+
+    <section><div className="wrap ctr">
+      <div className="eyebrow">Our services</div>
+      <h2 className="h2">Comprehensive Software Engineering Solutions</h2>
+      <p className="sub">From concept to deployment, we deliver reliable, scalable and innovative solutions tailored to your needs.</p>
+      <div className="sgrid">{SERVICES.filter((s) => s.home).map((s) => (
+        <Link key={s.t} href="/services" className="sc"><span className="ic"><Icon n={s.i} /></span><span className="tx"><b>{s.t}</b><em>{s.d}</em></span><span className="go"><Icon n="arrow" /></span></Link>
+      ))}</div>
+    </div></section>
+
+    <section><div className="wrap work">
+      <div>
+        <div className="eyebrow">Our work</div>
+        <h2 className="h2">Ideas in Action.</h2>
+        <p className="sub">Explore some of our recent projects.</p>
+        <Link className="btn d" style={{ marginTop: 18 }} href="/projects">View Our Portfolio <Icon n="arrow" /></Link>
       </div>
-    </div>
-    <div className="secline" />
-    <h2 className="sh">Selected work</h2><p className="lead sub">Real solutions. Real impact.</p>
-    <FeaturedCarousel projects={all.slice(0, 3)} />
-    <div className="stats">{stats.map(([i, n, l]) => <div key={l}><Icon n={i} /><b>{n}</b><span>{l}</span></div>)}</div>
+      <WorkCarousel projects={all.slice(0, 3)} />
+    </div></section>
+
+    <section><div className="wrap"><div className="why" style={{ '--bld': 'url(/graphics/building.webp)' }}>
+      <div>
+        <div className="eyebrow lt">Why Tuva Labs?</div>
+        <h2 className="h2">Innovation. Reliability. Impact.</h2>
+        <p>We’re more than developers — we’re your long-term technology partner.</p>
+        <Link className="more" href="/about">Learn More <Icon n="arrow" /></Link>
+      </div>
+      <div className="sts">{stats.map(([i, n, l]) => <div key={l}><Icon n={i} /><b>{n}</b><span>{l}</span></div>)}</div>
+    </div></div></section>
+
     <Testimonials />
-    <Link className="more" href="/projects">All projects →</Link>
-  </div>);
+    <CtaBand />
+  </>);
 }

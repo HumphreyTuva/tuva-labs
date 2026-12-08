@@ -1,9 +1,13 @@
-import Link from 'next/link';
+import { SERVICES } from '@/lib/services';
+import { Banner, CtaBand } from '@/components/Sections';
 import Icon from '@/components/Icon';
-export const metadata = { title: 'Services · Humphrey Tuva Ngalla' };
-const S = [['globe', 'Web applications', 'Business platforms, e-commerce, portals and websites.'], ['phone', 'Mobile apps', 'Android and cross-platform apps.'], ['monitor', 'Desktop software', 'Custom tools for business operations.'], ['sparkles', 'AI solutions', 'Assistants, smart automation and integrations.'], ['flow', 'Business automation', 'Workflows, records and reporting that run themselves.'], ['plug', 'APIs & integrations', 'Including M-Pesa Daraja payments.']];
+export const metadata = { title: 'Services · Tuva Labs' };
 export default function Services() {
-  return (<div className="wrap page"><h2>What I build</h2><p className="lead" style={{ margin: 0 }}>Six areas, one standard: simple to use and built to last.</p>
-    <div className="grid">{S.map(([i, t, d]) => <div className="svc" key={t}><div className="ic"><Icon n={i} /></div><b>{t}</b><span>{d}</span></div>)}</div>
-    <Link className="btn p" style={{ marginTop: 28 }} href="/contact">Start a project</Link></div>);
+  return (<>
+    <Banner d="/graphics/svc.webp" m="/graphics/svc-m.webp" eyebrow="Our services" title="Comprehensive Software Engineering Solutions" text="From concept to deployment, built to be simple to use and built to last." />
+    <section><div className="wrap"><div className="sgrid">{SERVICES.map((s) => (
+      <div key={s.t} className="sc"><span className="ic"><Icon n={s.i} /></span><span className="tx"><b>{s.t}</b><em>{s.d}</em></span></div>
+    ))}</div></div></section>
+    <CtaBand />
+  </>);
 }

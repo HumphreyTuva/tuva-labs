@@ -4,11 +4,13 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { SITE } from '@/lib/config';
-const T = [['/', 'Home', 'home'], ['/projects', 'Projects', 'grid'], ['/services', 'Services', 'sparkles'], ['/contact', 'Contact', 'mail']];
+const L = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Our Work'], ['/about', 'About'], ['/contact', 'Contact']];
+const T = [['/', 'Home', 'home'], ['/services', 'Services', 'sparkles'], ['/projects', 'Our Work', 'grid'], ['/contact', 'Contact', 'mail']];
+const LOGO = '/logo/tuva-labs-logo-dark-800.png';
 export default function Nav() {
   const path = usePathname(), top = useRef(), bar = useRef(), [menu, setMenu] = useState(false);
-  useEffect(() => setMenu(false), [path]);
   const on = (h) => (h === '/' ? path === '/' : path.startsWith(h));
+  useEffect(() => setMenu(false), [path]);
   useEffect(() => {
     const b = bar.current;
     const pos = () => [top.current, b].forEach((n) => { const p = n?.querySelector('.pill'), a = n?.querySelector('a.on'); if (!p || !a || !a.offsetWidth) return; p.style.width = a.offsetWidth + 'px'; p.style.transform = `translateX(${a.offsetLeft}px)`; });
@@ -22,9 +24,11 @@ export default function Nav() {
   }, [path]);
   return (<>
     <nav className="top" ref={top}>
-      <Link className="brand" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src="/logo/tuva-labs-logo-800.png" /></Link>
-      <span className="pill" />{T.map(([h, l]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}>{l}</Link>)}
+      <Link className="brand" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src={LOGO} /></Link>
+      <div className="tl"><span className="pill" />{L.map(([h, l]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}>{l}</Link>)}</div>
+      <Link className="btn d gt" href="/contact">Get in Touch <Icon n="plane" /></Link>
     </nav>
+    <Link className="mlogo" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src={LOGO} /></Link>
     <nav className="tabs" ref={bar}>
       <span className="pill" />{T.map(([h, l, i]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
@@ -33,7 +37,7 @@ export default function Nav() {
     <div className={'sheet' + (menu ? ' o' : '')} role="dialog" aria-hidden={!menu}>
       <div className="grab" />
       <div className="mlinks">
-        {T.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
+        {L.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
         {[[SITE.github, 'GitHub'], [SITE.linkedin, 'LinkedIn'], [`mailto:${SITE.email}`, 'Email']].map(([h, l]) => <a key={l} href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noopener">{l}</a>)}
       </div>
     </div>
