@@ -32,6 +32,7 @@ export default function Nav() {
     <nav className="tabs" ref={bar}>
       <span className="pill" />{T.map(([h, l, i]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
+    <div className="mobile-action"><Link className="btn d" href="/contact">Start a Project <Icon n="arrow" /></Link></div>
     <button className="menu" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}><Icon n={menu ? 'x' : 'menu'} /></button>
     <div className={'dim' + (menu ? ' o' : '')} onClick={() => setMenu(false)} />
     <div className={'sheet' + (menu ? ' o' : '')} role="dialog" aria-hidden={!menu}>
