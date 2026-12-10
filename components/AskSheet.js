@@ -1,8 +1,11 @@
 'use client';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import Icon from './Icon';
 const Q = ['What have you built?', 'Do you build mobile apps?', 'Can you integrate M-Pesa payments?', 'How do we start a project?'];
 export default function AskSheet() {
+  const path = usePathname();
   const [open, setOpen] = useState(false), [msgs, setMsgs] = useState([]), [q, setQ] = useState(''), [busy, setBusy] = useState(false);
   async function ask(text) {
     text = text.trim(); if (!text || busy) return;
@@ -15,7 +18,10 @@ export default function AskSheet() {
     setBusy(false);
   }
   return (<>
-    <button className="ask" aria-label="Ask about my work" onClick={() => setOpen(true)}><Icon n="sparkles" /></button>
+    {path === '/' ? <div className="home-actions" aria-label="Quick actions">
+      <button className="home-chat" aria-label="Open AI chat" onClick={() => setOpen(true)}><Icon n="chat" /></button>
+      <Link className="home-project" href="/contact">Start a Project <Icon n="arrow" /></Link>
+    </div> : null}
     <div className={'dim' + (open ? ' o' : '')} onClick={() => setOpen(false)} />
     <div className={'sheet' + (open ? ' o' : '')} role="dialog" aria-modal="true" aria-hidden={!open}>
       <div className="grab" /><h3>Ask about my work</h3><p>Answers come from my projects and experience.</p>
