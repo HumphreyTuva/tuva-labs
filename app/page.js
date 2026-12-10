@@ -15,7 +15,7 @@ export default async function Home() {
     ['shield', 'End to end', 'Design to deployment'],
   ];
   return (<>
-    <section className="hero" style={{ '--hero': 'url(/graphics/hero-mobile.webp)', '--hero-d': 'url(/graphics/hero.webp)' }}>
+    <section className="hero" style={{ '--hero': 'url(/hero/hero-mobile.webp)', '--hero-d': 'url(/hero/hero.webp)' }}>
       <div className="wrap"><div className="in">
         <div className="eyebrow">Software engineering · Digital solutions</div>
         <h1>Transform Your Ideas into <span className="hl">Powerful</span> Digital Solutions.</h1>
