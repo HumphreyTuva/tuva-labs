@@ -19,9 +19,10 @@ export default function AskSheet() {
   }
   return (<>
     {path === '/' ? <div className="home-actions" aria-label="Quick actions">
-      <button className="home-chat" aria-label="Open AI chat" onClick={() => setOpen(true)}><Icon n="sparkles" className="chat-desktop" /><Icon n="chat" className="chat-mobile" /></button>
+      <button className="home-chat" aria-label="Open AI chat" onClick={() => setOpen(true)}><Icon n="chat" /></button>
       <Link className="home-project" href="/contact">Start a Project <Icon n="arrow" /></Link>
     </div> : null}
+    <button className="ask" aria-label="Open AI chat" onClick={() => setOpen(true)}><Icon n="chat" /></button>
     <div className={'dim' + (open ? ' o' : '')} onClick={() => setOpen(false)} />
     <div className={'sheet' + (open ? ' o' : '')} role="dialog" aria-modal="true" aria-hidden={!open}>
       <div className="grab" /><h3>Ask about my work</h3><p>Answers come from my projects and experience.</p>
