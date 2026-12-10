@@ -92,6 +92,9 @@ a.sc:hover{transform:translateY(-3px)}
 /* cta + footer */
 .cta{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:18px;border-radius:30px;padding:clamp(22px,4vw,34px);color:#fff;background:radial-gradient(circle at 88% 15%,rgba(255,255,255,.14),transparent 50%),linear-gradient(110deg,#454545,#181818 72%);box-shadow:0 30px 60px -30px rgba(0,0,0,.48)}
 .cta .btn{min-width:176px;gap:10px;padding-inline:24px;letter-spacing:-.01em}
+.cta .btn.p{min-height:56px;background:#fff;color:#171717;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s}
+.cta .btn.p:hover{background:#f2f2f2;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.cta .btn.p:focus-visible{outline:3px solid rgba(255,255,255,.55);outline-offset:4px}
 .cta .plane{width:56px;height:56px;color:#ccc;flex:none}.cx{flex:1 1 260px}.cx h2{font-size:clamp(22px,3.6vw,30px)}.cx p{margin:6px 0 0;color:#ddd}
 .foot{background:var(--navy);color:#ddd;padding:38px 0 26px;margin-top:20px}
 .frow{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center;justify-content:space-between}
