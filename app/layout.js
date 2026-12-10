@@ -14,7 +14,7 @@ export const metadata = {
   openGraph: { title, description, images: ['/graphics/og.jpg'] },
   twitter: { card: 'summary_large_image', title, description, images: ['/graphics/og.jpg'] },
 };
-export const viewport = { viewportFit: 'cover', themeColor: '#f3f8ff' };
+export const viewport = { viewportFit: 'cover', themeColor: '#f5f5f5' };
 export default function Root({ children }) {
   return (<html lang="en" className={`${inter.variable} ${mono.variable}`}><body>
     <Nav /><main>{children}</main><Footer /><AskSheet />
