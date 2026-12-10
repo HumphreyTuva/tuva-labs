@@ -19,7 +19,7 @@ export default function AskSheet() {
   }
   return (<>
     {path === '/' ? <div className="home-actions" aria-label="Quick actions">
-      <button className="home-chat" aria-label="Open AI chat" onClick={() => setOpen(true)}><Icon n="chat" /></button>
+      <button className="home-chat" aria-label="Open AI chat" onClick={() => setOpen(true)}><Icon n="sparkles" className="chat-desktop" /><Icon n="chat" className="chat-mobile" /></button>
       <Link className="home-project" href="/contact">Start a Project <Icon n="arrow" /></Link>
     </div> : null}
     <div className={'dim' + (open ? ' o' : '')} onClick={() => setOpen(false)} />
