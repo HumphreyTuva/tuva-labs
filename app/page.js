@@ -48,7 +48,7 @@ export default async function Home() {
     </div></section>
 
     <section><div className="wrap"><div className="why" style={{ '--bld': 'url(/graphics/building.webp)' }}>
-      <div>
+      <div className="why-intro">
         <div className="eyebrow lt">Why Tuva Labs?</div>
         <h2 className="h2">Innovation. Reliability. Impact.</h2>
         <p>We’re more than developers — we’re your long-term technology partner.</p>
