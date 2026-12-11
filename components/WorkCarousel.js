@@ -6,7 +6,7 @@ export default function WorkCarousel({ projects }) {
   const ref = useRef(), [can, setCan] = useState({ l: false, r: false });
   const upd = () => { const el = ref.current; if (!el) return; setCan({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 }); };
   useEffect(() => { upd(); addEventListener('resize', upd); return () => removeEventListener('resize', upd); }, []);
-  const go = (d) => { const el = ref.current; el.scrollBy({ left: d * (el.children[0].offsetWidth + 14), behavior: 'smooth' }); };
+  const go = (d) => { const el = ref.current; el.scrollBy({ left: d * (el.children[0].offsetWidth + 12), behavior: 'smooth' }); };
   return (<div className="wrap2">
     {can.l && <button className="arr l" aria-label="Previous project" onClick={() => go(-1)}><Icon n="arrowl" /></button>}
     <div className="wc" ref={ref} onScroll={upd}>
