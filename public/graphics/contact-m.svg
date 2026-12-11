@@ -9,17 +9,4 @@
   <g fill="#dfe3e3" stroke="#f8f9f9" stroke-width="3"><circle cx="461" cy="288" r="8"/><circle cx="537" cy="447" r="10"/><circle cx="610" cy="525" r="7"/><circle cx="475" cy="567" r="7"/></g>
   <circle cx="537" cy="447" r="40" stroke="#00c2c6" stroke-opacity=".58" stroke-width="2"/><circle cx="537" cy="447" r="19" fill="#00c2c6" fill-opacity=".88"/>
   <path d="M648 250c25 35 39 77 40 124M622 222c-44-44-104-73-172-81" stroke="#f8f9f9" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
-  <defs>
-    <linearGradient id="mBase" x1="0" y1="0" x2="760" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#252a2e"/><stop offset=".5" stop-color="#555c61"/><stop offset="1" stop-color="#252b30"/></linearGradient>
-    <linearGradient id="mMetal" x1="210" y1="750" x2="760" y2="1030" gradientUnits="userSpaceOnUse"><stop stop-color="#edf0f1" stop-opacity=".68"/><stop offset=".4" stop-color="#aeb5b9" stop-opacity=".36"/><stop offset=".75" stop-color="#343a3e" stop-opacity=".9"/><stop offset="1" stop-color="#d9dfe1" stop-opacity=".44"/></linearGradient>
-    <linearGradient id="mEdge" x1="150" y1="820" x2="760" y2="970" gradientUnits="userSpaceOnUse"><stop stop-color="#00c2c6" stop-opacity=".06"/><stop offset=".4" stop-color="#00c2c6"/><stop offset="1" stop-color="#b9ffff"/></linearGradient>
-    <linearGradient id="mRing" x1="-40" y1="460" x2="370" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#00c2c6" stop-opacity=".58"/><stop offset=".52" stop-color="#e9edef" stop-opacity=".38"/><stop offset="1" stop-color="#e9edef" stop-opacity=".06"/></linearGradient>
-    <filter id="mBlur" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="16"/></filter>
-    <radialGradient id="mFog" cx="0" cy="0" r="1" gradientTransform="matrix(410 0 0 450 340 480)" gradientUnits="userSpaceOnUse"><stop stop-color="#cbd1d4" stop-opacity=".33"/><stop offset="1" stop-color="#cbd1d4" stop-opacity="0"/></radialGradient>
-  </defs>
-  <path fill="url(#mBase)" d="M0 0h760v1100H0z"/><path fill="url(#mFog)" d="M0 0h760v1100H0z"/>
-  <path d="M-70 180c225-2 340 99 351 231 11 129-66 231-221 246" stroke="url(#mRing)" stroke-width="85"/><path d="M-70 180c225-2 340 99 351 231 11 129-66 231-221 246" stroke="#00c2c6" stroke-opacity=".84" stroke-width="8" filter="url(#mBlur)"/>
-  <path d="M160 1010c150 15 259 55 382 55 75 0 140-22 218-76" stroke="#00c2c6" stroke-opacity=".88" stroke-width="9" filter="url(#mBlur)"/>
-  <path d="M147 946c152 19 267 63 397 63 72 0 139-24 216-78" stroke="url(#mMetal)" stroke-width="126"/><path d="M145 882c152 19 267 63 397 63 72 0 139-24 216-78" stroke="url(#mEdge)" stroke-width="4"/>
-  <path d="M583 870 795 162" stroke="#e9edef" stroke-opacity=".22" stroke-width="92"/><path d="M583 870 795 162" stroke="#00c2c6" stroke-opacity=".7" stroke-width="4" filter="url(#mBlur)"/>
 </svg>
