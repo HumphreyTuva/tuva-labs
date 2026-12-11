@@ -29,4 +29,18 @@
   <path d="M443 648c93-83 155-169 186-260 31-91 40-195 28-311" stroke="url(#teal)" stroke-width="54" stroke-linecap="round"/>
   <path d="M375 697c122-104 210-215 264-333 53-118 82-247 87-388" stroke="#f5f7f7" stroke-opacity=".44" stroke-width="2"/>
   <path d="M0 0h760v1100H0z" fill="url(#base)" fill-opacity=".1"/>
+  <defs>
+    <linearGradient id="mBase" x1="0" y1="0" x2="760" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#252a2e"/><stop offset=".5" stop-color="#555c61"/><stop offset="1" stop-color="#252b30"/></linearGradient>
+    <linearGradient id="mMetal" x1="280" y1="750" x2="760" y2="1040" gradientUnits="userSpaceOnUse"><stop stop-color="#edf0f1" stop-opacity=".7"/><stop offset=".4" stop-color="#aeb5b9" stop-opacity=".36"/><stop offset=".75" stop-color="#343a3e" stop-opacity=".88"/><stop offset="1" stop-color="#d9dfe1" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="mEdge" x1="210" y1="810" x2="760" y2="950" gradientUnits="userSpaceOnUse"><stop stop-color="#00c2c6" stop-opacity=".08"/><stop offset=".42" stop-color="#00c2c6"/><stop offset="1" stop-color="#b9ffff"/></linearGradient>
+    <linearGradient id="mLoop" x1="420" y1="90" x2="700" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f7f7" stop-opacity=".12"/><stop offset=".75" stop-color="#e6ebed" stop-opacity=".48"/><stop offset="1" stop-color="#00c2c6" stop-opacity=".65"/></linearGradient>
+    <filter id="mBlur" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="15"/></filter>
+    <radialGradient id="mFog" cx="0" cy="0" r="1" gradientTransform="matrix(410 0 0 450 340 480)" gradientUnits="userSpaceOnUse"><stop stop-color="#cbd1d4" stop-opacity=".34"/><stop offset="1" stop-color="#cbd1d4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#mBase)" d="M0 0h760v1100H0z"/><path fill="url(#mFog)" d="M0 0h760v1100H0z"/>
+  <path d="M250 990c160 25 255 67 371 66 79 0 147-26 224-81" stroke="#00c2c6" stroke-opacity=".9" stroke-width="9" filter="url(#mBlur)"/>
+  <path d="M240 938c164 23 268 68 388 68 77 0 148-27 226-83" stroke="url(#mMetal)" stroke-width="132"/>
+  <path d="M237 872c164 23 268 68 388 68 77 0 148-27 226-83" stroke="url(#mEdge)" stroke-width="4"/>
+  <path d="M442-75c55 113 116 178 207 181h56c48 1 83-33 104-88" stroke="#e6ebed" stroke-opacity=".26" stroke-width="86" stroke-linecap="round"/>
+  <path d="M442-75c55 113 116 178 207 181h56c48 1 83-33 104-88" stroke="url(#mLoop)" stroke-width="4" stroke-linecap="round"/>
 </svg>

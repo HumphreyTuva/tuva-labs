@@ -11,4 +11,17 @@
   <path d="M315 742V428c0-213 103-353 261-353s261 140 261 353v314" stroke="#f3f5f5" stroke-opacity=".34" stroke-width="2"/>
   <path d="M253 673c110-74 213-151 310-229 97-78 188-172 273-284" stroke="#f6f8f8" stroke-opacity=".3" stroke-width="2"/>
   <circle cx="576" cy="310" r="8" fill="#00c2c6"/><circle cx="576" cy="310" r="20" stroke="#00c2c6" stroke-opacity=".52"/>
+  <defs>
+    <linearGradient id="mBase" x1="0" y1="0" x2="760" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#252a2e"/><stop offset=".5" stop-color="#555c61"/><stop offset="1" stop-color="#252b30"/></linearGradient>
+    <linearGradient id="mMetal" x1="220" y1="750" x2="760" y2="1030" gradientUnits="userSpaceOnUse"><stop stop-color="#edf0f1" stop-opacity=".68"/><stop offset=".4" stop-color="#aeb5b9" stop-opacity=".36"/><stop offset=".75" stop-color="#343a3e" stop-opacity=".9"/><stop offset="1" stop-color="#d9dfe1" stop-opacity=".44"/></linearGradient>
+    <linearGradient id="mEdge" x1="150" y1="820" x2="760" y2="970" gradientUnits="userSpaceOnUse"><stop stop-color="#00c2c6" stop-opacity=".05"/><stop offset=".4" stop-color="#00c2c6"/><stop offset="1" stop-color="#b9ffff"/></linearGradient>
+    <linearGradient id="mLoop" x1="400" y1="90" x2="710" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f7f7" stop-opacity=".08"/><stop offset=".62" stop-color="#e6ebed" stop-opacity=".44"/><stop offset="1" stop-color="#00c2c6" stop-opacity=".68"/></linearGradient>
+    <filter id="mBlur" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="15"/></filter>
+    <radialGradient id="mFog" cx="0" cy="0" r="1" gradientTransform="matrix(410 0 0 450 340 480)" gradientUnits="userSpaceOnUse"><stop stop-color="#cbd1d4" stop-opacity=".34"/><stop offset="1" stop-color="#cbd1d4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#mBase)" d="M0 0h760v1100H0z"/><path fill="url(#mFog)" d="M0 0h760v1100H0z"/>
+  <path d="M160 1000c156 22 261 59 384 59 78 0 143-24 220-77" stroke="#00c2c6" stroke-opacity=".88" stroke-width="9" filter="url(#mBlur)"/>
+  <path d="M145 936c156 22 261 59 384 59 78 0 143-24 220-77" stroke="url(#mMetal)" stroke-width="130"/><path d="M143 871c156 22 261 59 384 59 78 0 143-24 220-77" stroke="url(#mEdge)" stroke-width="4"/>
+  <path d="M433-80c56 125 118 192 211 195h58c41 0 75-32 102-90" stroke="#e6ebed" stroke-opacity=".25" stroke-width="88" stroke-linecap="round"/><path d="M433-80c56 125 118 192 211 195h58c41 0 75-32 102-90" stroke="url(#mLoop)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M525 885 787 155" stroke="#e8edef" stroke-opacity=".12" stroke-width="86"/>
 </svg>

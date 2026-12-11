@@ -14,4 +14,18 @@
     <path d="M310 524h105m-105-30h82m91-120h112m-112 30h72" stroke="#fff" stroke-opacity=".58" stroke-width="8" stroke-linecap="round"/><path d="M485 526h48" stroke="#00c2c6" stroke-width="8" stroke-linecap="round"/>
   </g>
   <path d="M198 720c152-94 305-237 455-431" stroke="#fff" stroke-opacity=".37" stroke-width="2"/><path d="M285 773c135-119 260-252 375-400" stroke="url(#edge)" stroke-opacity=".58" stroke-width="3"/>
+  <defs>
+    <linearGradient id="mBase" x1="0" y1="0" x2="760" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#252a2e"/><stop offset=".5" stop-color="#555c61"/><stop offset="1" stop-color="#252b30"/></linearGradient>
+    <linearGradient id="mMetal" x1="220" y1="750" x2="770" y2="1030" gradientUnits="userSpaceOnUse"><stop stop-color="#edf0f1" stop-opacity=".7"/><stop offset=".4" stop-color="#aeb5b9" stop-opacity=".36"/><stop offset=".75" stop-color="#343a3e" stop-opacity=".88"/><stop offset="1" stop-color="#d9dfe1" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="mEdge" x1="200" y1="820" x2="760" y2="960" gradientUnits="userSpaceOnUse"><stop stop-color="#00c2c6" stop-opacity=".08"/><stop offset=".42" stop-color="#00c2c6"/><stop offset="1" stop-color="#b9ffff"/></linearGradient>
+    <linearGradient id="mDiagonal" x1="470" y1="1030" x2="700" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#d5dbdd" stop-opacity=".12"/><stop offset=".65" stop-color="#f3f5f6" stop-opacity=".54"/><stop offset="1" stop-color="#aab2b6" stop-opacity=".1"/></linearGradient>
+    <filter id="mBlur" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="16"/></filter>
+    <radialGradient id="mFog" cx="0" cy="0" r="1" gradientTransform="matrix(420 0 0 450 340 480)" gradientUnits="userSpaceOnUse"><stop stop-color="#cbd1d4" stop-opacity=".34"/><stop offset="1" stop-color="#cbd1d4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#mBase)" d="M0 0h760v1100H0z"/><path fill="url(#mFog)" d="M0 0h760v1100H0z"/>
+  <path d="M210 1010c157-15 257 49 390 55 51 2 104-14 160-50" stroke="#00c2c6" stroke-opacity=".9" stroke-width="10" filter="url(#mBlur)"/>
+  <path d="M190 942c160-9 267 55 406 58 57 1 108-17 163-53" stroke="url(#mMetal)" stroke-width="128"/>
+  <path d="M185 878c160-9 267 55 406 58 57 1 108-17 163-53" stroke="url(#mEdge)" stroke-width="4"/>
+  <path d="M520 1030 790 75" stroke="url(#mDiagonal)" stroke-width="110"/><path d="M520 1030 790 75" stroke="#00c2c6" stroke-opacity=".76" stroke-width="5" filter="url(#mBlur)"/>
+  <g fill="#00c2c6" fill-opacity=".6"><circle cx="660" cy="710" r="3"/><circle cx="690" cy="710" r="3"/><circle cx="720" cy="710" r="3"/><circle cx="660" cy="740" r="3"/><circle cx="690" cy="740" r="3"/><circle cx="720" cy="740" r="3"/></g>
 </svg>
