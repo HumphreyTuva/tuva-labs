@@ -3,13 +3,29 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 export default function WorkCarousel({ projects }) {
-  const ref = useRef(), [can, setCan] = useState({ l: false, r: false });
+  const ref = useRef(), resumeRef = useRef(), [can, setCan] = useState({ l: false, r: false }), [paused, setPaused] = useState(false);
   const upd = () => { const el = ref.current; if (!el) return; setCan({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 }); };
   useEffect(() => { upd(); addEventListener('resize', upd); return () => removeEventListener('resize', upd); }, []);
+  useEffect(() => () => clearTimeout(resumeRef.current), []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || projects.length < 2 || paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => {
+      if (document.hidden || !matchMedia('(max-width: 819px)').matches) return;
+      const box = el.getBoundingClientRect();
+      if (box.bottom <= 0 || box.top >= innerHeight) return;
+      const step = el.children[0].offsetWidth + 12;
+      const last = el.scrollWidth - el.clientWidth;
+      el.scrollTo({ left: el.scrollLeft + step >= last - 4 ? 0 : el.scrollLeft + step, behavior: 'smooth' });
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [projects.length, paused]);
+  const pauseAuto = () => { clearTimeout(resumeRef.current); setPaused(true); };
+  const resumeAuto = () => { clearTimeout(resumeRef.current); resumeRef.current = setTimeout(() => setPaused(false), 6000); };
   const go = (d) => { const el = ref.current; el.scrollBy({ left: d * (el.children[0].offsetWidth + 12), behavior: 'smooth' }); };
   return (<div className="wrap2">
     {can.l && <button className="arr l" aria-label="Previous project" onClick={() => go(-1)}><Icon n="arrowl" /></button>}
-    <div className="wc" ref={ref} onScroll={upd}>
+    <div className="wc" ref={ref} onScroll={upd} onTouchStart={pauseAuto} onTouchEnd={resumeAuto} onTouchCancel={resumeAuto} onFocusCapture={pauseAuto} onBlurCapture={resumeAuto}>
       {projects.map((p) => (
         <Link key={p.slug} href={`/projects/${p.slug}`} className="wcard" style={p.image_url ? { backgroundImage: `url("${p.image_url}")` } : undefined}>
           {!p.image_url && <span className="ph">{p.title[0]}</span>}
