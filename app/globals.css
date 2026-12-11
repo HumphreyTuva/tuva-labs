@@ -98,14 +98,16 @@ a.sc:hover{transform:translateY(-3px)}
 .sts b{display:block;font-size:clamp(15px,2.8vw,26px);line-height:1.15}.sts span{display:block;font-size:clamp(10px,1.6vw,13px);opacity:.85;line-height:1.25;margin-top:2px}
 @media(min-width:900px){.why{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:34px}}
 /* cta + footer */
-.cta{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:18px;border-radius:30px;padding:clamp(22px,4vw,34px);color:#fff;background:radial-gradient(circle at 88% 15%,rgba(255,255,255,.14),transparent 50%),linear-gradient(110deg,#454545,#181818 72%);box-shadow:0 30px 60px -30px rgba(0,0,0,.48)}
+.cta{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:18px;border:1px solid rgba(0,194,198,.5);border-radius:24px;padding:clamp(16px,2.3vw,22px) clamp(18px,3vw,32px);color:#fff;background:radial-gradient(ellipse 360px 150px at 0% 100%,rgba(0,194,198,.2),transparent 78%),radial-gradient(circle at 90% 10%,rgba(255,255,255,.08),transparent 42%),linear-gradient(110deg,#252c31,#11171b 72%);box-shadow:0 18px 40px -24px rgba(0,194,198,.48),inset 0 1px 0 rgba(255,255,255,.09)}
+.cta::before{content:"";position:absolute;z-index:-1;left:-112px;top:-62%;width:290px;height:224%;border:1px solid rgba(0,194,198,.48);border-radius:50%;box-shadow:0 0 24px rgba(0,194,198,.14);transform:rotate(-24deg);pointer-events:none}
+.cta::after{content:"";position:absolute;z-index:-1;left:-88px;top:-35%;width:300px;height:170%;border-radius:50%;background:radial-gradient(ellipse at 76% 50%,rgba(0,194,198,.24),transparent 62%);pointer-events:none}
 .cta .btn{min-width:176px;gap:10px;padding-inline:24px;letter-spacing:-.01em}
-.cta .btn.p{min-height:56px;background:#fff;color:#171717;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s}
-.cta .btn.p:hover{background:#f2f2f2;box-shadow:0 10px 26px rgba(0,0,0,.28)}
-.cta .btn.p:focus-visible{outline:3px solid rgba(255,255,255,.55);outline-offset:4px}
-.cta .plane{width:56px;height:56px;color:#ccc;flex:none}.cx{flex:1 1 260px}.cx h2{font-size:clamp(22px,3.6vw,30px)}.cx p{margin:6px 0 0;color:#ddd}
+.cta .btn.p{min-height:50px;background:var(--acc);color:#102326;border:1px solid rgba(0,194,198,.9);box-shadow:0 8px 24px rgba(0,194,198,.22),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s}
+.cta .btn.p:hover{background:#20d2d5;box-shadow:0 10px 28px rgba(0,194,198,.32)}
+.cta .btn.p:focus-visible{outline:3px solid rgba(0,194,198,.55);outline-offset:4px}
+.cta .plane{width:46px;height:46px;color:var(--acc);flex:none}.cx{flex:1 1 260px}.cx h2{font-size:clamp(20px,2.8vw,26px)}.cx p{margin:5px 0 0;color:#d2d8da;font-size:14px}
 .foot{background:var(--navy);color:#ddd;padding:38px 0 26px;margin-top:20px}
-@media(max-width:819px){section:has(> .wrap > .cta){padding-bottom:12px}.foot{margin-top:0;box-shadow:0 calc(96px + env(safe-area-inset-bottom,0px)) 0 var(--navy)}}
+@media(max-width:819px){section:has(> .wrap > .cta){padding-bottom:12px}.cta{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:12px 14px;padding:18px;border-radius:22px}.cta .plane{width:40px;height:40px}.cta .cx{min-width:0;flex:initial}.cta .cx h2{font-size:clamp(19px,5.6vw,24px);line-height:1.12}.cta .cx p{font-size:13px;line-height:1.4}.cta .btn{grid-column:1/-1;width:100%;min-height:48px;justify-content:space-between;padding-inline:17px}.foot{margin-top:0;box-shadow:0 calc(96px + env(safe-area-inset-bottom,0px)) 0 var(--navy)}}
 .frow{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center;justify-content:space-between}
 .flogo{height:42px;width:auto;display:block}.fnav{display:flex;flex-wrap:wrap;gap:8px 22px}.fnav a{text-decoration:none;font-size:14px;color:#eee}.fnav a:hover{color:#555}
 .fct{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;font-size:14px}.fct a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#eee}.fct svg{width:19px;height:19px;color:#777}
