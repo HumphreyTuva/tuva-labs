@@ -5,7 +5,7 @@ export const metadata = { title: 'About · Tuva Labs' };
 const AREAS = ['Enterprise web applications and management systems', 'Fintech solutions and M-Pesa payment integrations', 'Student management and booking platforms', 'Inventory and POS systems', 'Android mobile applications', 'REST APIs and scalable backend systems'];
 export default function About() {
   return (<>
-    <Banner d="/graphics/about.webp" eyebrow="About us" title="Humphrey Tuva Ngalla" text="Full-stack software engineer and founder of Tuva Labs, based in Nairobi, Kenya." />
+    <Banner d="/graphics/about.svg" m="/graphics/about-m.svg" eyebrow="About us" title="Humphrey Tuva Ngalla" text="Full-stack software engineer and founder of Tuva Labs, based in Nairobi, Kenya." />
     <section><div className="wrap two">
       <div className="glass"><h2 className="h2">What we do</h2>
         <p className="sub">We design and build full-stack software that helps organisations streamline operations, automate workflows and serve real users, from architecture through deployment and maintenance.</p>

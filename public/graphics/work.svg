@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#747c7d"/><stop offset=".55" stop-color="#adb4b5"/><stop offset="1" stop-color="#d8dddd"/></linearGradient>
+    <linearGradient id="panel" x1="980" y1="160" x2="1420" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#f4f6f6" stop-opacity=".85"/><stop offset="1" stop-color="#8e9798" stop-opacity=".16"/></linearGradient>
+    <linearGradient id="edge" x1="1030" y1="270" x2="1350" y2="560" gradientUnits="userSpaceOnUse"><stop stop-color="#00c2c6"/><stop offset="1" stop-color="#00c2c6" stop-opacity=".12"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" fill-opacity=".3"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#dots)" d="M0 0h1600v900H0z"/>
+  <path d="M800-40h840v980H800z" fill="#d8dddd" fill-opacity=".16" transform="skewX(-13)"/>
+  <g transform="rotate(-9 1230 455)">
+    <rect x="923" y="157" width="475" height="550" rx="32" fill="url(#panel)" stroke="#f5f7f7" stroke-opacity=".55" stroke-width="2"/>
+    <rect x="976" y="212" width="369" height="187" rx="18" fill="#636b6c" fill-opacity=".44" stroke="#fff" stroke-opacity=".35"/>
+    <path d="M1002 359l76-75 55 35 80-89 106 80" stroke="url(#edge)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="976" y="427" width="171" height="220" rx="18" fill="#e9eded" fill-opacity=".58"/>
+    <rect x="1174" y="427" width="171" height="220" rx="18" fill="#737b7c" fill-opacity=".27" stroke="#fff" stroke-opacity=".4"/>
+    <path d="M1003 596h117M1003 565h88M1201 470h116M1201 500h76" stroke="#fff" stroke-opacity=".58" stroke-width="9" stroke-linecap="round"/>
+    <path d="M1201 598h52" stroke="#00c2c6" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path d="M895 795c194-116 371-262 531-437" stroke="#f5f7f7" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M1004 842c186-145 335-296 446-451" stroke="url(#edge)" stroke-opacity=".62" stroke-width="3"/>
+</svg>

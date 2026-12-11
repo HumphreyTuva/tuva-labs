@@ -10,7 +10,7 @@ export default function Contact() {
     ['github', 'GitHub', 'HumphreyTuva', SITE.github],
   ];
   return (<>
-    <Banner d="/graphics/contact.webp" m="/graphics/contact-m.webp" eyebrow="Get in touch" title="Start a project." text="Tell us what you’re building. We’ll reply with a clear next step." />
+    <Banner d="/graphics/contact.svg" m="/graphics/contact-m.svg" eyebrow="Get in touch" title="Start a project." text="Tell us what you’re building. We’ll reply with a clear next step." />
     <section><div className="wrap"><div className="sgrid">{items.map(([i, l, v, h]) => (
       <a key={l} className="sc" href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noopener"><span className="ic"><Icon n={i} /></span><span className="tx"><b>{l}</b><em>{v}</em></span><span className="go"><Icon n="arrow" /></span></a>
     ))}</div></div></section>

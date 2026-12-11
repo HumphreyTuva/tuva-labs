@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1100" x2="760" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#747c7d"/><stop offset=".5" stop-color="#aeb5b6"/><stop offset="1" stop-color="#d7dbdb"/></linearGradient>
+    <linearGradient id="arch" x1="365" y1="180" x2="670" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#f3f5f5" stop-opacity=".8"/><stop offset="1" stop-color="#929a9b" stop-opacity=".15"/></linearGradient>
+    <linearGradient id="accent" x1="450" y1="270" x2="650" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#00c2c6" stop-opacity=".8"/><stop offset="1" stop-color="#00c2c6" stop-opacity=".05"/></linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" stroke="#fff" stroke-opacity=".17"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h760v1100H0z"/><path fill="url(#grid)" d="M0 0h760v1100H0z"/>
+  <path d="M375 741V442c0-153 83-260 201-260s201 107 201 260v299" stroke="url(#arch)" stroke-width="74"/>
+  <path d="M487 742V449c0-83 34-139 89-139s89 56 89 139v293" stroke="url(#accent)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M315 742V428c0-213 103-353 261-353s261 140 261 353v314" stroke="#f3f5f5" stroke-opacity=".34" stroke-width="2"/>
+  <path d="M253 673c110-74 213-151 310-229 97-78 188-172 273-284" stroke="#f6f8f8" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="576" cy="310" r="8" fill="#00c2c6"/><circle cx="576" cy="310" r="20" stroke="#00c2c6" stroke-opacity=".52"/>
+</svg>

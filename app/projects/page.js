@@ -5,7 +5,7 @@ export const revalidate = 300;
 export const metadata = { title: 'Our Work · Tuva Labs' };
 export default async function Projects() {
   return (<>
-    <Banner d="/graphics/work.webp" m="/graphics/work-m.webp" eyebrow="Our work" title="Ideas in Action." text="Systems built for real users and live businesses." />
+    <Banner d="/graphics/work.svg" m="/graphics/work-m.svg" eyebrow="Our work" title="Ideas in Action." text="Systems built for real users and live businesses." />
     <section><div className="wrap"><ProjectGrid projects={await getProjects()} /></div></section>
     <CtaBand />
   </>);
