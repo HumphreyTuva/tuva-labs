@@ -13,14 +13,22 @@ export async function POST(req) {
   const history = Array.isArray(rawHistory) ? rawHistory.filter((m) => ['user', 'model'].includes(m?.role) && typeof m?.text === 'string').slice(-12).map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 1500) }] })) : [];
 
   try {
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const configuredModel = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const projects = await getProjects();
-    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+    const requestBody = JSON.stringify({ systemInstruction: { parts: [{ text: assistantSystem(projects) }] }, contents: [...history, { role: 'user', parts: [{ text: q }] }] });
+    const requestModel = (model) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: assistantSystem(projects) }] }, contents: [...history, { role: 'user', parts: [{ text: q }] }] }),
+      body: requestBody,
       signal: AbortSignal.timeout(20000),
     });
+    let model = configuredModel;
+    let upstream = await requestModel(model);
+    // Recover deployments still configured with a model that has lost project access.
+    if (upstream.status === 404 && model !== 'gemini-3.5-flash-lite') {
+      model = 'gemini-3.5-flash-lite';
+      upstream = await requestModel(model);
+    }
     if (!upstream.ok || !upstream.body) {
       let providerMessage = '';
       try { providerMessage = (await upstream.json())?.error?.message || ''; } catch {}

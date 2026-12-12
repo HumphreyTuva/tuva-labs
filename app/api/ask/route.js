@@ -45,11 +45,17 @@ export async function POST(req) {
   try {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) return Response.json({ a: localAnswer(q, projects) });
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    let model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+    const requestBody = JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [...history, { role: 'user', parts: [{ text: q }] }] });
+    const requestModel = (name) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${name}:generateContent`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [...history, { role: 'user', parts: [{ text: q }] }] }),
+      body: requestBody,
     });
+    let r = await requestModel(model);
+    if (r.status === 404 && model !== 'gemini-3.5-flash-lite') {
+      model = 'gemini-3.5-flash-lite';
+      r = await requestModel(model);
+    }
     const a = (await r.json())?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (a) return Response.json({ a });
   } catch {}
