@@ -19,7 +19,11 @@ export default async function Home() {
   ];
   return (<>
     <PageJsonLd path="/" name="TUVA LABS | Software Engineering and Digital Solutions in Nairobi, Kenya" description={HOME_DESCRIPTION} />
-    <section className="hero" style={{ '--hero': 'url(/hero/hero-mobile.webp)', '--hero-d': 'url(/hero/hero.webp)' }}>
+    <section className="hero">
+      <picture className="hero-media">
+        <source media="(min-width: 820px)" srcSet="/hero/hero.webp" />
+        <img src="/hero/hero-mobile.webp" alt="" fetchPriority="high" />
+      </picture>
       <div className="wrap"><div className="in">
         <div className="eyebrow">Software engineering · Digital solutions</div>
         <h1>Transform Your Ideas into <span className="hl">Powerful</span> Digital Solutions.</h1>
