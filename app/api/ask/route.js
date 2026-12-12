@@ -5,8 +5,14 @@ function localAnswer(q, projects) {
   const question = q.toLowerCase();
   const matches = projects.filter((p) => question.includes(p.title.toLowerCase()));
 
+  if (/^(okay|ok|thanks|thank you|got it)[.! ]*$/.test(question.trim())) {
+    return `You're welcome. You can ask me about Humphrey's projects, technologies, availability, or how to start a project.`;
+  }
   if (matches.length) {
     return matches.map((p) => `${p.title}: ${p.description} Built with ${(p.languages || []).join(', ')}${p.live_url ? `. See it at ${p.live_url}` : ''}.`).join(' ');
+  }
+  if (/next\.?\s?js|nextjs/.test(question)) {
+    return 'Yes. This TUVA LABS portfolio is built with Next.js. The listed portfolio projects also use technologies including Django, React, PostgreSQL, Kotlin and REST APIs.';
   }
   if (/start|contact|quote/.test(question)) {
     return `Share a short description of what you need at ${SITE.email}, and Humphrey can discuss the next steps.`;
