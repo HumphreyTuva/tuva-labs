@@ -5,6 +5,9 @@ import { CtaBand } from '@/components/Sections';
 import WorkCarousel from '@/components/WorkCarousel';
 import Testimonials from '@/components/Testimonials';
 import Icon from '@/components/Icon';
+import PageJsonLd from '@/components/PageJsonLd';
+import { SITE } from '@/lib/config';
+const HOME_DESCRIPTION = 'TUVA LABS is a Nairobi software engineering company building custom websites, web and mobile applications, desktop software, APIs and business automation for organisations in Kenya and beyond.';
 export const revalidate = 300;
 export default async function Home() {
   const all = await getProjects();
@@ -15,11 +18,12 @@ export default async function Home() {
     ['shield', 'End to end', 'Design to deployment'],
   ];
   return (<>
+    <PageJsonLd path="/" name="TUVA LABS | Software Engineering Company in Nairobi, Kenya" description={HOME_DESCRIPTION} />
     <section className="hero" style={{ '--hero': 'url(/hero/hero-mobile.webp)', '--hero-d': 'url(/hero/hero.webp)' }}>
       <div className="wrap"><div className="in">
         <div className="eyebrow">Software engineering · Digital solutions</div>
         <h1>Transform Your Ideas into <span className="hl">Powerful</span> Digital Solutions.</h1>
-        <p className="lead">At Tuva Labs, we design, build and scale modern software — websites, mobile apps, desktop solutions and business automation tools that help you achieve more.</p>
+        <p className="lead">{SITE.name} is a software engineering company in Nairobi, Kenya. We design, build and scale modern software — websites, mobile apps, desktop solutions and business automation tools for organisations in Kenya and beyond.</p>
         <div className="row">
           <Link className="btn p" href="/contact">Start a Project <Icon n="arrow" /></Link>
           <Link className="btn o" href="/projects">View Our Work</Link>

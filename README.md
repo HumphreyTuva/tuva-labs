@@ -13,6 +13,8 @@ Create a project, run `supabase/schema.sql` in the SQL editor, then copy the pro
 ## 3. Deploy on Vercel
 Push this folder to a new GitHub repo, import it in Vercel, and add the variables from `.env.example`. `CRON_SECRET` and `GITHUB_WEBHOOK_SECRET` are random strings you invent.
 
+For search verification, add `GOOGLE_SITE_VERIFICATION` and/or `BING_SITE_VERIFICATION` in the deployment environment using the verification token supplied by each search platform. These variables are optional; the site exposes `/sitemap.xml`, `/robots.txt` and `/llms.txt` without them.
+
 ## 4. First sync and live updates
 - First sync: run once with `curl -H "Authorization: Bearer YOUR_CRON_SECRET" https://YOUR-SITE.vercel.app/api/sync`.
 - Daily backup sync runs from `vercel.json` (Vercel Hobby allows one cron run per day).
