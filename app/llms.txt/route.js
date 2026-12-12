@@ -6,7 +6,7 @@ export const revalidate = 3600;
 
 export async function GET() {
   const projects = await getProjects();
-  const serviceList = SERVICES.map((service) => `- ${service.t}: ${service.d}`).join('\n');
+  const serviceList = SERVICES.map((service) => `- [${service.t}](${SITE.url}/services/${service.slug}): ${service.d}`).join('\n');
   const projectList = projects.map((project) => {
     const url = `${SITE.url}/projects/${encodeURIComponent(project.slug)}`;
     const stack = project.languages?.length ? ` Technologies: ${project.languages.join(', ')}.` : '';

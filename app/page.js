@@ -37,7 +37,7 @@ export default async function Home() {
       <h2 className="h2">Comprehensive Software Engineering Solutions</h2>
       <p className="sub">From concept to deployment, we deliver reliable, scalable and innovative solutions tailored to your needs.</p>
       <div className="sgrid">{SERVICES.filter((s) => s.home).map((s) => (
-        <Link key={s.t} href="/services" className="sc"><span className="ic"><Icon n={s.i} /></span><span className="tx"><h3>{s.t}</h3><em>{s.d}</em></span><span className="go"><Icon n="arrow" /></span></Link>
+        <Link key={s.t} href={`/services/${s.slug}`} className="sc"><span className="ic"><Icon n={s.i} /></span><span className="tx"><h3>{s.t}</h3><em>{s.d}</em></span><span className="go"><Icon n="arrow" /></span></Link>
       ))}</div>
     </div></section>
 
