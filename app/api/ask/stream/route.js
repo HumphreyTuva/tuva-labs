@@ -21,7 +21,12 @@ export async function POST(req) {
       body: JSON.stringify({ systemInstruction: { parts: [{ text: assistantSystem(projects) }] }, contents: [...history, { role: 'user', parts: [{ text: q }] }] }),
       signal: AbortSignal.timeout(20000),
     });
-    if (!upstream.ok || !upstream.body) return Response.json({ error: 'The AI service is temporarily unavailable.' }, { status: 502 });
+    if (!upstream.ok || !upstream.body) {
+      let providerMessage = '';
+      try { providerMessage = (await upstream.json())?.error?.message || ''; } catch {}
+      console.error('[api/ask/stream] Gemini request failed', { model, status: upstream.status, message: providerMessage.slice(0, 500) });
+      return Response.json({ error: 'The AI service is temporarily unavailable.' }, { status: 502 });
+    }
 
     const reader = upstream.body.getReader();
     const decoder = new TextDecoder();
@@ -47,7 +52,8 @@ export async function POST(req) {
       cancel() { reader.cancel(); },
     });
     return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', 'X-Accel-Buffering': 'no' } });
-  } catch {
+  } catch (error) {
+    console.error('[api/ask/stream] Request failed', { name: error?.name, message: error?.message });
     return Response.json({ error: 'The AI service is temporarily unavailable.' }, { status: 502 });
   }
 }
