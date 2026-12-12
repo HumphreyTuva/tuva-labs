@@ -35,6 +35,6 @@ export default function Root({ children }) {
   };
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': `${SITE.url}/#organization` }, inLanguage: 'en-KE' };
   return (<html lang="en" className={`${inter.variable} ${mono.variable}`}><body>
-    <JsonLd data={[company, website]} /><Nav /><main>{children}</main><Footer /><AskSheet />
+    <JsonLd data={[company, website]} /><Nav /><main>{children}</main><Footer /><AskSheet aiAvailable={Boolean(process.env.GEMINI_API_KEY)} />
   </body></html>);
 }

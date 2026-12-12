@@ -1,0 +1,61 @@
+import { getProjects } from '@/lib/projects';
+import { assistantSystem } from '@/lib/assistant';
+
+export const runtime = 'nodejs';
+
+export async function POST(req) {
+  const { q, history: rawHistory } = await req.json().catch(() => ({}));
+  if (!q || typeof q !== 'string' || q.length > 500) {
+    return Response.json({ error: 'Please ask a question of 500 characters or fewer.' }, { status: 400 });
+  }
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return Response.json({ error: 'AI assistant is not configured.' }, { status: 503 });
+  const history = Array.isArray(rawHistory) ? rawHistory.filter((m) => ['user', 'model'].includes(m?.role) && typeof m?.text === 'string').slice(-12).map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 1500) }] })) : [];
+
+  try {
+    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const projects = await getProjects();
+    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: assistantSystem(projects) }] }, contents: [...history, { role: 'user', parts: [{ text: q }] }] }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!upstream.ok || !upstream.body) return Response.json({ error: 'The AI service is temporarily unavailable.' }, { status: 502 });
+
+    const reader = upstream.body.getReader();
+    const decoder = new TextDecoder();
+    const encoder = new TextEncoder();
+    let buffer = '';
+    const body = new ReadableStream({
+      async pull(controller) {
+        const { value, done } = await reader.read();
+        if (done) {
+          buffer += decoder.decode();
+          if (buffer.startsWith('data:')) sendLine(buffer, controller, encoder);
+          controller.close();
+          return;
+        }
+        buffer += decoder.decode(value, { stream: true });
+        let newline;
+        while ((newline = buffer.indexOf('\n')) !== -1) {
+          const line = buffer.slice(0, newline).trim();
+          buffer = buffer.slice(newline + 1);
+          if (line.startsWith('data:')) sendLine(line, controller, encoder);
+        }
+      },
+      cancel() { reader.cancel(); },
+    });
+    return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', 'X-Accel-Buffering': 'no' } });
+  } catch {
+    return Response.json({ error: 'The AI service is temporarily unavailable.' }, { status: 502 });
+  }
+}
+
+function sendLine(line, controller, encoder) {
+  try {
+    const data = JSON.parse(line.slice(5).trim());
+    const text = data.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('');
+    if (text) controller.enqueue(encoder.encode(text));
+  } catch {}
+}
