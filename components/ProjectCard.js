@@ -6,6 +6,6 @@ export function Shot({ p, big }) {
 }
 export default function ProjectCard({ p }) {
   return (<Link className="pc" href={`/projects/${p.slug}`}><Shot p={p} />
-    <div className="bd"><h3>{p.title}</h3><p>{p.description}</p><Tags list={p.languages} max={3} /><span className="vp">View project <Icon n="arrow" /></span></div>
+    <div className="bd"><h2>{p.title}</h2><p>{p.description}</p><Tags list={p.languages} max={3} /><span className="vp">View project <Icon n="arrow" /></span></div>
   </Link>);
 }

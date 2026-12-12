@@ -3,7 +3,7 @@ import { Banner } from '@/components/Sections';
 import Icon from '@/components/Icon';
 import PageJsonLd from '@/components/PageJsonLd';
 import { pageMetadata } from '@/lib/seo';
-export const metadata = pageMetadata('/contact', 'Contact TUVA LABS in Nairobi, Kenya', 'Contact TUVA LABS about software development, mobile applications, custom business software, APIs and automation. Email tuvalabs@gmail.com or call +254 113 631 232.');
+export const metadata = pageMetadata('/contact', 'Contact in Nairobi, Kenya', 'Contact TUVA LABS about software development, mobile applications, custom business software, APIs and automation. Email tuvalabs@gmail.com or call +254 113 631 232.', '/graphics/contact.webp');
 export default function Contact() {
   const items = [
     ['mail', 'Email', SITE.email, `mailto:${SITE.email}`],

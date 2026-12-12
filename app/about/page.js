@@ -4,16 +4,16 @@ import { Tags } from '@/components/ProjectCard';
 import PageJsonLd from '@/components/PageJsonLd';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
-export const metadata = pageMetadata('/about', 'About TUVA LABS', 'Learn about TUVA LABS, a Nairobi software engineering company founded by Humphrey Tuva Ngalla, its approach, expertise and technology stack.');
-const AREAS = ['Enterprise web applications and management systems', 'Fintech solutions and M-Pesa payment integrations', 'Student management and booking platforms', 'Inventory and POS systems', 'Android mobile applications', 'REST APIs and scalable backend systems'];
+export const metadata = pageMetadata('/about', 'About the Company', 'Learn about TUVA LABS, a Nairobi software engineering and digital solutions company founded by Humphrey Tuva Ngalla, its approach, expertise and technology stack.', '/graphics/about.webp');
+const AREAS = ['Custom full-stack web applications, from frontend interfaces to backend systems', 'Fintech software and M-Pesa payment integrations', 'Student management and booking platforms', 'Inventory and point-of-sale software', 'Android mobile applications', 'REST API development and backend systems'];
 export default function About() {
   return (<>
-    <PageJsonLd path="/about" name="About TUVA LABS" description="Learn about TUVA LABS, a Nairobi software engineering company founded by Humphrey Tuva Ngalla, its approach, expertise and technology stack." breadcrumbs={[["Home", ""], ["About", "/about"]]} />
+    <PageJsonLd path="/about" name="About TUVA LABS" description="Learn about TUVA LABS, a Nairobi software engineering and digital solutions company founded by Humphrey Tuva Ngalla, its approach, expertise and technology stack." breadcrumbs={[["Home", ""], ["About", "/about"]]} />
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://tuvalabs.co.ke/about#humphrey-tuvalabs', name: 'Humphrey Tuva Ngalla', jobTitle: 'Software Engineer', url: 'https://tuvalabs.co.ke/about', worksFor: { '@id': 'https://tuvalabs.co.ke/#organization' }, sameAs: ['https://github.com/HumphreyTuva', 'https://linkedin.com/in/humphrey-tuva'] }} />
     <Banner d="/graphics/about.svg" m="/graphics/about-m.svg" eyebrow="About us" title="Humphrey Tuva Ngalla" text="Full-stack software engineer and founder of Tuva Labs, based in Nairobi, Kenya." />
     <section><div className="wrap two">
       <div className="glass"><h2 className="h2">What we do</h2>
-        <p className="sub">We design and build full-stack software that helps organisations streamline operations, automate workflows and serve real users, from architecture through deployment and maintenance.</p>
+        <p className="sub">TUVA LABS is a software engineering and digital solutions company in Nairobi, Kenya. We provide custom software development across frontend and backend systems, helping organisations streamline operations and serve their users, from architecture through deployment and maintenance.</p>
         <ul className="ticks">{AREAS.map((a) => <li key={a}>{a}</li>)}</ul></div>
       <div className="glass"><h2 className="h2">Tech stack</h2>
         <Tags list={['Python', 'Django', 'Django REST Framework', 'Node.js', 'React', 'JavaScript', 'Tailwind CSS', 'Kotlin', 'Android', 'PostgreSQL', 'MySQL', 'SQLite', 'M-Pesa Daraja', 'Docker', 'Git', 'Linux']} />

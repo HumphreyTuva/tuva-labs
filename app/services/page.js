@@ -5,7 +5,7 @@ import PageJsonLd from '@/components/PageJsonLd';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 import { SITE } from '@/lib/config';
-export const metadata = pageMetadata('/services', 'Software Development Services in Kenya', 'Explore TUVA LABS services in Nairobi, Kenya: website and web app development, mobile applications, desktop software, custom software engineering, business automation, AI solutions and API integrations.');
+export const metadata = pageMetadata('/services', 'Software Development Services in Kenya', 'Explore TUVA LABS services in Nairobi, Kenya: website and web app development, mobile applications, desktop software, custom software engineering, business automation, AI solutions and API integrations.', '/graphics/svc.webp');
 const FAQS = [
   ['What does TUVA LABS do?', 'TUVA LABS designs and builds websites, web and mobile applications, desktop software, APIs and business automation solutions.'],
   ['Does TUVA LABS develop websites and web applications?', 'Yes. TUVA LABS builds modern, responsive websites and web platforms for businesses and organisations.'],
@@ -22,7 +22,7 @@ export default function Services() {
     <JsonLd data={[...serviceSchemas, faqSchema]} />
     <Banner d="/graphics/svc.svg" m="/graphics/svc-m.svg" eyebrow="Our services" title="Comprehensive Software Engineering Solutions" text="From concept to deployment, built to be simple to use and built to last." />
     <section><div className="wrap"><div className="sgrid">{SERVICES.map((s) => (
-      <div key={s.t} className="sc"><span className="ic"><Icon n={s.i} /></span><span className="tx"><b>{s.t}</b><em>{s.d}</em></span></div>
+      <div key={s.t} className="sc"><span className="ic"><Icon n={s.i} /></span><span className="tx"><h2>{s.t}</h2><em>{s.d}</em></span></div>
     ))}</div></div></section>
     <section><div className="wrap"><div className="faq"><div className="eyebrow">Common questions</div><h2 className="h2">Software development in Kenya</h2>
       {FAQS.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}

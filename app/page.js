@@ -7,7 +7,7 @@ import Testimonials from '@/components/Testimonials';
 import Icon from '@/components/Icon';
 import PageJsonLd from '@/components/PageJsonLd';
 import { SITE } from '@/lib/config';
-const HOME_DESCRIPTION = 'TUVA LABS is a Nairobi software engineering company building custom websites, web and mobile applications, desktop software, APIs and business automation for organisations in Kenya and beyond.';
+const HOME_DESCRIPTION = 'TUVA LABS is a Nairobi software engineering and digital solutions company building custom websites, web and mobile applications, desktop software, APIs and business automation for organisations in Kenya and beyond.';
 export const revalidate = 300;
 export default async function Home() {
   const all = await getProjects();
@@ -18,7 +18,7 @@ export default async function Home() {
     ['shield', 'End to end', 'Design to deployment'],
   ];
   return (<>
-    <PageJsonLd path="/" name="TUVA LABS | Software Engineering Company in Nairobi, Kenya" description={HOME_DESCRIPTION} />
+    <PageJsonLd path="/" name="TUVA LABS | Software Engineering and Digital Solutions in Nairobi, Kenya" description={HOME_DESCRIPTION} />
     <section className="hero" style={{ '--hero': 'url(/hero/hero-mobile.webp)', '--hero-d': 'url(/hero/hero.webp)' }}>
       <div className="wrap"><div className="in">
         <div className="eyebrow">Software engineering · Digital solutions</div>
@@ -37,7 +37,7 @@ export default async function Home() {
       <h2 className="h2">Comprehensive Software Engineering Solutions</h2>
       <p className="sub">From concept to deployment, we deliver reliable, scalable and innovative solutions tailored to your needs.</p>
       <div className="sgrid">{SERVICES.filter((s) => s.home).map((s) => (
-        <Link key={s.t} href="/services" className="sc"><span className="ic"><Icon n={s.i} /></span><span className="tx"><b>{s.t}</b><em>{s.d}</em></span><span className="go"><Icon n="arrow" /></span></Link>
+        <Link key={s.t} href="/services" className="sc"><span className="ic"><Icon n={s.i} /></span><span className="tx"><h3>{s.t}</h3><em>{s.d}</em></span><span className="go"><Icon n="arrow" /></span></Link>
       ))}</div>
     </div></section>
 
