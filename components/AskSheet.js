@@ -1,12 +1,45 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Icon from './Icon';
 const Q = ['What have you built?', 'Do you build mobile apps?', 'Can you integrate M-Pesa payments?', 'How do we start a project?'];
 export default function AskSheet({ aiAvailable = false }) {
   const path = usePathname();
+  const sheet = useRef(null), returnFocus = useRef(null);
   const [open, setOpen] = useState(false), [msgs, setMsgs] = useState([]), [q, setQ] = useState(''), [busy, setBusy] = useState(false);
+  const show = (event) => { returnFocus.current = event.currentTarget; setOpen(true); };
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    sheet.current?.querySelector('input')?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        returnFocus.current?.focus();
+      } else if (event.key === 'Tab') {
+        const controls = [...(sheet.current?.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href]') || [])].filter((node) => node.getClientRects().length);
+        if (!controls.length) return;
+        if (!sheet.current?.contains(document.activeElement)) {
+          event.preventDefault();
+          controls[event.shiftKey ? controls.length - 1 : 0].focus();
+        } else if (event.shiftKey && document.activeElement === controls[0]) {
+          event.preventDefault();
+          controls[controls.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === controls[controls.length - 1]) {
+          event.preventDefault();
+          controls[0].focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+      returnFocus.current?.focus();
+    };
+  }, [open]);
   async function ask(text) {
     text = text.trim(); if (!text || busy) return;
     const history = msgs.slice(-12).filter((message) => message.t.trim()).map((message) => ({ role: message.r === 'u' ? 'user' : 'model', text: message.t }));
@@ -43,14 +76,14 @@ export default function AskSheet({ aiAvailable = false }) {
   }
   return (<>
     {path === '/' ? <div className="home-actions" aria-label="Quick actions">
-      {aiAvailable && <button className="home-chat" aria-label="Open AI chat" onClick={() => setOpen(true)}><Icon n="chat" /></button>}
+      {aiAvailable && <button className="home-chat" aria-label="Open AI chat" onClick={show}><Icon n="chat" /></button>}
       <Link className="home-project" href="/contact">Start a Project <Icon n="arrow" /></Link>
     </div> : null}
-    {aiAvailable && <button className="ask" aria-label="Open AI chat" onClick={() => setOpen(true)}><Icon n="chat" /></button>}
+    {aiAvailable && <button className="ask" aria-label="Open AI chat" onClick={show}><Icon n="chat" /></button>}
     <div className={'dim' + (open ? ' o' : '')} onClick={() => setOpen(false)} />
-    <div className={'sheet' + (open ? ' o' : '')} role="dialog" aria-modal="true" aria-hidden={!open}>
+    <div ref={sheet} className={'sheet' + (open ? ' o' : '')} role="dialog" aria-modal={open} aria-label="Ask about my work" inert={!open}>
       <div className="grab" /><h3>Ask about my work</h3><p>Answers come from my projects, services and experience.</p>
-      <div className="msgs">{msgs.map((m, i) => <div key={i} className={'m ' + m.r}>{m.t}</div>)}{busy && <div className="m a">…</div>}</div>
+      <div className="msgs" aria-live="polite" aria-relevant="additions text">{msgs.map((m, i) => <div key={i} className={'m ' + m.r}>{m.t}</div>)}{busy && <div className="m a" role="status">Thinking…</div>}</div>
       {!msgs.length && <div className="chips" style={{ marginTop: 0 }}>{Q.map((x) => <button key={x} className="chip" onClick={() => ask(x)}>{x}</button>)}</div>}
       <form className="askrow" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask a question" maxLength={500} aria-label="Your question" />

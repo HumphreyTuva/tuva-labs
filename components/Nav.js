@@ -9,9 +9,39 @@ const T = [['/', 'Home', 'home'], ['/services', 'Services', 'sparkles'], ['/proj
 const LOGO = '/logo/tuva-labs-logo-dark-800.png';
 const MOBILE_LOGO = '/logo/tuva-labs-logo-800.png';
 export default function Nav() {
-  const path = usePathname(), top = useRef(), bar = useRef(), [menu, setMenu] = useState(false);
+  const path = usePathname(), top = useRef(), bar = useRef(), menuButton = useRef(), menuSheet = useRef(), [menu, setMenu] = useState(false);
   const on = (h) => (h === '/' ? path === '/' : path.startsWith(h));
   useEffect(() => setMenu(false), [path]);
+  useEffect(() => {
+    if (!menu) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    menuSheet.current?.querySelector('a')?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenu(false);
+        menuButton.current?.focus();
+      } else if (event.key === 'Tab') {
+        const links = [...(menuSheet.current?.querySelectorAll('a[href]') || [])];
+        if (!links.length) return;
+        if (!menuSheet.current?.contains(document.activeElement)) {
+          event.preventDefault();
+          links[event.shiftKey ? links.length - 1 : 0].focus();
+        } else if (event.shiftKey && document.activeElement === links[0]) {
+          event.preventDefault();
+          links[links.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === links[links.length - 1]) {
+          event.preventDefault();
+          links[0].focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menu]);
   useEffect(() => {
     const b = bar.current;
     const pos = () => [top.current, b].forEach((n) => { const p = n?.querySelector('.pill'), a = n?.querySelector('a.on'); if (!p || !a || !a.offsetWidth) return; p.style.width = a.offsetWidth + 'px'; p.style.transform = `translateX(${a.offsetLeft}px)`; });
@@ -33,9 +63,9 @@ export default function Nav() {
     <nav className="tabs" ref={bar}>
       <span className="pill" />{T.map(([h, l, i]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
-    <button className="menu" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}><Icon n={menu ? 'x' : 'menu'} /></button>
-    <div className={'dim' + (menu ? ' o' : '')} onClick={() => setMenu(false)} />
-    <div className={'sheet' + (menu ? ' o' : '')} role="dialog" inert={!menu}>
+    <button ref={menuButton} className="menu" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-navigation" onClick={() => setMenu(!menu)}><Icon n={menu ? 'x' : 'menu'} /></button>
+    <div className={'dim' + (menu ? ' o' : '')} onClick={() => { setMenu(false); menuButton.current?.focus(); }} />
+    <div id="mobile-navigation" ref={menuSheet} className={'sheet' + (menu ? ' o' : '')} role="dialog" aria-modal={menu} aria-label="Site navigation" inert={!menu}>
       <div className="grab" />
       <div className="mlinks">
         {L.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
