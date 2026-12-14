@@ -148,6 +148,12 @@ a.sc:hover{transform:translateY(-3px)}
 .pgrid{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 .pc{display:block;text-decoration:none;border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}.pc:hover{transform:translateY(-4px)}
 .im,.big{background:var(--navy) center top/cover no-repeat;display:grid;place-items:center;color:#fff;font-weight:700}.im{aspect-ratio:16/10;font-size:44px}
+.project-shot{position:relative;overflow:hidden;background-color:#252929;background-image:radial-gradient(ellipse at 85% 12%,rgba(0,194,198,.22),transparent 48%),linear-gradient(145deg,#343a3a,#171a1a)}
+.project-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.shot-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;padding:clamp(20px,5vw,38px);background:linear-gradient(110deg,rgba(16,21,22,.92),rgba(25,32,33,.46));text-align:left}
+.shot-fallback::before{content:"";position:absolute;inset:16px;border:1px solid rgba(0,194,198,.22);border-radius:12px;pointer-events:none}
+.shot-fallback b{max-width:22ch;color:#f4f7f7;font-size:clamp(18px,3vw,27px);line-height:1.12}
+.shot-fallback small{color:var(--acc);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .bd{padding:18px}.bd h2{font-size:20px;letter-spacing:-.03em;line-height:1.1}.bd p{color:var(--mut);margin:6px 0 12px;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font:500 12px var(--f2),ui-monospace,monospace;padding:4px 11px;border-radius:999px;background:#eee;color:#333;border:1px solid #ccc}
 .vp{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--acc2);font-weight:600;font-size:15px}.vp svg{width:18px;height:18px;transition:transform .3s}.pc:hover .vp svg{transform:translateX(4px)}

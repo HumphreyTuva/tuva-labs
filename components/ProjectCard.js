@@ -1,8 +1,15 @@
+'use client';
+import { useState } from 'react';
 import Link from 'next/link';
 import Icon from './Icon';
 export const Tags = ({ list, max }) => <div className="tags">{(list || []).slice(0, max || 99).map((t) => <span key={t} className="tag">{t}</span>)}</div>;
 export function Shot({ p, big }) {
-  return <div className={big ? 'big' : 'im'} role="img" aria-label={`${p.title} screenshot`} style={p.image_url ? { backgroundImage: `url("${p.image_url}")` } : undefined}>{!p.image_url && p.title[0]}</div>;
+  const [failedSrc, setFailedSrc] = useState('');
+  const hasImage = p.image_url && failedSrc !== p.image_url;
+  return <div className={big ? 'big project-shot' : 'im project-shot'} role="img" aria-label={`${p.title} project preview`}>
+    {hasImage ? <img src={p.image_url} alt="" loading="lazy" decoding="async" onError={() => setFailedSrc(p.image_url)} /> :
+      <span className="shot-fallback" aria-hidden="true"><b>{p.title}</b><small>Project preview</small></span>}
+  </div>;
 }
 export default function ProjectCard({ p }) {
   return (<Link className="pc" href={`/projects/${p.slug}`}><Shot p={p} />
