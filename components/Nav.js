@@ -6,7 +6,7 @@ import Icon from './Icon';
 import { SITE } from '@/lib/config';
 const L = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Our Work'], ['/about', 'About'], ['/contact', 'Contact']];
 const T = [['/', 'Home', 'home'], ['/services', 'Services', 'sparkles'], ['/projects', 'Our Work', 'grid'], ['/contact', 'Contact', 'mail']];
-const LOGO = SITE.logo;
+const LOGO = '/logo/tuvalogo-ui.webp';
 export default function Nav() {
   const path = usePathname(), top = useRef(), bar = useRef(), menuButton = useRef(), menuSheet = useRef(), [menu, setMenu] = useState(false);
   const on = (h) => (h === '/' ? path === '/' : path.startsWith(h));
