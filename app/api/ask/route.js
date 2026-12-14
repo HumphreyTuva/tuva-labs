@@ -48,6 +48,7 @@ export async function POST(req) {
   if (!rate.allowed) return Response.json({ a: 'You have reached the chat limit. Please try again in a few minutes.' }, { status: 429 });
   const history = Array.isArray(rawHistory) ? rawHistory.filter((m) => ['user', 'model'].includes(m?.role) && typeof m?.text === 'string').slice(-12).map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 1500) }] })) : [];
   const projects = await getProjects();
+  if (rate.degraded) return Response.json({ a: localAnswer(q, projects) });
   const system = assistantSystem(projects);
   try {
     const apiKey = process.env.GEMINI_API_KEY;

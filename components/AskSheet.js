@@ -63,8 +63,9 @@ export default function AskSheet({ aiAvailable = false }) {
         } catch {}
       }
       if (received) return;
-      if (response && ![404, 405, 501].includes(response.status)) {
-        setAnswer('The AI assistant is temporarily unavailable. Please try again later.');
+      if (response?.status === 429) {
+        const result = await response.json().catch(() => ({}));
+        setAnswer(result.error || 'You have reached the chat limit. Please try again in a few minutes.');
         return;
       }
       try {
