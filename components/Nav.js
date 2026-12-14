@@ -15,13 +15,13 @@ export default function Nav() {
     if (!menu) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    menuSheet.current?.querySelector('a')?.focus();
+    menuSheet.current?.querySelector('button, a')?.focus();
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMenu(false);
         menuButton.current?.focus();
       } else if (event.key === 'Tab') {
-        const links = [...(menuSheet.current?.querySelectorAll('a[href]') || [])];
+        const links = [...(menuSheet.current?.querySelectorAll('a[href], button:not(:disabled)') || [])];
         if (!links.length) return;
         if (!menuSheet.current?.contains(document.activeElement)) {
           event.preventDefault();
@@ -63,9 +63,12 @@ export default function Nav() {
       <span className="pill" />{T.map(([h, l, i]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
     <button ref={menuButton} className="menu" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-navigation" onClick={() => setMenu(!menu)}><Icon n={menu ? 'x' : 'menu'} /></button>
-    <div className={'dim' + (menu ? ' o' : '')} onClick={() => { setMenu(false); menuButton.current?.focus(); }} />
-    <div id="mobile-navigation" ref={menuSheet} className={'sheet' + (menu ? ' o' : '')} role="dialog" aria-modal={menu} aria-label="Site navigation" inert={!menu}>
-      <div className="grab" />
+    <div className={'dim nav-dim' + (menu ? ' o' : '')} onClick={() => { setMenu(false); menuButton.current?.focus(); }} />
+    <div id="mobile-navigation" ref={menuSheet} className={'sheet nav-sheet' + (menu ? ' o' : '')} role="dialog" aria-modal={menu} aria-label="Site navigation" inert={!menu}>
+      <div className="nav-sheet-head">
+        <img className="logo" alt="" src={LOGO} />
+        <button className="nav-sheet-close" type="button" aria-label="Close menu" onClick={() => { setMenu(false); menuButton.current?.focus(); }}><Icon n="x" /></button>
+      </div>
       <div className="mlinks">
         {L.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
         {[[SITE.github, 'GitHub'], [SITE.linkedin, 'LinkedIn'], [`mailto:${SITE.email}`, 'Email']].map(([h, l]) => <a key={l} href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noopener">{l}</a>)}
