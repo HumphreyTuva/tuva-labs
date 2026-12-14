@@ -32,7 +32,7 @@ export default async function Home() {
           <Link className="btn p" href="/contact">Start a Project <Icon n="arrow" /></Link>
           <Link className="btn o" href="/projects">View Our Work</Link>
         </div>
-        <div className="trust"><Icon n="shield" /><span>Production-ready software<br />for businesses in Kenya and beyond</span></div>
+        <div className="trust"><Icon n="shield" /><span><strong>Production-ready software</strong><small>For businesses in Kenya and beyond</small></span></div>
       </div></div>
     </section>
 

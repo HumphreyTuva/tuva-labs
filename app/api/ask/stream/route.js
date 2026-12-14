@@ -1,5 +1,6 @@
 import { getProjects } from '@/lib/projects';
 import { assistantSystem } from '@/lib/assistant';
+import { checkAskRateLimit } from '@/lib/ask-rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -8,6 +9,9 @@ export async function POST(req) {
   if (!q || typeof q !== 'string' || q.length > 500) {
     return Response.json({ error: 'Please ask a question of 500 characters or fewer.' }, { status: 400 });
   }
+  const rate = await checkAskRateLimit(req);
+  if (rate.unavailable) return Response.json({ error: 'The AI assistant is temporarily unavailable.' }, { status: 503 });
+  if (!rate.allowed) return Response.json({ error: 'You have reached the chat limit. Please try again in a few minutes.' }, { status: 429 });
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return Response.json({ error: 'AI assistant is not configured.' }, { status: 503 });
   const history = Array.isArray(rawHistory) ? rawHistory.filter((m) => ['user', 'model'].includes(m?.role) && typeof m?.text === 'string').slice(-12).map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 1500) }] })) : [];

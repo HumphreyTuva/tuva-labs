@@ -1,6 +1,7 @@
 import { getProjects } from '@/lib/projects';
 import { SITE } from '@/lib/config';
 import { assistantSystem } from '@/lib/assistant';
+import { checkAskRateLimit } from '@/lib/ask-rate-limit';
 
 function localAnswer(q, projects) {
   const question = q.toLowerCase();
@@ -19,13 +20,16 @@ function localAnswer(q, projects) {
     return `Share a short description of what you need at ${SITE.email}, and Humphrey can discuss the next steps.`;
   }
   if (/built|project|portfolio|work|experience/.test(question)) {
-    return `Recent work includes Mindfulness Supplies, a live inventory and point-of-sale system; SmartSeason, an agricultural operations platform; and PesaIQ, an Android budgeting app that reads M-Pesa messages. The projects use Django, React, PostgreSQL, Kotlin and Android.`;
+    const recent = projects.slice(0, 3).map((p) => `${p.title}: ${p.description}`).join(' ');
+    return recent || `You can browse current projects on the ${SITE.name} portfolio. Contact ${SITE.email} if you would like details about specific work.`;
   }
   if (/mobile|android|app/.test(question)) {
-    return 'Yes. PesaIQ is an Android app built with Kotlin and Room that reads M-Pesa SMS messages to track transactions and manage budgets.';
+    const mobile = projects.filter((p) => (p.languages || []).some((language) => /android|kotlin|mobile/i.test(language)));
+    const details = mobile.map((p) => `${p.title}: ${p.description}`).join(' ');
+    return `Yes. ${details || 'Mobile app development is one of our services.'} You can discuss your app idea at ${SITE.email}.`;
   }
   if (/m.?pesa|payment|pay/.test(question)) {
-    return 'Yes. PesaIQ works with M-Pesa transaction messages, and M-Pesa integrations are among the services available for new projects.';
+    return 'Yes. TUVA LABS offers M-Pesa Daraja integrations for websites, apps and business systems. Share your requirements at ' + SITE.email + '.';
   }
   if (/hire|available|availability|job|contract|freelance|full.?time/.test(question)) {
     return 'Humphrey is open to contract and full-time opportunities. You can get in touch at ' + SITE.email + '.';
@@ -39,6 +43,9 @@ function localAnswer(q, projects) {
 export async function POST(req) {
   const { q, history: rawHistory } = await req.json().catch(() => ({}));
   if (!q || typeof q !== 'string' || q.length > 500) return Response.json({ a: 'Please ask a shorter question.' });
+  const rate = await checkAskRateLimit(req);
+  if (rate.unavailable) return Response.json({ a: 'The AI assistant is temporarily unavailable.' }, { status: 503 });
+  if (!rate.allowed) return Response.json({ a: 'You have reached the chat limit. Please try again in a few minutes.' }, { status: 429 });
   const history = Array.isArray(rawHistory) ? rawHistory.filter((m) => ['user', 'model'].includes(m?.role) && typeof m?.text === 'string').slice(-12).map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 1500) }] })) : [];
   const projects = await getProjects();
   const system = assistantSystem(projects);
@@ -56,8 +63,16 @@ export async function POST(req) {
       model = 'gemini-3.5-flash-lite';
       r = await requestModel(model);
     }
-    const a = (await r.json())?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (a) return Response.json({ a });
-  } catch {}
+    if (!r.ok) {
+      let providerMessage = '';
+      try { providerMessage = (await r.json())?.error?.message || ''; } catch {}
+      console.error('[api/ask] Gemini request failed', { model, status: r.status, message: providerMessage.slice(0, 500) });
+    } else {
+      const a = (await r.json())?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (a) return Response.json({ a });
+    }
+  } catch (error) {
+    console.error('[api/ask] Gemini request failed', { name: error?.name, message: error?.message });
+  }
   return Response.json({ a: localAnswer(q, projects) });
 }
