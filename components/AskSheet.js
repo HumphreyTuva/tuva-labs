@@ -6,7 +6,7 @@ import Icon from './Icon';
 const Q = ['What have you built?', 'Do you build mobile apps?', 'Can you integrate M-Pesa payments?', 'How do we start a project?'];
 export default function AskSheet({ aiAvailable = false }) {
   const path = usePathname();
-  const sheet = useRef(null), returnFocus = useRef(null);
+  const sheet = useRef(null), returnFocus = useRef(null), messagesEnd = useRef(null);
   const [open, setOpen] = useState(false), [msgs, setMsgs] = useState([]), [q, setQ] = useState(''), [busy, setBusy] = useState(false);
   const show = (event) => { returnFocus.current = event.currentTarget; setOpen(true); };
   useEffect(() => {
@@ -40,6 +40,10 @@ export default function AskSheet({ aiAvailable = false }) {
       returnFocus.current?.focus();
     };
   }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    messagesEnd.current?.scrollIntoView({ behavior: busy ? 'auto' : 'smooth', block: 'end' });
+  }, [msgs, busy, open]);
   async function ask(text) {
     text = text.trim(); if (!text) return;
     if (/\b(?:clear|delete|erase|reset|start over|start fresh)\b.*\b(?:chat|chats|conversation|history)\b|\b(?:new chat|new conversation)\b/i.test(text)) {
@@ -90,7 +94,7 @@ export default function AskSheet({ aiAvailable = false }) {
     <div className={'dim' + (open ? ' o' : '')} onClick={() => setOpen(false)} />
     <div ref={sheet} className={'sheet' + (open ? ' o' : '')} role="dialog" aria-modal={open} aria-label="Ask about my work" inert={!open}>
       <div className="grab" /><h3>Ask about my work</h3><p>Answers come from my projects, services and experience.</p>
-      <div className="msgs" aria-live="polite" aria-relevant="additions text">{msgs.map((m, i) => <div key={i} className={'m ' + m.r}>{m.t}</div>)}{busy && <div className="m a" role="status">Thinking…</div>}</div>
+      <div className="msgs" aria-live="polite" aria-relevant="additions text">{msgs.map((m, i) => <div key={i} className={'m ' + m.r} role={m.r === 'a' && busy && i === msgs.length - 1 ? 'status' : undefined}>{m.t || (m.r === 'a' && busy && i === msgs.length - 1 ? <><span>Thinking</span><span className="typing-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></> : null)}</div>)}<div ref={messagesEnd} /></div>
       {!msgs.length && <div className="chips" style={{ marginTop: 0 }}>{Q.map((x) => <button key={x} className="chip" onClick={() => ask(x)}>{x}</button>)}</div>}
       <form className="askrow" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask a question" maxLength={500} aria-label="Your question" />
