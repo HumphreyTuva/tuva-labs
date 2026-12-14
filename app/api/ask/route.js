@@ -1,12 +1,16 @@
 import { getProjects } from '@/lib/projects';
 import { SITE } from '@/lib/config';
 import { assistantSystem } from '@/lib/assistant';
+import { SERVICES } from '@/lib/services';
 import { checkAskRateLimit } from '@/lib/ask-rate-limit';
 
 function localAnswer(q, projects) {
   const question = q.toLowerCase();
   const matches = projects.filter((p) => question.includes(p.title.toLowerCase()));
 
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening)[!. ]*$/.test(question.trim())) {
+    return `Hi! I'm TUVA LABS' portfolio assistant. Ask me about our projects, services, technologies, or starting a project.`;
+  }
   if (/^(okay|ok|thanks|thank you|got it)[.! ]*$/.test(question.trim())) {
     return `You're welcome. You can ask me about Humphrey's projects, technologies, availability, or how to start a project.`;
   }
@@ -15,6 +19,13 @@ function localAnswer(q, projects) {
   }
   if (/next\.?\s?js|nextjs/.test(question)) {
     return 'Yes. This TUVA LABS portfolio is built with Next.js. The listed portfolio projects also use technologies including Django, React, PostgreSQL, Kotlin and REST APIs.';
+  }
+  if (/what (do you|does tuva|services)|what services|your services|software company|who are you|about tuva/.test(question)) {
+    const services = SERVICES.map((service) => service.t).join(', ');
+    return `TUVA LABS is a software engineering and digital solutions company in Nairobi, Kenya. We work on ${services.toLowerCase()}. What are you looking to build?`;
+  }
+  if (/where are you|where.*based|location|in kenya|nairobi/.test(question)) {
+    return 'TUVA LABS is based in Nairobi, Kenya and works with organisations in Kenya and beyond.';
   }
   if (/start|contact|quote/.test(question)) {
     return `Share a short description of what you need at ${SITE.email}, and Humphrey can discuss the next steps.`;
@@ -48,7 +59,6 @@ export async function POST(req) {
   if (!rate.allowed) return Response.json({ a: 'You have reached the chat limit. Please try again in a few minutes.' }, { status: 429 });
   const history = Array.isArray(rawHistory) ? rawHistory.filter((m) => ['user', 'model'].includes(m?.role) && typeof m?.text === 'string').slice(-12).map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 1500) }] })) : [];
   const projects = await getProjects();
-  if (rate.degraded) return Response.json({ a: localAnswer(q, projects) });
   const system = assistantSystem(projects);
   try {
     const apiKey = process.env.GEMINI_API_KEY;
