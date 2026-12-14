@@ -41,7 +41,13 @@ export default function AskSheet({ aiAvailable = false }) {
     };
   }, [open]);
   async function ask(text) {
-    text = text.trim(); if (!text || busy) return;
+    text = text.trim(); if (!text) return;
+    if (/\b(?:clear|delete|erase|reset|start over|start fresh)\b.*\b(?:chat|chats|conversation|history)\b|\b(?:new chat|new conversation)\b/i.test(text)) {
+      setMsgs([]);
+      setQ('');
+      return;
+    }
+    if (busy) return;
     const history = msgs.slice(-12).filter((message) => message.t.trim()).map((message) => ({ role: message.r === 'u' ? 'user' : 'model', text: message.t }));
     setMsgs((m) => [...m, { r: 'u', t: text }, { r: 'a', t: '' }]); setQ(''); setBusy(true);
     const setAnswer = (answer, append = false) => setMsgs((m) => m.map((item, i) => i === m.length - 1 ? { ...item, t: append ? item.t + answer : answer } : item));
