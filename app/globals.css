@@ -106,8 +106,10 @@ a.sc:hover{transform:translateY(-3px)}
 .wrap2{position:relative;min-width:0}
 .wc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 2px}.wc::-webkit-scrollbar{display:none}
 .wcard{position:relative;flex:0 0 min(80%,300px);height:142px;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--navy) center center/cover no-repeat;box-shadow:0 12px 26px -15px rgba(0,0,0,.75);text-decoration:none;color:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1);border:1px solid rgba(215,231,239,.14)}
+.wcard-image{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .wcard:hover{transform:translateY(-3px)}.wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,20,.02) 16%,rgba(8,14,20,.16) 48%,rgba(8,14,20,.88) 100%)}
-.wcard .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:700;opacity:.5}
+.wcard .ph{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:18px 20px;background:radial-gradient(ellipse at 85% 12%,rgba(0,194,198,.22),transparent 48%),linear-gradient(145deg,#343a3a,#171a1a);text-align:left}
+.wcard .ph b{max-width:22ch;font-size:clamp(15px,2vw,19px);line-height:1.12;color:#f4f7f7}.wcard .ph small{color:var(--acc);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .wcard .t{position:absolute;z-index:1;left:13px;right:48px;bottom:10px}.wcard h3{font-size:14px}.wcard p{margin:2px 0 0;font-size:11px;color:#e0e6e9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wcard .go{position:absolute;z-index:1;right:10px;bottom:10px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(223,240,246,.62);display:grid;place-items:center;color:#c5fbfc}.wcard .go svg{width:15px;height:15px}
 @media(min-width:900px){.wcard{flex:0 0 calc((100% - 24px)/3)}}

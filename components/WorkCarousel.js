@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 export default function WorkCarousel({ projects }) {
-  const ref = useRef(), resumeRef = useRef(), [can, setCan] = useState({ l: false, r: false }), [paused, setPaused] = useState(false);
+  const ref = useRef(), resumeRef = useRef(), [can, setCan] = useState({ l: false, r: false }), [paused, setPaused] = useState(false), [failed, setFailed] = useState({});
   const upd = () => { const el = ref.current; if (!el) return; setCan({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 }); };
   useEffect(() => { upd(); addEventListener('resize', upd); return () => removeEventListener('resize', upd); }, []);
   useEffect(() => () => clearTimeout(resumeRef.current), []);
@@ -27,8 +27,9 @@ export default function WorkCarousel({ projects }) {
     {can.l && <button className="arr l" aria-label="Previous project" onClick={() => go(-1)}><Icon n="arrowl" /></button>}
     <div className="wc" ref={ref} onScroll={upd} onTouchStart={pauseAuto} onTouchEnd={resumeAuto} onTouchCancel={resumeAuto} onFocusCapture={pauseAuto} onBlurCapture={resumeAuto}>
       {projects.map((p) => (
-        <Link key={p.slug} href={`/projects/${p.slug}`} className="wcard" style={p.image_url ? { backgroundImage: `url("${p.image_url}")` } : undefined}>
-          {!p.image_url && <span className="ph">{p.title[0]}</span>}
+        <Link key={p.slug} href={`/projects/${p.slug}`} className="wcard">
+          {p.image_url && !failed[p.slug] ? <img className="wcard-image" src={p.image_url} alt="" loading="lazy" decoding="async" onError={() => setFailed((state) => ({ ...state, [p.slug]: true }))} /> :
+            <span className="ph"><b>{p.title}</b><small>Project preview</small></span>}
           <div className="t"><h3>{p.title}</h3><p>{p.description}</p></div>
           <span className="go"><Icon n="arrow" /></span>
         </Link>
