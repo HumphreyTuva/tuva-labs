@@ -76,10 +76,10 @@ export default function AskSheet({ aiAvailable = false }) {
   }
   return (<>
     {path === '/' ? <div className="home-actions" aria-label="Quick actions">
-      {aiAvailable && <button className="home-chat" aria-label="Open AI chat" onClick={show}><Icon n="chat" /></button>}
+      {aiAvailable && <button className="home-chat" aria-label="Ask AI about my work" onClick={show}><Icon n="chat" /><span>Ask AI</span></button>}
       <Link className="home-project" href="/contact">Start a Project <Icon n="arrow" /></Link>
     </div> : null}
-    {aiAvailable && <button className="ask" aria-label="Open AI chat" onClick={show}><Icon n="chat" /></button>}
+    {aiAvailable && <button className={'ask' + (path === '/' ? ' ask-home' : '')} aria-label="Ask AI about my work" onClick={show}><Icon n="chat" /><span>Ask AI</span></button>}
     <div className={'dim' + (open ? ' o' : '')} onClick={() => setOpen(false)} />
     <div ref={sheet} className={'sheet' + (open ? ' o' : '')} role="dialog" aria-modal={open} aria-label="Ask about my work" inert={!open}>
       <div className="grab" /><h3>Ask about my work</h3><p>Answers come from my projects, services and experience.</p>

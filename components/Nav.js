@@ -6,8 +6,7 @@ import Icon from './Icon';
 import { SITE } from '@/lib/config';
 const L = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Our Work'], ['/about', 'About'], ['/contact', 'Contact']];
 const T = [['/', 'Home', 'home'], ['/services', 'Services', 'sparkles'], ['/projects', 'Our Work', 'grid'], ['/contact', 'Contact', 'mail']];
-const LOGO_ON_LIGHT = '/logo/tuva-labs-logo-dark-800.png';
-const LOGO_ON_DARK = '/logo/tuva-labs-logo-800.png';
+const LOGO = SITE.logo;
 export default function Nav() {
   const path = usePathname(), top = useRef(), bar = useRef(), menuButton = useRef(), menuSheet = useRef(), [menu, setMenu] = useState(false);
   const on = (h) => (h === '/' ? path === '/' : path.startsWith(h));
@@ -55,11 +54,11 @@ export default function Nav() {
   }, [path]);
   return (<>
     <nav className="top" ref={top}>
-      <Link className="brand" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src={LOGO_ON_LIGHT} /></Link>
+      <Link className="brand" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src={LOGO} /></Link>
       <div className="tl"><span className="pill" />{L.map(([h, l]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}>{l}</Link>)}</div>
       <Link className="btn d gt" href="/contact">Get in Touch <Icon n="plane" /></Link>
     </nav>
-    <Link className="mlogo" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src={path === '/' ? LOGO_ON_DARK : LOGO_ON_LIGHT} /></Link>
+    <Link className="mlogo" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src={LOGO} /></Link>
     <nav className="tabs" ref={bar}>
       <span className="pill" />{T.map(([h, l, i]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
