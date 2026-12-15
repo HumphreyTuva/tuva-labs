@@ -4,7 +4,7 @@ import { Tags } from '@/components/ProjectCard';
 import PageJsonLd from '@/components/PageJsonLd';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
-export const metadata = pageMetadata('/about', 'About the Company', 'Learn about TUVA LABS, a Nairobi software engineering and digital solutions company founded by Humphrey Tuva Ngalla, its approach, expertise and technology stack.', '/graphics/about.webp');
+export const metadata = pageMetadata('/about', 'About the Company', 'TUVA LABS is a registered Kenyan business name operated by Humphrey Tuva Ngalla in Nairobi. Learn about its software engineering services, approach and technology stack.', '/graphics/about.webp');
 const AREAS = ['Custom full-stack web applications, from frontend interfaces to backend systems', 'Fintech software and M-Pesa payment integrations', 'Student management and booking platforms', 'Inventory and point-of-sale software', 'Android mobile applications', 'REST API development and backend systems'];
 export default function About() {
   return (<>
@@ -13,7 +13,7 @@ export default function About() {
     <Banner d="/graphics/about.svg" m="/graphics/about-m.svg" eyebrow="About us" title="Humphrey Tuva Ngalla" text="Full-stack software engineer and founder of Tuva Labs, based in Nairobi, Kenya." />
     <section><div className="wrap two">
       <div className="glass"><h2 className="h2">What we do</h2>
-        <p className="sub">TUVA LABS is a software engineering and digital solutions company in Nairobi, Kenya. We provide custom software development across frontend and backend systems, helping organisations streamline operations and serve their users, from architecture through deployment and maintenance.</p>
+        <p className="sub">TUVA LABS is the registered business name under which software engineer Humphrey Tuva Ngalla carries on business in Kenya. Based in Nairobi, we provide software engineering and digital solutions, including custom software across frontend and backend systems, from architecture through deployment and maintenance.</p>
         <ul className="ticks">{AREAS.map((a) => <li key={a}>{a}</li>)}</ul></div>
       <div className="glass"><h2 className="h2">Tech stack</h2>
         <Tags list={['Python', 'Django', 'Django REST Framework', 'Node.js', 'React', 'JavaScript', 'Tailwind CSS', 'Kotlin', 'Android', 'PostgreSQL', 'MySQL', 'SQLite', 'M-Pesa Daraja', 'Docker', 'Git', 'Linux']} />

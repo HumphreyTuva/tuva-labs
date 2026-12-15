@@ -27,7 +27,7 @@ export const viewport = { viewportFit: 'cover', themeColor: '#e7e9e9' };
 export default function Root({ children }) {
   const company = {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`,
-    name: SITE.name, url: SITE.url,
+    name: SITE.name, legalName: SITE.name, url: SITE.url,
     description: SITE.description, email: SITE.email, telephone: SITE.phone,
     areaServed: [
       { '@type': 'City', name: SITE.city },
