@@ -64,7 +64,11 @@ export async function POST(req) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) return Response.json({ a: localAnswer(q, projects) });
     let model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-    const requestBody = JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [...history, { role: 'user', parts: [{ text: q }] }] });
+    const requestBody = JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [...history, { role: 'user', parts: [{ text: q }] }],
+      generationConfig: { thinkingConfig: { thinkingLevel: 'MINIMAL' }, maxOutputTokens: 384 },
+    });
     const requestModel = (name) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${name}:generateContent`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: requestBody,

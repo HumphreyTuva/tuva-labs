@@ -19,7 +19,11 @@ export async function POST(req) {
   try {
     const configuredModel = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const projects = await getProjects();
-    const requestBody = JSON.stringify({ systemInstruction: { parts: [{ text: assistantSystem(projects) }] }, contents: [...history, { role: 'user', parts: [{ text: q }] }] });
+    const requestBody = JSON.stringify({
+      systemInstruction: { parts: [{ text: assistantSystem(projects) }] },
+      contents: [...history, { role: 'user', parts: [{ text: q }] }],
+      generationConfig: { thinkingConfig: { thinkingLevel: 'MINIMAL' }, maxOutputTokens: 384 },
+    });
     const requestModel = (model) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
