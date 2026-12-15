@@ -50,7 +50,7 @@ export default async function Home() {
         <div className="eyebrow">Our work</div>
         <h2 className="h2">Ideas in Action.</h2>
         <p className="sub">Explore some of our recent projects.</p>
-        <Link className="btn p" style={{ marginTop: 18 }} href="/projects">View Our Portfolio <Icon n="arrow" /></Link>
+        <Link className="btn p" style={{ marginTop: 18 }} href="/projects">View Our Work <Icon n="arrow" /></Link>
       </div>
       <WorkCarousel projects={all.slice(0, 3)} />
     </div></section>
