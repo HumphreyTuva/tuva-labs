@@ -7,6 +7,7 @@ Create a project, run `supabase/schema.sql` in the SQL editor, then copy the pro
 
 ## 2. Prepare your repos (GitHub)
 - Add the topic **`portfolio`** to every repo you want shown. Optional topics: `featured` (shows first on Home), a status (`production`, `live`, `in-development`, `completed`), and tech tags (`django`, `react`, `kotlin`, ...).
+- For private repos, set `GITHUB_TOKEN` in Vercel to a fine-grained token owned by the GitHub account, with the repo selected and **Metadata: Read-only** permission. The sync only publishes repos tagged `portfolio`; private repository source code remains private, though the project's portfolio details will be public.
 - Set the repo's **Website** field to the live URL.
 - Screenshot: the site looks for `preview.png`, `screenshot.png` (also .jpg/.webp, and in `docs/`, `assets/`, `public/`), then the first image in the README, then an automatic screenshot of the live site.
 
