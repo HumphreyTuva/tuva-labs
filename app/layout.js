@@ -29,6 +29,10 @@ export default function Root({ children }) {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`,
     name: SITE.name, url: SITE.url,
     description: SITE.description, email: SITE.email, telephone: SITE.phone,
+    areaServed: [
+      { '@type': 'City', name: SITE.city },
+      { '@type': 'Country', name: SITE.country },
+    ],
     logo: `${SITE.url}${SITE.logo}`,
     founder: { '@id': `${SITE.url}/about#humphrey-tuvalabs` },
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, availableLanguage: ['English'] },
