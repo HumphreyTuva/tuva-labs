@@ -230,3 +230,51 @@ a.sc:hover{transform:translateY(-3px)}
 /* accessibility: contrast fixes */
 :root{--mut:#5c6364;--acc2:var(--ink)}
 .work-intro .eyebrow{color:var(--ink)}
+
+/* Personal portfolio: dark navy and electric cyan theme, scoped to its host page. */
+body:has(.personal-home){--bg:#0b1420;--ink:#eef4ff;--mut:#aab8ca;--line:rgba(148,178,211,.2);--cyan:#08d5ed;--acc:#08d5ed;--acc2:#eaf5ff;--navy:#111d2c;--grad:linear-gradient(105deg,#07d9ed 0%,#0786fa 100%);--glass:rgba(17,30,47,.88);--sh:0 22px 65px -30px rgba(0,0,0,.72);color-scheme:dark;background:radial-gradient(ellipse at 80% 10%,rgba(0,144,255,.13),transparent 32%),radial-gradient(ellipse at 12% 38%,rgba(0,212,239,.07),transparent 35%),#0b1420;color:var(--ink);padding-bottom:0}
+body:has(.personal-home) .top{background:rgba(12,24,38,.86);border-color:rgba(64,179,229,.22);box-shadow:0 12px 36px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04)}
+body:has(.personal-home) .tl a{color:#c8d6e8}
+body:has(.personal-home) .tl a.on{color:#071421}
+body:has(.personal-home) .top .pill{background:var(--grad)}
+body:has(.personal-home) .top .gt{background:rgba(7,21,35,.9);border:1px solid rgba(8,213,237,.45);color:#eaf8ff}
+body:has(.personal-home) .mlogo{background:rgba(12,24,38,.92);border-color:rgba(64,179,229,.25)}
+body:has(.personal-home) .menu{background:rgba(18,32,49,.92);border-color:rgba(127,173,208,.25);color:#eaf4ff}
+body:has(.personal-home) .tabs{background:rgba(14,27,43,.94);border-color:rgba(93,164,207,.24);box-shadow:0 16px 42px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.04)}
+body:has(.personal-home) .tabs a{color:#aab8ca}
+body:has(.personal-home) .tabs a.on{color:#eef7ff}
+body:has(.personal-home) .tabs a+a::before{background:rgba(148,178,211,.18)}
+body:has(.personal-home) .tabs .pill{background:rgba(8,213,237,.12);box-shadow:inset 0 0 0 1px rgba(8,213,237,.3)}
+body:has(.personal-home) .sheet.nav-sheet{background:#101d2c;color:#edf5ff}
+body:has(.personal-home) .nav-sheet .mlinks a{color:#edf5ff}
+body:has(.personal-home) .personal-home{color:#edf4ff}
+body:has(.personal-home) .personal-home .eyebrow{color:#05d7ef}
+body:has(.personal-home) .personal-home .eyebrow::after{background:var(--grad)}
+body:has(.personal-home) .personal-hero{padding-top:clamp(142px,17vw,190px)}
+body:has(.personal-home) .personal-hero::before{inset:0 0 0 34%;background:radial-gradient(ellipse at 65% 42%,rgba(0,151,255,.2),transparent 48%),radial-gradient(ellipse at 100% 65%,rgba(0,219,239,.09),transparent 40%)}
+body:has(.personal-home) .personal-hero-copy .lead{color:#c2cede}
+body:has(.personal-home) .personal-tags span,body:has(.personal-home) .personal-project-tags span,body:has(.personal-home) .personal-stack span{border-color:rgba(114,165,202,.24);background:rgba(20,37,57,.72);color:#d7e5f5}
+body:has(.personal-home) .personal-hero .btn.o,body:has(.personal-home) .personal-all-projects{border-color:rgba(91,168,214,.4);background:rgba(14,29,46,.72);color:#e6f1ff}
+body:has(.personal-home) .personal-portrait-wrap{border-color:rgba(62,181,225,.3);background:linear-gradient(145deg,rgba(22,48,73,.9),rgba(10,22,36,.84));box-shadow:0 25px 80px -35px rgba(0,151,255,.42),inset 0 1px rgba(255,255,255,.08)}
+body:has(.personal-home) .personal-portrait{border:1px solid rgba(118,191,223,.2)}
+body:has(.personal-home) .personal-portrait-note{border-color:rgba(85,180,216,.3);background:rgba(14,29,46,.95);color:#e4f1fc}
+body:has(.personal-home) .personal-proof{border-color:rgba(100,155,194,.17);background:linear-gradient(90deg,rgba(15,30,47,.88),rgba(16,32,51,.62),rgba(15,30,47,.88))}
+body:has(.personal-home) .personal-proof-item{border-left-color:#08d5ed}
+body:has(.personal-home) .personal-proof-item span,body:has(.personal-home) .personal-section .sub{color:#aebdd0}
+body:has(.personal-home) .personal-project{border-color:rgba(103,161,201,.22);background:linear-gradient(145deg,rgba(22,39,59,.97),rgba(13,25,40,.98));box-shadow:0 18px 45px -28px rgba(0,0,0,.85),inset 0 1px rgba(255,255,255,.035)}
+body:has(.personal-home) .personal-project-image{background:linear-gradient(135deg,#10253b,#1c3854);color:#d4e7f9}
+body:has(.personal-home) .personal-project-image img{filter:saturate(.92)}
+body:has(.personal-home) .personal-project-body p,body:has(.personal-home) .personal-focus p,body:has(.personal-home) .personal-timeline-item p{color:#b3c0d1}
+body:has(.personal-home) .personal-project-body>strong,body:has(.personal-home) .personal-about-grid .more{color:#13d5ed}
+body:has(.personal-home) .personal-about{border-top:1px solid rgba(92,163,206,.14);border-bottom:1px solid rgba(92,163,206,.14);background:linear-gradient(100deg,rgba(14,28,44,.86),rgba(18,34,53,.5),rgba(14,28,44,.86))}
+body:has(.personal-home) .personal-stack-card,body:has(.personal-home) .personal-focus{border-color:rgba(103,161,201,.22);background:linear-gradient(145deg,rgba(25,43,64,.9),rgba(15,29,46,.86));box-shadow:0 18px 50px -34px rgba(0,0,0,.8),inset 0 1px rgba(255,255,255,.035)}
+body:has(.personal-home) .personal-stack-card h3,body:has(.personal-home) .personal-focus h3{color:#eef5ff}
+body:has(.personal-home) .personal-focus>span,body:has(.personal-home) .personal-timeline-item>span{color:#12d5ed}
+body:has(.personal-home) .personal-timeline-item{border-left-color:rgba(113,160,194,.35)}
+body:has(.personal-home) .personal-timeline-item::before{border-color:#0b1420;background:#08d5ed;box-shadow:0 0 0 1px #08a9d5,0 0 16px rgba(8,213,237,.3)}
+body:has(.personal-home) .personal-contact-card{border-color:rgba(16,206,240,.36);background:radial-gradient(ellipse at 0 100%,rgba(0,146,255,.18),transparent 40%),linear-gradient(115deg,#14273d,#101c2b 72%);box-shadow:0 24px 70px -42px rgba(0,170,255,.4),inset 0 1px rgba(255,255,255,.05)}
+body:has(.personal-home) .personal-contact-actions>div a{color:#b9c9dc}
+body:has(.personal-home) .personal-footer{color:#9caec2}
+body:has(.personal-home) .personal-footer .wrap{border-top-color:rgba(112,158,193,.22)}
+body:has(.personal-home) .personal-footer-name{color:#e5f0fd}
+@media(max-width:650px){body:has(.personal-home) .personal-hero{padding-top:calc(102px + env(safe-area-inset-top,0px))}body:has(.personal-home) .personal-hero::before{inset:24% 0 0;background:radial-gradient(ellipse at 70% 25%,rgba(0,151,255,.18),transparent 54%)}body:has(.personal-home) .personal-portrait-wrap{width:min(78%,300px)}}
