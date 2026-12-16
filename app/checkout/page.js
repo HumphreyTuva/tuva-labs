@@ -13,6 +13,13 @@ export default function CheckoutPage() {
       <a className="checkout-mark" href="/" aria-label="TUVA LABS home"><img src={SITE.logo} alt="" /></a>
       <div><h1>Pay with M-Pesa</h1><p>SECURE · FAST · EASY</p></div>
     </header>
+    <aside className="checkout-intro" aria-label="Payment security information">
+      <span className="checkout-intro-kicker">SAFE &amp; SIMPLE</span>
+      <h2>Pay securely with M-Pesa</h2>
+      <p>Enter your details and approve the payment request on your phone. Your payment is processed securely by Safaricom.</p>
+      <div className="checkout-points"><span><i aria-hidden="true">✓</i><span><strong>Secure connection</strong><small>Your payment details are protected.</small></span></span><span><i aria-hidden="true">✓</i><span><strong>Phone confirmation</strong><small>Approve the STK prompt to complete payment.</small></span></span></div>
+      <div className="checkout-partners"><img src="/logo/tuva-labs-logo-dark-800.png" alt="TUVA LABS" /><b aria-label="M-Pesa">M-PESA</b></div>
+    </aside>
     <CheckoutForm />
     <footer className="checkout-foot">
       <span className="secure-icon" aria-hidden="true">♢</span>
@@ -20,6 +27,6 @@ export default function CheckoutPage() {
       <b className="mpesa-wordmark">M-PESA</b>
     </footer>
     <p className="checkout-terms">By proceeding, you authorize the M-Pesa payment shown above.</p>
-    <a className="checkout-brand" href="/" aria-label="TUVA LABS">TUVA LABS</a>
+    <a className="checkout-brand" href="/" aria-label="TUVA LABS home"><img src="/logo/tuva-labs-logo-dark-800.png" alt="TUVA LABS" /></a>
   </section>;
 }
