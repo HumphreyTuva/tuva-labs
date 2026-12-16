@@ -153,6 +153,7 @@ a.sc:hover{transform:translateY(-3px)}
 .im,.big{background:var(--navy) center top/cover no-repeat;display:grid;place-items:center;color:#fff;font-weight:700}.im{aspect-ratio:16/10;font-size:44px}
 .project-shot{position:relative;overflow:hidden;background-color:#252929;background-image:radial-gradient(ellipse at 85% 12%,rgba(0,194,198,.22),transparent 48%),linear-gradient(145deg,#343a3a,#171a1a)}
 .project-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+@media(min-width:820px){.big.project-shot img{object-fit:contain}}
 .shot-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;padding:clamp(20px,5vw,38px);background:linear-gradient(110deg,rgba(16,21,22,.92),rgba(25,32,33,.46));text-align:left}
 .shot-fallback::before{content:"";position:absolute;inset:16px;border:1px solid rgba(0,194,198,.22);border-radius:12px;pointer-events:none}
 .shot-fallback b{max-width:22ch;color:#f4f7f7;font-size:clamp(18px,3vw,27px);line-height:1.12}
