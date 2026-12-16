@@ -26,3 +26,20 @@ In Supabase → Table editor → `projects`, change a field (for example `title`
 
 ## Run locally
 `npm install`, copy `.env.example` to `.env.local`, `npm run dev`. Without Supabase variables the site shows built-in sample data.
+
+## M-Pesa invoice checkout
+
+The public amount-entry checkout is available at `/checkout`; add `pay.tuvalabs.co.ke` to the Vercel project to serve it at that domain. Shareable fixed-amount invoice links are also available. Invoice amounts are stored server-side, public URLs use random tokens whose hashes are stored in Supabase, and only the verified Daraja callback marks an invoice paid.
+
+1. Apply `supabase/migrations/20261216_mpesa_payments.sql` and `supabase/migrations/20261216_quick_checkout_rate_limit.sql` in the Supabase SQL Editor.
+2. Add the variables listed in `.env.example` to Vercel. Keep all Daraja credentials, `PAYMENT_LINK_SECRET`, and `MPESA_CALLBACK_TOKEN` server-only. Existing Supabase service-role settings must be present too.
+3. This Till is configured for live checkout with `MPESA_ENV=production` and `MPESA_TRANSACTION_TYPE=CustomerBuyGoodsOnline`. Use the production Daraja app credentials, Till shortcode, and matching Lipa na M-Pesa Online passkey.
+4. Generate separate long random values for `MPESA_CALLBACK_TOKEN` and `PAYMENT_LINK_SECRET`.
+5. After deploy, run this from PowerShell in the repository folder to create a link (it copies the link to your clipboard):
+
+   ```powershell
+   $env:PAYMENT_LINK_SECRET = Read-Host "Enter PAYMENT_LINK_SECRET"
+   .\scripts\new-payment-link.ps1 -AmountKes 25000 -Description "Website project deposit" -ClientName "Client name"
+   ```
+
+For the public amount-entry page, add `pay.tuvalabs.co.ke` under Vercel Project Settings → Domains, then create the DNS record Vercel displays. Its root URL rewrites to `/checkout`. The client can also open a fixed-amount invoice link, enter their Safaricom number, and approve the STK prompt on their phone. Invoice links expire after 30 days. The callback requires the site to be deployed on public HTTPS. STK initiation alone is not proof of payment; wait for the checkout page to report “Payment received” and retain the M-Pesa receipt. Create a new invoice link for another attempt after an unsuccessful request.
