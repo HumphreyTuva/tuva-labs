@@ -33,7 +33,7 @@ The public amount-entry checkout is available at `/checkout`; add `pay.tuvalabs.
 
 1. Apply `supabase/migrations/20261216_mpesa_payments.sql` and `supabase/migrations/20261216_quick_checkout_rate_limit.sql` in the Supabase SQL Editor.
 2. Add the variables listed in `.env.example` to Vercel. Keep all Daraja credentials, `PAYMENT_LINK_SECRET`, and `MPESA_CALLBACK_TOKEN` server-only. Existing Supabase service-role settings must be present too.
-3. This Till is configured for live checkout with `MPESA_ENV=production` and `MPESA_TRANSACTION_TYPE=CustomerBuyGoodsOnline`. Use the production Daraja app credentials, Till shortcode, and matching Lipa na M-Pesa Online passkey.
+3. This Till is configured for live checkout with `MPESA_ENV=production` and `MPESA_TRANSACTION_TYPE=CustomerBuyGoodsOnline`. Use the production Daraja app credentials. Set `MPESA_SHORTCODE` to the Store/Head Office number used for Daraja go-live and the passkey, and set `MPESA_PARTY_B` to the Till number customers pay. These can be different numbers.
 4. Generate separate long random values for `MPESA_CALLBACK_TOKEN` and `PAYMENT_LINK_SECRET`.
 5. After deploy, run this from PowerShell in the repository folder to create a link (it copies the link to your clipboard):
 

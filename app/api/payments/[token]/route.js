@@ -41,12 +41,15 @@ export async function POST(request, { params }) {
     const accessToken = await getDarajaAccessToken();
     const timestamp = darajaTimestamp();
     const shortcode = process.env.MPESA_SHORTCODE;
+    const partyB = process.env.MPESA_TRANSACTION_TYPE === 'CustomerBuyGoodsOnline'
+      ? process.env.MPESA_PARTY_B
+      : (process.env.MPESA_PARTY_B || shortcode);
     const password = Buffer.from(`${shortcode}${process.env.MPESA_PASSKEY}${timestamp}`).toString('base64');
     const callbackUrl = `${new URL(request.url).origin}/api/mpesa/callback/${encodeURIComponent(process.env.MPESA_CALLBACK_TOKEN)}`;
     const response = await fetch(`${darajaBaseUrl()}/mpesa/stkpush/v1/processrequest`, {
       method: 'POST', headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }, cache: 'no-store',
       body: JSON.stringify({ BusinessShortCode: shortcode, Password: password, Timestamp: timestamp,
-        TransactionType: process.env.MPESA_TRANSACTION_TYPE || 'CustomerPayBillOnline', Amount: invoice.amount_kes, PartyA: phone, PartyB: shortcode,
+        TransactionType: process.env.MPESA_TRANSACTION_TYPE || 'CustomerPayBillOnline', Amount: invoice.amount_kes, PartyA: phone, PartyB: partyB,
         PhoneNumber: phone, CallBackURL: callbackUrl, AccountReference: `TUVA${invoice.id.slice(0, 8)}`,
         TransactionDesc: invoice.description.slice(0, 13) }),
     });
