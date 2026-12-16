@@ -12,6 +12,7 @@ export default function CheckoutForm() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
+  const [failureReason, setFailureReason] = useState('');
 
   useEffect(() => {
     if (!token || status === 'paid' || status === 'failed') return undefined;
@@ -20,7 +21,7 @@ export default function CheckoutForm() {
       try {
         const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
         const data = await response.json();
-        if (active && response.ok) setStatus(data.status);
+        if (active && response.ok) { setStatus(data.status); setFailureReason(data.failure_reason || ''); }
       } catch {}
     };
     poll();
@@ -60,7 +61,7 @@ export default function CheckoutForm() {
       <p className="checkout-note">You will receive an M-Pesa prompt on your phone.</p>
       <div className="checkout-security"><span className="checkout-lock" aria-hidden="true">⌑</span><div><strong>100% Secure</strong><small>Your payment is processed securely through Safaricom.</small></div></div>
       {error && <p className="checkout-error" role="alert">{error}</p>}
-      {message && <p className="checkout-result" role="status">{status === 'paid' ? 'Payment received. Thank you!' : status === 'failed' ? 'Payment was not completed. Refresh the page to try again.' : message}</p>}
+      {message && <p className={status === 'failed' ? 'checkout-error' : 'checkout-result'} role={status === 'failed' ? 'alert' : 'status'}>{status === 'paid' ? 'Payment received. Thank you!' : status === 'failed' ? `Payment was not completed${failureReason ? `: ${failureReason}` : '.'}` : message}</p>}
       <div className="checkout-total"><span>TOTAL</span><strong>KES {formatKes(amount)}</strong></div>
       <button className="checkout-pay" type="submit" disabled={busy || waiting || status === 'paid'}>
         {busy ? 'Sending request…' : waiting ? 'Waiting for M-Pesa confirmation…' : status === 'paid' ? 'Payment received' : `Pay KES ${formatKes(amount)}`}

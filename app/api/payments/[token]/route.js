@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 
 async function findInvoice(token) {
   if (!/^[A-Za-z0-9_-]{40,50}$/.test(token || '') || !process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.NEXT_PUBLIC_SUPABASE_URL) return null;
-  const { data } = await admin().from('payment_invoices').select('id,amount_kes,description,status,checkout_request_id,expires_at,mpesa_receipt')
+  const { data } = await admin().from('payment_invoices').select('id,amount_kes,description,status,checkout_request_id,expires_at,mpesa_receipt,result_description')
     .eq('token_hash', hashCheckoutToken(token)).maybeSingle();
   return data;
 }
@@ -17,6 +17,7 @@ export async function GET(_request, { params }) {
   if (!invoice) return NextResponse.json({ error: 'This payment link is invalid or unavailable.' }, { status: 404 });
   return NextResponse.json({ amount_kes: invoice.amount_kes, description: invoice.description, status: invoice.status,
     in_progress: Boolean(invoice.checkout_request_id),
+    failure_reason: invoice.status === 'failed' ? invoice.result_description : null,
     receipt: invoice.status === 'paid' ? invoice.mpesa_receipt : null, expired: new Date(invoice.expires_at) < new Date() },
   { headers: { 'Cache-Control': 'no-store' } });
 }
