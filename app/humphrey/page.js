@@ -31,19 +31,31 @@ const FOCUS = [
 ];
 
 export default async function HumphreyPortfolio() {
-  const projects = (await getProjects()).slice(0, 6);
+  const projects = (await getProjects()).slice(0, 3);
 
   return <div className="personal-home">
     <section className="personal-hero" id="home">
       <div className="wrap personal-hero-grid">
         <div className="personal-hero-copy">
-          <div className="eyebrow">Software engineer · Nairobi, Kenya</div>
+          <div className="eyebrow">Software Engineer - Nairobi, Kenya</div>
           <h1>Building software that <span className="hl">works in the real world.</span></h1>
-          <p className="lead">I’m Humphrey, a full-stack software engineer focused on practical web, mobile and backend systems for businesses and communities.</p>
+          <p className="lead">I&apos;m Humphrey, a full-stack software engineer focused on practical web, mobile and backend systems for businesses and communities.</p>
           <div className="personal-tags">{['React', 'Django', 'Python', 'Kotlin', 'REST APIs'].map((tag) => <span key={tag}>{tag}</span>)}</div>
-          <div className="row personal-actions"><a className="btn p" href="#projects">Explore my work <span aria-hidden="true">→</span></a><a className="btn o" href="/humphrey/humphrey-tuva-cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
+          <div className="row personal-actions"><a className="btn p" href="#projects">Explore my work <span aria-hidden="true">&rarr;</span></a><a className="btn o" href="/humphrey/humphrey-tuva-cv.pdf" download>Download CV <span aria-hidden="true">&darr;</span></a></div>
         </div>
-        <div className="personal-portrait-wrap"><img className="personal-portrait" src="/humphrey/humphrey-tuya.jpeg" alt="Humphrey Tuva Ngalla" fetchPriority="high" /><div className="personal-portrait-note"><span className="personal-status-dot" />Available for select opportunities</div></div>
+        <div className="personal-terminal" aria-label="Featured projects terminal">
+          <div className="personal-terminal-titlebar"><i /><i /><i /><span>Terminal</span></div>
+          <div className="personal-terminal-body">
+            <div className="personal-terminal-line"><b>$</b><strong>whoami</strong></div>
+            <div className="personal-terminal-out">Humphrey Tuva Ngalla</div>
+            <div className="personal-terminal-out">Software Engineer</div>
+            <div className="personal-terminal-line personal-terminal-command"><b>$</b><strong>projects --featured</strong></div>
+            {projects.map((project) => <div className="personal-terminal-project" key={project.slug}><b aria-hidden="true">✓</b><span>{project.title}</span><small>[portfolio]</small></div>)}
+            <div className="personal-terminal-line personal-terminal-command"><b>$</b><strong>mission</strong></div>
+            <div className="personal-terminal-out">Building useful software for real-world needs.</div>
+            <div className="personal-terminal-line personal-terminal-cursor"><b>$</b><i /></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -52,10 +64,10 @@ export default async function HumphreyPortfolio() {
     </div></section>
 
     <section className="personal-section" id="projects"><div className="wrap">
-      <div className="personal-section-heading"><div><div className="eyebrow">Selected work</div><h2 className="h2">Projects with a purpose.</h2><p className="sub">A selection of products and platforms I’ve helped bring to life.</p></div><a className="btn o personal-all-projects" href="https://tuvalabs.co.ke/projects">All projects <span aria-hidden="true">↗</span></a></div>
+      <div className="personal-section-heading"><div><div className="eyebrow">Selected work</div><h2 className="h2">Projects with a purpose.</h2><p className="sub">A selection of products and platforms I&apos;ve helped bring to life.</p></div><a className="btn o personal-all-projects" href="https://tuvalabs.co.ke/projects">All projects <span aria-hidden="true">&nearr;</span></a></div>
       <div className="personal-project-grid">{projects.map((project) => <a className="personal-project" href={`https://tuvalabs.co.ke/projects/${encodeURIComponent(project.slug)}`} key={project.slug}>
         <div className="personal-project-image">{project.image_url ? <img src={project.image_url} alt={`${project.title} preview`} loading="lazy" decoding="async" /> : <span>{project.title}</span>}</div>
-        <div className="personal-project-body"><h3>{project.title}</h3><p>{project.description}</p><div className="personal-project-tags">{(project.languages || []).slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div><strong>View project <span aria-hidden="true">↗</span></strong></div>
+        <div className="personal-project-body"><h3>{project.title}</h3><p>{project.description}</p><div className="personal-project-tags">{(project.languages || []).slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div><strong>View project <span aria-hidden="true">&nearr;</span></strong></div>
       </a>)}</div>
     </div></section>
 

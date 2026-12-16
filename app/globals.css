@@ -347,3 +347,24 @@ body:has(.personal-home) .personal-project{border-radius:14px}
 body:has(.personal-home) .personal-focus,body:has(.personal-home) .personal-stack-card,body:has(.personal-home) .personal-contact-card{border-radius:14px}
 @media(max-width:819px){body:has(.personal-home) .mlogo{display:flex}body:has(.personal-home) .top{display:none}body:has(.personal-home) .personal-hero{padding-top:calc(98px + env(safe-area-inset-top,0px))}body:has(.personal-home) .menu{display:grid}}
 @media(max-width:650px){body:has(.personal-home) .personal-hero::before{background:radial-gradient(ellipse at 70% 25%,rgba(34,197,94,.09),transparent 58%)}}
+body:has(.personal-home) .personal-terminal{min-width:0;overflow:hidden;border:1px solid #232a37;border-radius:14px;background:#11151c;box-shadow:0 20px 60px -20px rgba(0,0,0,.5);font-family:var(--f2),"JetBrains Mono",monospace}
+body:has(.personal-home) .personal-terminal-titlebar{display:flex;align-items:center;gap:8px;padding:13px 17px;border-bottom:1px solid #232a37;background:#161b24}
+body:has(.personal-home) .personal-terminal-titlebar i{width:11px;height:11px;border-radius:50%;background:#ef4444}
+body:has(.personal-home) .personal-terminal-titlebar i:nth-child(2){background:#eab308}
+body:has(.personal-home) .personal-terminal-titlebar i:nth-child(3){background:#22c55e}
+body:has(.personal-home) .personal-terminal-titlebar span{margin-left:9px;color:#9aa3b8;font-size:13px}
+body:has(.personal-home) .personal-terminal-body{min-height:320px;padding:20px 22px 25px;color:#e8eaf0;font-size:clamp(12px,1vw,14px)}
+body:has(.personal-home) .personal-terminal-line{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;line-height:1.5}
+body:has(.personal-home) .personal-terminal-line>b,body:has(.personal-home) .personal-terminal-project>b{color:#22c55e}
+body:has(.personal-home) .personal-terminal-line strong{font-weight:500}
+body:has(.personal-home) .personal-terminal-out{margin:0 0 7px;padding-left:21px;color:#9aa3b8;line-height:1.5}
+body:has(.personal-home) .personal-terminal-command{margin-top:14px}
+body:has(.personal-home) .personal-terminal-project{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;padding-left:21px;color:#9aa3b8;line-height:1.5}
+body:has(.personal-home) .personal-terminal-project span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:has(.personal-home) .personal-terminal-project small{margin-left:auto;color:#22c55e;white-space:nowrap}
+body:has(.personal-home) .personal-terminal-cursor{margin-top:12px}
+body:has(.personal-home) .personal-terminal-cursor i{width:7px;height:14px;background:#22c55e;animation:terminal-blink 1s step-end infinite}
+@keyframes terminal-blink{50%{opacity:0}}
+@media(max-width:1000px){body:has(.personal-home) .personal-terminal-body{min-height:0}}
+@media(max-width:650px){body:has(.personal-home) .personal-terminal-body{padding:17px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){body:has(.personal-home) .personal-terminal-cursor i{animation:none}}
