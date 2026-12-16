@@ -168,8 +168,8 @@ a.sc:hover{transform:translateY(-3px)}
 .big.project-shot{cursor:zoom-in}
 .shot-zoom,.shot-close{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(10,18,22,.78);color:#fff;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.28)}
 .shot-zoom{position:absolute;z-index:2;top:14px;right:14px}.shot-zoom svg,.shot-close svg{width:21px;height:21px}
-.shot-lightbox{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:28px;background:rgba(5,9,12,.96);cursor:zoom-out}
-.shot-lightbox img{display:block;width:auto;height:auto;max-width:96vw;max-height:92dvh;object-fit:contain;border-radius:8px;cursor:default}
+.shot-lightbox{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;box-sizing:border-box;overflow:hidden;padding:28px;background:rgba(5,9,12,.96);cursor:zoom-out}
+.shot-lightbox img{display:block;width:auto;height:auto;max-width:calc(100vw - 56px);max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);object-fit:contain;border-radius:8px;cursor:default}
 .shot-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:1}
 .quote{margin:0;padding:26px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}.quote blockquote{margin:0 0 14px;font-size:17px}.quote b{display:block}.quote span{color:var(--mut);font-size:14px}
 .two{display:grid;gap:18px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
