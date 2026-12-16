@@ -278,3 +278,72 @@ body:has(.personal-home) .personal-footer{color:#9caec2}
 body:has(.personal-home) .personal-footer .wrap{border-top-color:rgba(112,158,193,.22)}
 body:has(.personal-home) .personal-footer-name{color:#e5f0fd}
 @media(max-width:650px){body:has(.personal-home) .personal-hero{padding-top:calc(102px + env(safe-area-inset-top,0px))}body:has(.personal-home) .personal-hero::before{inset:24% 0 0;background:radial-gradient(ellipse at 70% 25%,rgba(0,151,255,.18),transparent 54%)}body:has(.personal-home) .personal-portrait-wrap{width:min(78%,300px)}}
+
+/* Match the supplied portfolio's Sora / Inter / JetBrains Mono and green-on-charcoal palette. */
+body:has(.personal-home){--bg:#0a0d12;--ink:#e8eaf0;--mut:#9aa3b8;--line:#232a37;--cyan:#22c55e;--acc:#22c55e;--acc2:#e8eaf0;--navy:#11151c;--grad:linear-gradient(105deg,#22c55e,#16a34a);--glass:rgba(17,21,28,.94);--sh:0 18px 48px -28px rgba(0,0,0,.9);background:radial-gradient(ellipse at 78% 8%,rgba(34,197,94,.07),transparent 34%),#0a0d12}
+body:has(.personal-home) .personal-home{font-family:var(--f1),Inter,sans-serif;color:#e8eaf0}
+body:has(.personal-home) .personal-home h1,body:has(.personal-home) .personal-home h2,body:has(.personal-home) .personal-home h3,body:has(.personal-home) .personal-brand-name{font-family:var(--f3),Sora,var(--f1),sans-serif}
+body:has(.personal-home) .personal-home .eyebrow,body:has(.personal-home) .personal-tags span,body:has(.personal-home) .personal-project-tags span,body:has(.personal-home) .personal-timeline-item>span{font-family:var(--f2),"JetBrains Mono",monospace}
+body:has(.personal-home) .top{background:rgba(10,13,18,.92);border-color:#232a37;box-shadow:0 14px 32px rgba(0,0,0,.45)}
+body:has(.personal-home) .tl a.on,body:has(.personal-home) .top .pill{background:#22c55e;color:#0a0d12}
+body:has(.personal-home) .top .gt{border-color:#232a37;background:#11151c;color:#e8eaf0}
+body:has(.personal-home) .mlogo,body:has(.personal-home) .menu,body:has(.personal-home) .tabs{border-color:#232a37;background:rgba(17,21,28,.96);color:#e8eaf0}
+body:has(.personal-home) .tabs a{color:#9aa3b8}body:has(.personal-home) .tabs a.on{color:#e8eaf0}
+body:has(.personal-home) .personal-home .eyebrow,body:has(.personal-home) .personal-project-body>strong,body:has(.personal-home) .personal-about-grid .more{color:#22c55e}
+body:has(.personal-home) .personal-home .eyebrow::after{background:#22c55e}
+body:has(.personal-home) .personal-hero::before{background:radial-gradient(ellipse at 70% 35%,rgba(34,197,94,.09),transparent 58%)}
+body:has(.personal-home) .personal-hero-copy .lead{color:#9aa3b8}
+body:has(.personal-home) .personal-home .btn.p{border-radius:8px;background:#22c55e;color:#0a0d12;box-shadow:none}
+body:has(.personal-home) .personal-home .btn.o,body:has(.personal-home) .personal-all-projects{border:1px solid #232a37;border-radius:8px;background:transparent;color:#e8eaf0}
+body:has(.personal-home) .personal-tags span,body:has(.personal-home) .personal-project-tags span,body:has(.personal-home) .personal-stack span{border:1px solid #232a37;border-radius:7px;background:#11151c;color:#9aa3b8}
+body:has(.personal-home) .personal-portrait-wrap{border:1px solid #232a37;border-radius:14px;background:#11151c;box-shadow:0 20px 50px -34px rgba(0,0,0,.9);transform:none}
+body:has(.personal-home) .personal-portrait{border:0;border-radius:9px}
+body:has(.personal-home) .personal-portrait-note{border:1px solid #232a37;border-radius:8px;background:#161b24;color:#e8eaf0;box-shadow:none;transform:none}
+body:has(.personal-home) .personal-status-dot{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.12)}
+body:has(.personal-home) .personal-proof{border-color:#232a37;background:#11151c}
+body:has(.personal-home) .personal-proof-item{border-left-color:#22c55e}
+body:has(.personal-home) .personal-proof-item span,body:has(.personal-home) .personal-section .sub{color:#9aa3b8}
+body:has(.personal-home) .personal-project{border:1px solid #232a37;border-radius:14px;background:#11151c;box-shadow:none}
+body:has(.personal-home) .personal-project:hover{border-color:#354150;box-shadow:0 12px 30px -22px rgba(0,0,0,.8)}
+body:has(.personal-home) .personal-project-image{background:#161b24;color:#9aa3b8}
+body:has(.personal-home) .personal-project-body p,body:has(.personal-home) .personal-focus p,body:has(.personal-home) .personal-timeline-item p{color:#9aa3b8}
+body:has(.personal-home) .personal-project-tags span{background:#161b24}
+body:has(.personal-home) .personal-about{border-color:#232a37;background:#11151c}
+body:has(.personal-home) .personal-stack-card,body:has(.personal-home) .personal-focus{border:1px solid #232a37;border-radius:14px;background:#11151c;box-shadow:none}
+body:has(.personal-home) .personal-focus>span,body:has(.personal-home) .personal-timeline-item>span{color:#22c55e}
+body:has(.personal-home) .personal-timeline-item{border-left-color:#232a37}
+body:has(.personal-home) .personal-timeline-item::before{border-color:#0a0d12;background:#22c55e;box-shadow:0 0 0 1px #16a34a}
+body:has(.personal-home) .personal-contact-card{border:1px solid #232a37;border-radius:14px;background:#11151c;box-shadow:none}
+body:has(.personal-home) .personal-contact-actions>div a{color:#9aa3b8}
+body:has(.personal-home) .personal-footer .wrap{border-top-color:#232a37}
+body:has(.personal-home) .personal-footer-name{color:#e8eaf0}
+body:has(.personal-home) .top{position:sticky;top:0;left:auto;transform:none;width:100%;max-width:none;min-height:72px;padding:10px max(20px,calc((100% - 1240px)/2 + 32px));border:0;border-bottom:1px solid #232a37;border-radius:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:none}
+body:has(.personal-home) .brand.personal-brand{gap:11px;min-width:250px}
+body:has(.personal-home) .personal-mark{position:relative;display:grid;place-items:center;flex:none;width:38px;height:38px;color:#22c55e;font:700 12px var(--f2),monospace}
+body:has(.personal-home) .personal-mark svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(34,197,94,.22))}
+body:has(.personal-home) .personal-mark b{position:relative;z-index:1}
+body:has(.personal-home) .personal-brand-copy{display:flex;flex-direction:column;line-height:1.25;color:#e8eaf0}
+body:has(.personal-home) .personal-brand-copy strong{font:600 14px var(--f3),Sora,sans-serif}
+body:has(.personal-home) .personal-brand-copy small{margin-top:2px;color:#9aa3b8;font-size:11px;font-weight:400}
+body:has(.personal-home) .tl{gap:30px}
+body:has(.personal-home) .tl a{padding:8px 0;border-radius:0;color:#9aa3b8;font-size:14px;font-weight:500}
+body:has(.personal-home) .tl a.on{background:transparent;color:#e8eaf0}
+body:has(.personal-home) .top .pill{top:auto;bottom:0;height:2px;border-radius:2px;background:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.22)}
+body:has(.personal-home) .top .gt{min-height:40px;padding:0 18px;border:0;border-radius:7px;background:#22c55e;color:#0a0d12;font-size:14px}
+body:has(.personal-home) .top .gt:hover{background:#16a34a}
+body:has(.personal-home) .top .gt svg{width:15px;height:15px}
+body:has(.personal-home) .tabs{display:none!important}
+body:has(.personal-home) .mlogo{position:fixed;inset:0 0 auto;width:100%;min-height:66px;padding:10px 70px 10px 18px;border:0;border-bottom:1px solid #232a37;border-radius:0;background:rgba(10,13,18,.96);box-shadow:none}
+body:has(.personal-home) .mlogo.personal-brand{gap:10px}
+body:has(.personal-home) .mlogo .personal-mark{width:36px;height:36px}
+body:has(.personal-home) .personal-brand-copy strong{font-size:13px}
+body:has(.personal-home) .menu{position:fixed;top:9px;right:14px;width:46px;height:46px;border:1px solid #232a37;border-radius:8px;background:#11151c;color:#e8eaf0;box-shadow:none}
+body:has(.personal-home) .personal-sheet-brand{display:flex;align-items:center}
+body:has(.personal-home) .personal-sheet-brand .personal-mark{width:40px;height:40px}
+body:has(.personal-home) .personal-hero{padding-top:clamp(68px,8vw,88px)}
+body:has(.personal-home) .personal-portrait-wrap{border-radius:14px}
+body:has(.personal-home) .personal-portrait{border-radius:9px}
+body:has(.personal-home) .personal-project{border-radius:14px}
+body:has(.personal-home) .personal-focus,body:has(.personal-home) .personal-stack-card,body:has(.personal-home) .personal-contact-card{border-radius:14px}
+@media(max-width:819px){body:has(.personal-home) .mlogo{display:flex}body:has(.personal-home) .top{display:none}body:has(.personal-home) .personal-hero{padding-top:calc(98px + env(safe-area-inset-top,0px))}body:has(.personal-home) .menu{display:grid}}
+@media(max-width:650px){body:has(.personal-home) .personal-hero::before{background:radial-gradient(ellipse at 70% 25%,rgba(34,197,94,.09),transparent 58%)}}
