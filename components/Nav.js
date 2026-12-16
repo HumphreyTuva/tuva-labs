@@ -7,10 +7,20 @@ import { SITE } from '@/lib/config';
 const L = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Our Work'], ['/about', 'About'], ['/contact', 'Contact']];
 const T = [['/', 'Home', 'home'], ['/services', 'Services', 'sparkles'], ['/projects', 'Our Work', 'grid'], ['/contact', 'Contact', 'mail']];
 const LOGO = '/logo/tuvalogo-ui.webp';
-export default function Nav() {
-  const path = usePathname(), top = useRef(), bar = useRef(), menuButton = useRef(), menuSheet = useRef(), [menu, setMenu] = useState(false);
-  const on = (h) => (h === '/' ? path === '/' : path.startsWith(h));
+export default function Nav({ personal = false }) {
+  const path = usePathname(), top = useRef(), bar = useRef(), menuButton = useRef(), menuSheet = useRef(), [menu, setMenu] = useState(false), [activeHash, setActiveHash] = useState('#home');
+  const links = personal ? [['#home', 'Home'], ['#projects', 'Projects'], ['#about', 'About'], ['#experience', 'Experience'], ['#contact', 'Contact']] : L;
+  const tabs = personal ? [['#home', 'Home', 'home'], ['#projects', 'Projects', 'grid'], ['#about', 'About', 'layers'], ['#contact', 'Contact', 'mail']] : T;
+  const on = (h) => personal ? activeHash === (h === '#home' ? '#home' : h) : (h === '/' ? path === '/' : path.startsWith(h));
+  const closeMenu = () => setMenu(false);
   useEffect(() => setMenu(false), [path]);
+  useEffect(() => {
+    if (!personal) return undefined;
+    const update = () => setActiveHash(window.location.hash || '#home');
+    addEventListener('hashchange', update);
+    update();
+    return () => removeEventListener('hashchange', update);
+  }, [personal]);
   useEffect(() => {
     if (!menu) return;
     const previousOverflow = document.body.style.overflow;
@@ -51,16 +61,18 @@ export default function Nav() {
     pos(); addEventListener('scroll', sc, { passive: true }); addEventListener('resize', pos); addEventListener('load', pos);
     b.addEventListener('transitionend', te); b.addEventListener('pointermove', pm);
     return () => { removeEventListener('scroll', sc); removeEventListener('resize', pos); removeEventListener('load', pos); b.removeEventListener('transitionend', te); b.removeEventListener('pointermove', pm); };
-  }, [path]);
+  }, [path, activeHash]);
+  const brand = personal ? <><img className="logo" alt="" src={LOGO} /><span className="personal-brand-name">Humphrey</span></> : <img className="logo" alt="Tuva Labs" src={LOGO} />;
+  const email = personal ? SITE.personalEmail : SITE.email;
   return (<>
     <nav className="top" ref={top}>
-      <Link className="brand" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src={LOGO} /></Link>
-      <div className="tl"><span className="pill" />{L.map(([h, l]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}>{l}</Link>)}</div>
-      <Link className="btn d gt" href="/contact">Get in Touch <Icon n="plane" /></Link>
+      <Link className={'brand' + (personal ? ' personal-brand' : '')} href={personal ? '#home' : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
+      <div className="tl"><span className="pill" />{links.map(([h, l]) => <Link key={h} href={h} onClick={closeMenu} className={on(h) ? 'on' : ''}>{l}</Link>)}</div>
+      <Link className="btn d gt" href={personal ? '#contact' : '/contact'} onClick={closeMenu}>{personal ? 'Hire Me' : 'Get in Touch'} <Icon n="plane" /></Link>
     </nav>
-    <Link className="mlogo" href="/" aria-label="Tuva Labs"><img className="logo" alt="Tuva Labs" src={LOGO} /></Link>
+    <Link className={'mlogo' + (personal ? ' personal-brand' : '')} href={personal ? '#home' : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
     <nav className="tabs" ref={bar}>
-      <span className="pill" />{T.map(([h, l, i]) => <Link key={h} href={h} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
+      <span className="pill" />{tabs.map(([h, l, i]) => <Link key={h} href={h} onClick={closeMenu} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
     <button ref={menuButton} className="menu" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-navigation" onClick={() => setMenu(!menu)}><Icon n={menu ? 'x' : 'menu'} /></button>
     <div className={'dim nav-dim' + (menu ? ' o' : '')} onClick={() => { setMenu(false); menuButton.current?.focus(); }} />
@@ -70,8 +82,8 @@ export default function Nav() {
         <button className="nav-sheet-close" type="button" aria-label="Close menu" onClick={() => { setMenu(false); menuButton.current?.focus(); }}><Icon n="x" /></button>
       </div>
       <div className="mlinks">
-        {L.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
-        {[[SITE.github, 'GitHub'], [SITE.linkedin, 'LinkedIn'], [`mailto:${SITE.email}`, 'Email']].map(([h, l]) => <a key={l} href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noopener">{l}</a>)}
+        {links.map(([h, l]) => <Link key={h} href={h} onClick={closeMenu}>{l}</Link>)}
+        {[[SITE.github, 'GitHub'], [SITE.linkedin, 'LinkedIn'], [`mailto:${email}`, 'Email']].map(([h, l]) => <a key={l} href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noopener">{l}</a>)}
       </div>
     </div>
   </>);

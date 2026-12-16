@@ -1,5 +1,6 @@
 import './globals.css';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import { headers } from 'next/headers';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import AskSheet from '@/components/AskSheet';
@@ -24,7 +25,24 @@ export const metadata = {
   },
 };
 export const viewport = { viewportFit: 'cover', themeColor: '#e7e9e9' };
-export default function Root({ children }) {
+export default async function Root({ children }) {
+  return layoutForHost(children);
+}
+
+async function layoutForHost(children) {
+  const host = (await headers()).get('host')?.split(':')[0].toLowerCase();
+  const personal = host === 'humphrey.tuvalabs.co.ke';
+  const person = {
+    '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://humphrey.tuvalabs.co.ke/#humphrey-ngalla',
+    name: SITE.founder, jobTitle: 'Software Engineer', url: 'https://humphrey.tuvalabs.co.ke', image: `https://humphrey.tuvalabs.co.ke/humphrey/humphrey-tuya.jpeg`,
+    email: SITE.personalEmail, sameAs: [SITE.github, SITE.linkedin], worksFor: { '@id': `${SITE.url}/#organization` },
+  };
+  if (personal) {
+    const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://humphrey.tuvalabs.co.ke/#website', url: 'https://humphrey.tuvalabs.co.ke', name: 'Humphrey Tuva | Software Engineer', publisher: { '@id': person['@id'] }, inLanguage: 'en-KE' };
+    return (<html lang="en" className={`${inter.variable} ${mono.variable}`}><body>
+      <JsonLd data={[person, website]} /><Nav personal /><main>{children}</main>
+    </body></html>);
+  }
   const company = {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#organization`,
     name: SITE.name, legalName: SITE.name, url: SITE.url,
