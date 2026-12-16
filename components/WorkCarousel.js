@@ -16,7 +16,8 @@ export default function WorkCarousel({ projects }) {
       if (box.bottom <= 0 || box.top >= innerHeight) return;
       const step = el.children[0].offsetWidth + 12;
       const last = el.scrollWidth - el.clientWidth;
-      el.scrollTo({ left: el.scrollLeft + step >= last - 4 ? 0 : el.scrollLeft + step, behavior: 'smooth' });
+      const atEnd = el.scrollLeft >= last - 4;
+      el.scrollTo({ left: atEnd ? 0 : Math.min(el.scrollLeft + step, last), behavior: 'smooth' });
     }, 4500);
     return () => clearInterval(timer);
   }, [projects.length, paused]);
