@@ -9,9 +9,10 @@ const T = [['/', 'Home', 'home'], ['/services', 'Services', 'sparkles'], ['/proj
 const LOGO = '/logo/tuvalogo-ui.webp';
 export default function Nav({ personal = false }) {
   const path = usePathname(), top = useRef(), bar = useRef(), menuButton = useRef(), menuSheet = useRef(), [menu, setMenu] = useState(false), [activeHash, setActiveHash] = useState('#home');
-  const links = personal ? [['#home', 'Home'], ['#projects', 'Projects'], ['#about', 'About'], ['#experience', 'Experience'], ['#contact', 'Contact']] : L;
-  const tabs = personal ? [['#home', 'Home', 'home'], ['#projects', 'Projects', 'grid'], ['#about', 'About', 'layers'], ['#contact', 'Contact', 'mail']] : T;
-  const on = (h) => personal ? activeHash === (h === '#home' ? '#home' : h) : (h === '/' ? path === '/' : path.startsWith(h));
+  const personalProjectsPage = personal && path === '/projects';
+  const links = personal ? (personalProjectsPage ? [['/', 'Home'], ['/projects', 'Projects'], ['/#about', 'About'], ['/#experience', 'Experience'], ['/#contact', 'Contact']] : [['#home', 'Home'], ['#projects', 'Projects'], ['#about', 'About'], ['#experience', 'Experience'], ['#contact', 'Contact']]) : L;
+  const tabs = personal ? (personalProjectsPage ? [['/', 'Home', 'home'], ['/projects', 'Projects', 'grid'], ['/#about', 'About', 'layers'], ['/#contact', 'Contact', 'mail']] : [['#home', 'Home', 'home'], ['#projects', 'Projects', 'grid'], ['#about', 'About', 'layers'], ['#contact', 'Contact', 'mail']]) : T;
+  const on = (h) => personal ? (personalProjectsPage ? h === '/projects' : activeHash === (h === '#home' ? '#home' : h)) : (h === '/' ? path === '/' : path.startsWith(h));
   const closeMenu = () => setMenu(false);
   useEffect(() => setMenu(false), [path]);
   useEffect(() => {
@@ -72,11 +73,11 @@ export default function Nav({ personal = false }) {
   const email = personal ? SITE.personalEmail : SITE.email;
   return (<>
     <nav className="top" ref={top}>
-      <Link className={'brand' + (personal ? ' personal-brand' : '')} href={personal ? '#home' : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
+      <Link className={'brand' + (personal ? ' personal-brand' : '')} href={personal ? (personalProjectsPage ? '/' : '#home') : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
       <div className="tl"><span className="pill" />{links.map(([h, l]) => <Link key={h} href={h} onClick={closeMenu} className={on(h) ? 'on' : ''}>{l}</Link>)}</div>
-      <Link className="btn d gt" href={personal ? '#contact' : '/contact'} onClick={closeMenu}>{personal ? 'Hire Me' : 'Get in Touch'} <Icon n="plane" /></Link>
+      <Link className="btn d gt" href={personal ? (personalProjectsPage ? '/#contact' : '#contact') : '/contact'} onClick={closeMenu}>{personal ? 'Hire Me' : 'Get in Touch'} <Icon n="plane" /></Link>
     </nav>
-    <Link className={'mlogo' + (personal ? ' personal-brand' : '')} href={personal ? '#home' : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
+    <Link className={'mlogo' + (personal ? ' personal-brand' : '')} href={personal ? (personalProjectsPage ? '/' : '#home') : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
     <nav className="tabs" ref={bar}>
       <span className="pill" />{tabs.map(([h, l, i]) => <Link key={h} href={h} onClick={closeMenu} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
