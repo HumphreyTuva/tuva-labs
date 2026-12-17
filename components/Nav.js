@@ -6,7 +6,7 @@ import Icon from './Icon';
 import { SITE } from '@/lib/config';
 const L = [['/', 'Home'], ['/services', 'Services'], ['/projects', 'Our Work'], ['/about', 'About'], ['/contact', 'Contact']];
 const T = [['/', 'Home', 'home'], ['/services', 'Services', 'sparkles'], ['/projects', 'Our Work', 'grid'], ['/contact', 'Contact', 'mail']];
-const LOGO = '/logo/tuvalogo-ui.webp';
+const LOGO = '/logo/tuvalogo-ui-optimized.webp';
 export default function Nav({ personal = false }) {
   const path = usePathname(), top = useRef(), bar = useRef(), menuButton = useRef(), menuSheet = useRef(), [menu, setMenu] = useState(false), [activeHash, setActiveHash] = useState('#home');
   const personalBase = path.startsWith('/humphrey') ? '/humphrey' : '';
@@ -90,7 +90,7 @@ export default function Nav({ personal = false }) {
     b.addEventListener('transitionend', te); b.addEventListener('pointermove', pm);
     return () => { removeEventListener('scroll', sc); removeEventListener('resize', pos); removeEventListener('load', pos); b.removeEventListener('transitionend', te); b.removeEventListener('pointermove', pm); };
   }, [path, activeHash]);
-  const brand = personal ? <><span className="personal-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M57 9 83 24Q89 27.5 89 34v32q0 6.5-6 10L57 91q-7 4-14 0L17 76q-6-3.5-6-10V34q0-6.5 6-10L43 9q7-4 14 0Z" /></svg><b>HT</b></span><span className="personal-brand-copy"><strong>Humphrey Tuva Ngalla</strong><small>Software Engineer</small></span></> : <img className="logo" alt="Tuva Labs" src={LOGO} />;
+  const brand = personal ? <><span className="personal-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M57 9 83 24Q89 27.5 89 34v32q0 6.5-6 10L57 91q-7 4-14 0L17 76q-6-3.5-6-10V34q0-6.5 6-10L43 9q7-4 14 0Z" /></svg><b>HT</b></span><span className="personal-brand-copy"><strong>Humphrey Tuva Ngalla</strong><small>Software Engineer</small></span></> : <img className="logo" alt="Tuva Labs" src={LOGO} fetchPriority="high" />;
   const email = personal ? SITE.personalEmail : SITE.email;
   return (<>
     <nav className="top" ref={top}>
