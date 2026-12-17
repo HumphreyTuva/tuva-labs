@@ -407,3 +407,6 @@ html:has(.personal-home){scroll-behavior:smooth;scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){html:has(.personal-home){scroll-behavior:auto}}
 .personal-projects-page .personal-section{padding-top:clamp(118px,14vw,164px)}
 body:has(.personal-home) .personal-home .eyebrow{display:none}
+
+.personal-home #projects .personal-project-body p{min-height:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
