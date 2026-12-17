@@ -9,16 +9,16 @@ function localAnswer(q, projects) {
   const matches = projects.filter((p) => question.includes(p.title.toLowerCase()));
 
   if (/^(hi|hello|hey|good morning|good afternoon|good evening)[!. ]*$/.test(question.trim())) {
-    return `Hi! I'm TUVA LABS' portfolio assistant. Ask me about our projects, services, technologies, or starting a project.`;
+    return `Hi! I'm the TUVA LABS website assistant. Ask me about our services, project examples, or starting a project.`;
   }
   if (/^(okay|ok|thanks|thank you|got it)[.! ]*$/.test(question.trim())) {
-    return `You're welcome. You can ask me about Humphrey's projects, technologies, availability, or how to start a project.`;
+    return `You're welcome. Ask me about TUVA LABS services, project examples, or how to discuss a project with us.`;
   }
   if (matches.length) {
     return matches.map((p) => `${p.title}: ${p.description} Built with ${(p.languages || []).join(', ')}${p.live_url ? `. See it at ${p.live_url}` : ''}.`).join(' ');
   }
   if (/next\.?\s?js|nextjs/.test(question)) {
-    return 'Yes. This TUVA LABS portfolio is built with Next.js. The listed portfolio projects also use technologies including Django, React, PostgreSQL, Kotlin and REST APIs.';
+    return 'Yes. The TUVA LABS website is built with Next.js. Our project examples also use technologies including Django, React, PostgreSQL, Kotlin and REST APIs.';
   }
   if (/what (do you|does tuva|services)|what services|your services|software company|who are you|about tuva/.test(question)) {
     const services = SERVICES.map((service) => service.t).join(', ');
@@ -28,11 +28,11 @@ function localAnswer(q, projects) {
     return 'TUVA LABS is based in Nairobi, Kenya and works with organisations in Kenya and beyond.';
   }
   if (/start|contact|quote/.test(question)) {
-    return `Share a short description of what you need at ${SITE.email}, and Humphrey can discuss the next steps.`;
+    return `Share a short description of what your organisation needs at ${SITE.email}, and the TUVA LABS team will discuss the next steps with you.`;
   }
   if (/built|project|portfolio|work|experience/.test(question)) {
     const recent = projects.slice(0, 3).map((p) => `${p.title}: ${p.description}`).join(' ');
-    return recent || `You can browse current projects on the ${SITE.name} portfolio. Contact ${SITE.email} if you would like details about specific work.`;
+    return recent || `You can browse project examples on the ${SITE.name} website. Contact ${SITE.email} if you would like details about specific work.`;
   }
   if (/mobile|android|app/.test(question)) {
     const mobile = projects.filter((p) => (p.languages || []).some((language) => /android|kotlin|mobile/i.test(language)));
@@ -43,12 +43,12 @@ function localAnswer(q, projects) {
     return 'Yes. TUVA LABS offers M-Pesa Daraja integrations for websites, apps and business systems. Share your requirements at ' + SITE.email + '.';
   }
   if (/hire|available|availability|job|contract|freelance|full.?time/.test(question)) {
-    return 'Humphrey is open to contract and full-time opportunities. You can get in touch at ' + SITE.email + '.';
+    return 'TUVA LABS works with organisations on software projects and delivery needs. Share your requirements at ' + SITE.email + ' to discuss a fit.';
   }
   if (/skill|technology|tech stack|language/.test(question)) {
-    return 'The portfolio projects use Django, React, PostgreSQL, Python, Kotlin, Android, Room and REST APIs. Humphrey also builds web and mobile apps, APIs, AI solutions and business automation.';
+    return 'Our project examples use Django, React, PostgreSQL, Python, Kotlin, Android, Room and REST APIs. TUVA LABS builds web and mobile apps, APIs, AI solutions and business automation.';
   }
-  return `I can help with questions about Humphrey's projects, skills and availability. For anything else, contact him at ${SITE.email}.`;
+  return `I can help with questions about TUVA LABS services and project examples. For anything else, contact us at ${SITE.email}.`;
 }
 
 export async function POST(req) {
