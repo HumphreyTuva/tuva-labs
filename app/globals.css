@@ -403,3 +403,5 @@ body:has(.personal-home) .personal-project-body>strong span{display:inline-block
 body:has(.personal-home) .personal-project:hover .personal-project-body>strong span,body:has(.personal-home) .personal-project:focus-visible .personal-project-body>strong span{transform:translate(3px,-3px)}
 @keyframes personal-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){body:has(.personal-home) *,body:has(.personal-home) *::before,body:has(.personal-home) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+html:has(.personal-home){scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html:has(.personal-home){scroll-behavior:auto}}

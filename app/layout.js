@@ -31,7 +31,7 @@ async function layoutForHost(children) {
   const personal = host === 'humphrey.tuvalabs.co.ke';
   const person = {
     '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://humphrey.tuvalabs.co.ke/#humphrey-ngalla',
-    name: SITE.founder, jobTitle: 'Software Engineer', url: 'https://humphrey.tuvalabs.co.ke', image: `https://humphrey.tuvalabs.co.ke/humphrey/humphrey-tuya.jpeg`,
+    name: SITE.founder, jobTitle: 'Software Engineer', url: 'https://humphrey.tuvalabs.co.ke', image: `https://humphrey.tuvalabs.co.ke/humphrey/humphrey-tuva.jpeg`,
     email: SITE.personalEmail, sameAs: [SITE.github, SITE.linkedin], worksFor: { '@id': `${SITE.url}/#organization` },
   };
   if (personal) {

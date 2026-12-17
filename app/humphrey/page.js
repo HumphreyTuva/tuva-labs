@@ -9,9 +9,9 @@ export const metadata = {
   openGraph: {
     type: 'website', title: 'Humphrey Tuva | Software Engineer',
     description: 'Full-stack software engineer and founder of TUVA LABS, building web, mobile and backend products in Nairobi, Kenya.',
-    url: 'https://humphrey.tuvalabs.co.ke/', images: ['/humphrey/humphrey-tuya.jpeg'],
+    url: 'https://humphrey.tuvalabs.co.ke/', images: ['/humphrey/humphrey-tuva.jpeg'],
   },
-  twitter: { card: 'summary_large_image', title: 'Humphrey Tuva | Software Engineer', images: ['/humphrey/humphrey-tuya.jpeg'] },
+  twitter: { card: 'summary_large_image', title: 'Humphrey Tuva | Software Engineer', images: ['/humphrey/humphrey-tuva.jpeg'] },
 };
 
 export const revalidate = 300;
