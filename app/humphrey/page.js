@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getPersonalProjects } from '@/lib/personal-projects';
 import { SITE } from '@/lib/config';
+import WorkCarousel from '@/components/WorkCarousel';
 
 export const metadata = {
   metadataBase: new URL('https://humphrey.tuvalabs.co.ke'),
@@ -64,12 +65,14 @@ export default async function HumphreyPortfolio() {
       {[['3+', 'Years building software'], ['10+', 'Products & systems'], ['Kenya', 'Based in Nairobi'], ['Full stack', 'Web, mobile & backend']].map(([value, label]) => <div className="personal-proof-item" key={label}><strong>{value}</strong><span>{label}</span></div>)}
     </div></section>
 
-    <section className="personal-section" id="projects"><div className="wrap">
-      <div className="personal-section-heading"><div><div className="eyebrow">My projects</div><h2 className="h2">Projects with a purpose.</h2><p className="sub">Selected work across web, mobile, and business software.</p></div><Link className="btn o personal-all-projects" href="/humphrey/projects">View all projects <span aria-hidden="true">&rarr;</span></Link></div>
-      {projects.length ? <div className="personal-project-grid">{projects.slice(0, 3).map((project) => <a className="personal-project" href={project.live_url || project.repo_url || '#projects'} target={project.live_url || project.repo_url ? '_blank' : undefined} rel={project.live_url || project.repo_url ? 'noreferrer' : undefined} key={project.slug}>
-        <div className="personal-project-image">{project.image_url ? <img src={project.image_url} alt={`${project.title} preview`} loading="lazy" decoding="async" /> : <span>{project.title}</span>}</div>
-        <div className="personal-project-body"><h3>{project.title}</h3><p>{project.description}</p><strong>{project.live_url ? 'View live project' : 'View source code'} <span aria-hidden="true">&nearr;</span></strong></div>
-      </a>)}</div> : <p className="sub personal-project-empty">No projects published yet. Check back soon.</p>}
+    <section className="work-band personal-work-band" id="projects"><div className="wrap work">
+      <div className="work-intro">
+        <div className="eyebrow">My work</div>
+        <h2 className="h2">Ideas in Action.</h2>
+        <p className="sub">Explore some of my recent projects.</p>
+        <Link className="btn p" style={{ marginTop: 18 }} href="/humphrey/projects">View All Projects <span aria-hidden="true">&rarr;</span></Link>
+      </div>
+      {projects.length ? <WorkCarousel projects={projects.slice(0, 3)} hrefBase="/projects" /> : <p className="sub personal-project-empty">No projects published yet. Check back soon.</p>}
     </div></section>
 
     <section className="personal-section personal-about" id="about"><div className="wrap personal-about-grid">

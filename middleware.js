@@ -6,6 +6,7 @@ export function middleware(request) {
     if (request.nextUrl.pathname === '/') return NextResponse.rewrite(new URL('/humphrey', request.url));
     if (request.nextUrl.pathname === '/humphrey/projects') return NextResponse.redirect(new URL('/projects', request.url));
     if (request.nextUrl.pathname === '/projects') return NextResponse.rewrite(new URL('/humphrey/projects', request.url));
+    if (request.nextUrl.pathname.startsWith('/projects/')) return NextResponse.rewrite(new URL(`/humphrey${request.nextUrl.pathname}`, request.url));
     if (!request.nextUrl.pathname.startsWith('/_next/')) {
       return NextResponse.redirect(new URL('/', request.url));
     }
