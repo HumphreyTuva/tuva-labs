@@ -67,7 +67,7 @@ export default async function HumphreyPortfolio() {
       <div className="personal-section-heading"><div><div className="eyebrow">My projects</div><h2 className="h2">Projects with a purpose.</h2><p className="sub">Independent products and platforms I&apos;ve built.</p></div></div>
       <div className="personal-project-grid">{projects.map((project) => <a className="personal-project" href={project.live_url || project.repo_url} target="_blank" rel="noreferrer" key={project.slug}>
         <div className="personal-project-image">{project.image_url ? <img src={project.image_url} alt={`${project.title} preview`} loading="lazy" decoding="async" /> : <span>{project.title}</span>}</div>
-        <div className="personal-project-body"><h3>{project.title}</h3><p>{project.description}</p><div className="personal-project-tags">{(project.languages || []).slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div><strong>View project <span aria-hidden="true">&nearr;</span></strong></div>
+        <div className="personal-project-body"><h3>{project.title}</h3><p>{project.description}</p><div className="personal-project-tags">{(project.languages || []).slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div><strong>{project.live_url ? 'View live project' : 'View source code'} <span aria-hidden="true">&nearr;</span></strong></div>
       </a>)}</div>
     </div></section>
 

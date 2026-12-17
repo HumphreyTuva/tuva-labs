@@ -1,14 +1,10 @@
 import './globals.css';
-import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
 import { headers } from 'next/headers';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import AskSheet from '@/components/AskSheet';
 import JsonLd from '@/components/JsonLd';
 import { SITE } from '@/lib/config';
-const inter = Inter({ subsets: ['latin'], variable: '--f1' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--f2' });
-const sora = Sora({ subsets: ['latin'], variable: '--f3', weight: ['400', '600', '700', '800'] });
 const title = 'TUVA LABS | Software Engineering & Digital Solutions in Nairobi, Kenya';
 const description = SITE.description;
 export const metadata = {
@@ -40,7 +36,7 @@ async function layoutForHost(children) {
   };
   if (personal) {
     const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://humphrey.tuvalabs.co.ke/#website', url: 'https://humphrey.tuvalabs.co.ke', name: 'Humphrey Tuva | Software Engineer', publisher: { '@id': person['@id'] }, inLanguage: 'en-KE' };
-    return (<html lang="en" className={`${inter.variable} ${mono.variable} ${sora.variable}`}><body>
+    return (<html lang="en"><body>
       <JsonLd data={[person, website]} /><Nav personal /><main>{children}</main>
     </body></html>);
   }
@@ -57,7 +53,7 @@ async function layoutForHost(children) {
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, availableLanguage: ['English'] },
   };
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': `${SITE.url}/#organization` }, inLanguage: 'en-KE' };
-  return (<html lang="en" className={`${inter.variable} ${mono.variable} ${sora.variable}`}><body>
+  return (<html lang="en"><body>
     <JsonLd data={[company, website]} /><Nav /><main>{children}</main><Footer /><AskSheet aiAvailable={Boolean(process.env.GEMINI_API_KEY)} />
   </body></html>);
 }
