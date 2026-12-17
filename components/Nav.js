@@ -16,7 +16,7 @@ export default function Nav({ personal = false }) {
   const personalSection = (id) => personalProjectsPage ? `${personalHome}#${id}` : `#${id}`;
   const links = personal ? (personalProjectsPage ? [[personalHome, 'Home'], [personalProjects, 'Projects'], [personalSection('about'), 'About'], [personalSection('experience'), 'Experience'], [personalSection('contact'), 'Contact']] : [['#home', 'Home'], ['#projects', 'Projects'], ['#about', 'About'], ['#experience', 'Experience'], ['#contact', 'Contact']]) : L;
   const tabs = personal ? (personalProjectsPage ? [[personalHome, 'Home', 'home'], [personalProjects, 'Projects', 'grid'], [personalSection('about'), 'About', 'layers'], [personalSection('contact'), 'Contact', 'mail']] : [['#home', 'Home', 'home'], ['#projects', 'Projects', 'grid'], ['#about', 'About', 'layers'], ['#contact', 'Contact', 'mail']]) : T;
-  const on = (h) => personal ? (personalProjectsPage ? h === '/projects' : activeHash === (h === '#home' ? '#home' : h)) : (h === '/' ? path === '/' : path.startsWith(h));
+  const on = (h) => personal ? (personalProjectsPage ? h.endsWith('/projects') : activeHash === (h === '#home' ? '#home' : h)) : (h === '/' ? path === '/' : path.startsWith(h));
   const closeMenu = () => setMenu(false);
   useEffect(() => setMenu(false), [path]);
   useEffect(() => {
@@ -25,16 +25,26 @@ export default function Nav({ personal = false }) {
       setActiveHash('');
       return undefined;
     }
-    const update = () => setActiveHash(window.location.hash || '#home');
-    addEventListener('hashchange', update);
-    update();
     const sections = links.map(([hash]) => document.getElementById(hash.slice(1))).filter(Boolean);
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveHash(`#${visible.target.id}`);
-    }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.15, 0.4] });
-    sections.forEach((section) => observer.observe(section));
-    return () => { removeEventListener('hashchange', update); observer.disconnect(); };
+    const update = () => {
+      const marker = (top.current?.getBoundingClientRect().bottom || 84) + 24;
+      const current = sections.filter((section) => section.getBoundingClientRect().top <= marker).at(-1) || sections[0];
+      if (current) setActiveHash((active) => active === `#${current.id}` ? active : `#${current.id}`);
+    };
+    const updateFromHash = () => {
+      const hash = window.location.hash;
+      if (hash && sections.some((section) => `#${section.id}` === hash)) setActiveHash(hash);
+      requestAnimationFrame(update);
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    addEventListener('hashchange', updateFromHash);
+    requestAnimationFrame(update);
+    return () => {
+      removeEventListener('scroll', update);
+      removeEventListener('resize', update);
+      removeEventListener('hashchange', updateFromHash);
+    };
   }, [personal, personalProjectsPage, path]);
   useEffect(() => {
     if (!menu) return;
