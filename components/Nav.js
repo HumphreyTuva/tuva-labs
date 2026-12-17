@@ -11,17 +11,19 @@ export default function Nav({ personal = false }) {
   const path = usePathname(), top = useRef(), bar = useRef(), menuButton = useRef(), menuSheet = useRef(), [menu, setMenu] = useState(false), [activeHash, setActiveHash] = useState('#home');
   const personalBase = path.startsWith('/humphrey') ? '/humphrey' : '';
   const personalProjectsPage = personal && path.endsWith('/projects');
+  const personalProjectDetail = personal && /^\/(?:humphrey\/)?projects\/[^/]+$/.test(path);
+  const personalSubpage = personalProjectsPage || personalProjectDetail;
   const personalHome = personalBase || '/';
   const personalProjects = `${personalBase}/projects`;
-  const personalSection = (id) => personalProjectsPage ? `${personalHome}#${id}` : `#${id}`;
-  const links = personal ? (personalProjectsPage ? [[personalHome, 'Home'], [personalProjects, 'Projects'], [personalSection('about'), 'About'], [personalSection('experience'), 'Experience'], [personalSection('contact'), 'Contact']] : [['#home', 'Home'], ['#projects', 'Projects'], ['#about', 'About'], ['#experience', 'Experience'], ['#contact', 'Contact']]) : L;
-  const tabs = personal ? (personalProjectsPage ? [[personalHome, 'Home', 'home'], [personalProjects, 'Projects', 'grid'], [personalSection('about'), 'About', 'layers'], [personalSection('contact'), 'Contact', 'mail']] : [['#home', 'Home', 'home'], ['#projects', 'Projects', 'grid'], ['#about', 'About', 'layers'], ['#contact', 'Contact', 'mail']]) : T;
-  const on = (h) => personal ? (personalProjectsPage ? h.endsWith('/projects') : activeHash === (h === '#home' ? '#home' : h)) : (h === '/' ? path === '/' : path.startsWith(h));
+  const personalSection = (id) => personalSubpage ? `${personalHome}#${id}` : `#${id}`;
+  const links = personal ? (personalSubpage ? [[personalHome, 'Home'], [personalProjects, 'Projects'], [personalSection('about'), 'About'], [personalSection('experience'), 'Experience'], [personalSection('contact'), 'Contact']] : [['#home', 'Home'], ['#projects', 'Projects'], ['#about', 'About'], ['#experience', 'Experience'], ['#contact', 'Contact']]) : L;
+  const tabs = personal ? (personalSubpage ? [[personalHome, 'Home', 'home'], [personalProjects, 'Projects', 'grid'], [personalSection('about'), 'About', 'layers'], [personalSection('contact'), 'Contact', 'mail']] : [['#home', 'Home', 'home'], ['#projects', 'Projects', 'grid'], ['#about', 'About', 'layers'], ['#contact', 'Contact', 'mail']]) : T;
+  const on = (h) => personal ? (personalSubpage ? h.endsWith('/projects') && personalProjectsPage : activeHash === (h === '#home' ? '#home' : h)) : (h === '/' ? path === '/' : path.startsWith(h));
   const closeMenu = () => setMenu(false);
   useEffect(() => setMenu(false), [path]);
   useEffect(() => {
     if (!personal) return undefined;
-    if (personalProjectsPage) {
+    if (personalSubpage) {
       setActiveHash('');
       return undefined;
     }
@@ -48,7 +50,7 @@ export default function Nav({ personal = false }) {
       removeEventListener('resize', update);
       removeEventListener('hashchange', updateFromHash);
     };
-  }, [personal, personalProjectsPage, path]);
+  }, [personal, personalSubpage, path]);
   useEffect(() => {
     if (!menu) return;
     const previousOverflow = document.body.style.overflow;
@@ -94,11 +96,11 @@ export default function Nav({ personal = false }) {
   const email = personal ? SITE.personalEmail : SITE.email;
   return (<>
     <nav className="top" ref={top}>
-      <Link className={'brand' + (personal ? ' personal-brand' : '')} href={personal ? (personalProjectsPage ? personalHome : '#home') : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
+      <Link className={'brand' + (personal ? ' personal-brand' : '')} href={personal ? (personalSubpage ? personalHome : '#home') : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
       <div className="tl"><span className="pill" />{links.map(([h, l]) => <Link key={h} href={h} onClick={closeMenu} className={on(h) ? 'on' : ''}>{l}</Link>)}</div>
-      <Link className="btn d gt" href={personal ? (personalProjectsPage ? personalSection('contact') : '#contact') : '/contact'} onClick={closeMenu}>{personal ? 'Hire Me' : 'Get in Touch'} <Icon n="plane" /></Link>
+      <Link className="btn d gt" href={personal ? (personalSubpage ? personalSection('contact') : '#contact') : '/contact'} onClick={closeMenu}>{personal ? 'Hire Me' : 'Get in Touch'} <Icon n="plane" /></Link>
     </nav>
-    <Link className={'mlogo' + (personal ? ' personal-brand' : '')} href={personal ? (personalProjectsPage ? personalHome : '#home') : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
+    <Link className={'mlogo' + (personal ? ' personal-brand' : '')} href={personal ? (personalSubpage ? personalHome : '#home') : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
     <nav className="tabs" ref={bar}>
       <span className="pill" />{tabs.map(([h, l, i]) => <Link key={h} href={h} onClick={closeMenu} className={on(h) ? 'on' : ''}><i><Icon n={i} /></i>{l}</Link>)}
     </nav>
