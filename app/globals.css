@@ -294,6 +294,7 @@ body:has(.personal-home) .personal-home .eyebrow::after{background:#22c55e}
 body:has(.personal-home) .personal-hero::before{background:radial-gradient(ellipse at 70% 35%,rgba(34,197,94,.09),transparent 58%)}
 body:has(.personal-home) .personal-hero-copy .lead{color:#9aa3b8}
 body:has(.personal-home) .personal-home .btn.p{border-radius:8px;background:#22c55e;color:#0a0d12;box-shadow:none}
+body:has(.personal-project-detail) .personal-project-detail .row .btn:not(.p){border-color:#354150;border-radius:8px;background:#161b24;color:#e8eaf0}
 body:has(.personal-home) .personal-home .btn.o,body:has(.personal-home) .personal-all-projects{border:1px solid #232a37;border-radius:8px;background:transparent;color:#e8eaf0}
 body:has(.personal-home) .personal-tags span,body:has(.personal-home) .personal-project-tags span,body:has(.personal-home) .personal-stack span{border:1px solid #232a37;border-radius:7px;background:#11151c;color:#9aa3b8}
 body:has(.personal-home) .personal-portrait-wrap{border:1px solid #232a37;border-radius:14px;background:#11151c;box-shadow:0 20px 50px -34px rgba(0,0,0,.9);transform:none}
