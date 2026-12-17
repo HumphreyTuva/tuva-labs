@@ -18,7 +18,7 @@ export default function Nav({ personal = false }) {
   const personalSection = (id) => personalSubpage ? `${personalHome}#${id}` : `#${id}`;
   const links = personal ? (personalSubpage ? [[personalHome, 'Home'], [personalProjects, 'Projects'], [personalSection('about'), 'About'], [personalSection('experience'), 'Experience'], [personalSection('contact'), 'Contact']] : [['#home', 'Home'], ['#projects', 'Projects'], ['#about', 'About'], ['#experience', 'Experience'], ['#contact', 'Contact']]) : L;
   const tabs = personal ? (personalSubpage ? [[personalHome, 'Home', 'home'], [personalProjects, 'Projects', 'grid'], [personalSection('about'), 'About', 'layers'], [personalSection('contact'), 'Contact', 'mail']] : [['#home', 'Home', 'home'], ['#projects', 'Projects', 'grid'], ['#about', 'About', 'layers'], ['#contact', 'Contact', 'mail']]) : T;
-  const on = (h) => personal ? (personalSubpage ? h.endsWith('/projects') && personalProjectsPage : activeHash === (h === '#home' ? '#home' : h)) : (h === '/' ? path === '/' : path.startsWith(h));
+  const on = (h) => personal ? (personalSubpage ? h.endsWith('/projects') && (personalProjectsPage || personalProjectDetail) : activeHash === (h === '#home' ? '#home' : h)) : (h === '/' ? path === '/' : path.startsWith(h));
   const closeMenu = () => setMenu(false);
   useEffect(() => setMenu(false), [path]);
   useEffect(() => {

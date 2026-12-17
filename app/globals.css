@@ -233,6 +233,7 @@ a.sc:hover{transform:translateY(-3px)}
 
 /* Personal portfolio: dark navy and electric cyan theme, scoped to its host page. */
 body:has(.personal-home){--bg:#0b1420;--ink:#eef4ff;--mut:#aab8ca;--line:rgba(148,178,211,.2);--cyan:#08d5ed;--acc:#08d5ed;--acc2:#eaf5ff;--navy:#111d2c;--grad:linear-gradient(105deg,#07d9ed 0%,#0786fa 100%);--glass:rgba(17,30,47,.88);--sh:0 22px 65px -30px rgba(0,0,0,.72);color-scheme:dark;background:radial-gradient(ellipse at 80% 10%,rgba(0,144,255,.13),transparent 32%),radial-gradient(ellipse at 12% 38%,rgba(0,212,239,.07),transparent 35%),#0b1420;color:var(--ink);padding-bottom:0}
+body:has(.personal-home){--ht-surface:#111e2f;--ht-raised:#17283d;--ht-text:#eef4ff;--ht-muted:#aab8ca;--ht-accent:#08d5ed;--ht-success:#22c55e;--ht-border:rgba(148,178,211,.2);--ht-focus:#67e8f9}
 body:has(.personal-home) .top{background:rgba(12,24,38,.86);border-color:rgba(64,179,229,.22);box-shadow:0 12px 36px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04)}
 body:has(.personal-home) .tl a{color:#c8d6e8}
 body:has(.personal-home) .tl a.on{color:#071421}
@@ -294,7 +295,9 @@ body:has(.personal-home) .personal-home .eyebrow::after{background:#22c55e}
 body:has(.personal-home) .personal-hero::before{background:radial-gradient(ellipse at 70% 35%,rgba(34,197,94,.09),transparent 58%)}
 body:has(.personal-home) .personal-hero-copy .lead{color:#9aa3b8}
 body:has(.personal-home) .personal-home .btn.p{border-radius:8px;background:#22c55e;color:#0a0d12;box-shadow:none}
-body:has(.personal-project-detail) .personal-project-detail .row .btn:not(.p){border-color:#354150;border-radius:8px;background:#161b24;color:#e8eaf0}
+body:has(.personal-project-detail) .personal-project-detail .row .btn:not(.p){border-color:var(--ht-border);border-radius:8px;background:var(--ht-raised);color:var(--ht-text)}
+body:has(.personal-project-detail) .personal-project-detail .lead{color:var(--ht-muted);max-width:70ch;line-height:1.6}
+body:has(.personal-project-detail) .personal-project-detail .back{color:var(--ht-muted)}
 body:has(.personal-home) .personal-home .btn.o,body:has(.personal-home) .personal-all-projects{border:1px solid #232a37;border-radius:8px;background:transparent;color:#e8eaf0}
 body:has(.personal-home) .personal-tags span,body:has(.personal-home) .personal-project-tags span,body:has(.personal-home) .personal-stack span{border:1px solid #232a37;border-radius:7px;background:#11151c;color:#9aa3b8}
 body:has(.personal-home) .personal-portrait-wrap{border:1px solid #232a37;border-radius:14px;background:#11151c;box-shadow:0 20px 50px -34px rgba(0,0,0,.9);transform:none}

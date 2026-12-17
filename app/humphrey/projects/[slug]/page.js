@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
 export default async function HumphreyProject({ params }) {
   const project = await getProject((await params).slug);
   if (!project) notFound();
-  return <main className="personal-home personal-project-detail"><section className="personal-section"><div className="wrap">
+  return <div className="personal-home personal-project-detail"><section className="personal-section"><div className="wrap">
     <Link className="back" href="/projects">← My projects</Link>
     <h1 className="h1s">{project.title}</h1>
     <p className="lead">{project.description}</p>
@@ -24,5 +24,5 @@ export default async function HumphreyProject({ params }) {
       {project.live_url && <a className="btn p" href={project.live_url} target="_blank" rel="noreferrer">Visit live site</a>}
       {project.repo_url && <a className="btn" href={project.repo_url} target="_blank" rel="noreferrer">View source code</a>}
     </div>
-  </div></section></main>;
+  </div></section></div>;
 }
