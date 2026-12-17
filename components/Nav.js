@@ -28,7 +28,10 @@ export default function Nav({ personal = false }) {
     const sections = links.map(([hash]) => document.getElementById(hash.slice(1))).filter(Boolean);
     const update = () => {
       const marker = (top.current?.getBoundingClientRect().bottom || 84) + 24;
-      const current = sections.filter((section) => section.getBoundingClientRect().top <= marker).at(-1) || sections[0];
+      const hashTarget = sections.find((section) => `#${section.id}` === window.location.hash);
+      const hashRect = hashTarget?.getBoundingClientRect();
+      const anchored = hashRect && hashRect.top <= window.innerHeight * 0.7 && hashRect.bottom > marker;
+      const current = anchored ? hashTarget : sections.filter((section) => section.getBoundingClientRect().top <= marker).at(-1) || sections[0];
       if (current) setActiveHash((active) => active === `#${current.id}` ? active : `#${current.id}`);
     };
     const updateFromHash = () => {
