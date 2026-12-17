@@ -19,7 +19,13 @@ export default function Nav({ personal = false }) {
     const update = () => setActiveHash(window.location.hash || '#home');
     addEventListener('hashchange', update);
     update();
-    return () => removeEventListener('hashchange', update);
+    const sections = links.map(([hash]) => document.getElementById(hash.slice(1))).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveHash(`#${visible.target.id}`);
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.15, 0.4] });
+    sections.forEach((section) => observer.observe(section));
+    return () => { removeEventListener('hashchange', update); observer.disconnect(); };
   }, [personal]);
   useEffect(() => {
     if (!menu) return;

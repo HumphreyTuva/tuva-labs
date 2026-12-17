@@ -346,6 +346,24 @@ body:has(.personal-home) .personal-portrait{border-radius:9px}
 body:has(.personal-home) .personal-project{border-radius:14px}
 body:has(.personal-home) .personal-focus,body:has(.personal-home) .personal-stack-card,body:has(.personal-home) .personal-contact-card{border-radius:14px}
 @media(max-width:819px){body:has(.personal-home) .mlogo{display:flex}body:has(.personal-home) .top{display:none}body:has(.personal-home) .personal-hero{padding-top:calc(98px + env(safe-area-inset-top,0px))}body:has(.personal-home) .menu{display:grid}}
+body:has(.personal-home) .personal-brand-copy{min-width:0}
+body:has(.personal-home) .personal-brand-copy strong{white-space:nowrap}
+body:has(.personal-home) .top .tl{gap:clamp(12px,2vw,26px)}
+body:has(.personal-home) .top .tl a{padding-inline:0;white-space:nowrap}
+body:has(.personal-home) .top .brand.personal-brand{flex:0 0 250px;min-width:0}
+body:has(.personal-home) .top .gt{flex:none}
+body:has(.personal-home) .top .pill{height:2px;top:auto;bottom:0}
+@media(max-width:980px){body:has(.personal-home) .mlogo{display:flex}body:has(.personal-home) .top{display:none}body:has(.personal-home) .personal-hero{padding-top:calc(98px + env(safe-area-inset-top,0px))}body:has(.personal-home) .menu{display:grid}}
+@media(min-width:820px) and (max-width:980px){
+  body:has(.personal-home) .dim.nav-dim.o{background:rgba(6,10,16,.65);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  body:has(.personal-home) .sheet.nav-sheet{inset:0 0 0 auto;width:min(88vw,380px);height:100dvh;max-height:none;transform:translateX(105%);border-radius:18px 0 0 18px;padding:calc(20px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px));background:#11151c;color:#e8eaf0;box-shadow:-24px 0 70px -24px rgba(0,0,0,.58);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+  body:has(.personal-home) .sheet.nav-sheet.o{transform:translateX(0)}
+  body:has(.personal-home) .nav-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:24px;border-bottom:1px solid #232a37}
+  body:has(.personal-home) .nav-sheet-close{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #303846;border-radius:10px;background:#161b24;color:#e8eaf0}
+  body:has(.personal-home) .nav-sheet .mlinks{padding-top:14px}
+  body:has(.personal-home) .nav-sheet .mlinks a{min-height:56px;padding:0 4px;border-bottom:1px solid #232a37;color:#e8eaf0;font-size:18px}
+  body:has(.personal-home) .nav-sheet .mlinks a:hover,body:has(.personal-home) .nav-sheet .mlinks a:focus-visible{color:#22c55e}
+}
 @media(max-width:650px){body:has(.personal-home) .personal-hero::before{background:radial-gradient(ellipse at 70% 25%,rgba(34,197,94,.09),transparent 58%)}}
 body:has(.personal-home) .personal-terminal{min-width:0;overflow:hidden;border:1px solid #232a37;border-radius:14px;background:#11151c;box-shadow:0 20px 60px -20px rgba(0,0,0,.5);font-family:var(--f2),"JetBrains Mono",monospace}
 body:has(.personal-home) .personal-terminal-titlebar{display:flex;align-items:center;gap:8px;padding:13px 17px;border-bottom:1px solid #232a37;background:#161b24}
@@ -368,3 +386,20 @@ body:has(.personal-home) .personal-terminal-cursor i{width:7px;height:14px;backg
 @media(max-width:1000px){body:has(.personal-home) .personal-terminal-body{min-height:0}}
 @media(max-width:650px){body:has(.personal-home) .personal-terminal-body{padding:17px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){body:has(.personal-home) .personal-terminal-cursor i{animation:none}}
+body:has(.personal-home) .personal-hero-copy>*{animation:personal-rise .65s cubic-bezier(.2,.75,.25,1) both}
+body:has(.personal-home) .personal-hero-copy>*:nth-child(2){animation-delay:.08s}
+body:has(.personal-home) .personal-hero-copy>*:nth-child(3){animation-delay:.16s}
+body:has(.personal-home) .personal-hero-copy>*:nth-child(4){animation-delay:.24s}
+body:has(.personal-home) .personal-hero-copy>*:nth-child(5){animation-delay:.32s}
+body:has(.personal-home) .personal-terminal{animation:personal-rise .8s .16s cubic-bezier(.2,.75,.25,1) both}
+body:has(.personal-home) .personal-proof-item{animation:personal-rise .55s cubic-bezier(.2,.75,.25,1) both}
+body:has(.personal-home) .personal-proof-item:nth-child(2){animation-delay:.08s}
+body:has(.personal-home) .personal-proof-item:nth-child(3){animation-delay:.16s}
+body:has(.personal-home) .personal-proof-item:nth-child(4){animation-delay:.24s}
+body:has(.personal-home) .personal-project{transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s,box-shadow .28s}
+body:has(.personal-home) .personal-project:hover,body:has(.personal-home) .personal-project:focus-visible{transform:translateY(-5px)}
+body:has(.personal-home) .personal-project:focus-visible{outline:2px solid #22c55e;outline-offset:4px}
+body:has(.personal-home) .personal-project-body>strong span{display:inline-block;transition:transform .2s ease}
+body:has(.personal-home) .personal-project:hover .personal-project-body>strong span,body:has(.personal-home) .personal-project:focus-visible .personal-project-body>strong span{transform:translate(3px,-3px)}
+@keyframes personal-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){body:has(.personal-home) *,body:has(.personal-home) *::before,body:has(.personal-home) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
