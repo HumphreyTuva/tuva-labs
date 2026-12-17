@@ -4,11 +4,11 @@ import { SITE } from '@/lib/config';
 export const metadata = {
   metadataBase: new URL('https://humphrey.tuvalabs.co.ke'),
   title: { absolute: 'Humphrey Tuva | Software Engineer' },
-  description: 'Humphrey Tuva Ngalla is a software engineer in Nairobi, Kenya, building web platforms, mobile apps, APIs and business systems.',
+  description: 'Humphrey Tuva Ngalla is a Nairobi-based full-stack software engineer and founder of TUVA LABS, building web, mobile and backend systems.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website', title: 'Humphrey Tuva | Software Engineer',
-    description: 'Software engineer in Nairobi building useful digital products for businesses and communities.',
+    description: 'Full-stack software engineer and founder of TUVA LABS, building web, mobile and backend products in Nairobi, Kenya.',
     url: 'https://humphrey.tuvalabs.co.ke/', images: ['/humphrey/humphrey-tuya.jpeg'],
   },
   twitter: { card: 'summary_large_image', title: 'Humphrey Tuva | Software Engineer', images: ['/humphrey/humphrey-tuya.jpeg'] },
@@ -17,17 +17,17 @@ export const metadata = {
 export const revalidate = 300;
 
 const EXPERIENCE = [
-  { period: '2022 — Present', title: 'Founder & Full-Stack Software Engineer', org: '8Tech Solutions', text: 'Building and operating software products for businesses and organisations in Kenya, from architecture and development through deployment and ongoing support.' },
-  { period: '2025 — Present', title: 'Product Contributor & Full-Stack Developer', org: 'Imarika Foundation', text: 'Working with programme staff and field teams to turn operational needs into useful features for a platform serving the community.' },
-  { period: 'Education', title: 'BSc Mathematics & Computer Science', org: 'Kenyatta University', text: 'Studied algorithms, databases, software engineering, operating systems and computer networks.' },
+  { period: '2023 — Present', title: 'Founder & Full-Stack Software Engineer', org: 'TUVA LABS · Nairobi, Kenya', text: 'Lead client and independent product work from requirements and architecture through web and mobile development, payment integrations, deployment and production support.' },
+  { period: 'June 2025 — Present', title: 'Full-Stack Web Developer', org: 'Imarika Foundation · Nairobi, Kenya', text: 'Develop and maintain the organisation’s React and Django platform, resolve frontend, backend and API issues, and build responsive leadership dashboards for clearer reporting.' },
+  { period: 'Education', title: 'BSc Mathematics & Computer Science', org: 'Kenyatta University, Nairobi', text: 'Bachelor of Science in Mathematics and Computer Science.' },
 ];
 
-const STACK = ['React', 'Next.js', 'JavaScript', 'Python', 'Django', 'Django REST Framework', 'Kotlin', 'Android', 'PostgreSQL', 'MySQL', 'SQLite', 'M-Pesa Daraja', 'Git', 'Docker', 'Linux'];
+const STACK = ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'Dart', 'SQL', 'React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Django', 'Django REST Framework', 'Node.js', 'NestJS', 'Prisma', 'REST APIs', 'JWT', 'Android', 'Flutter', 'PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'Supabase', 'Firebase', 'M-Pesa Daraja', 'STK Push', 'C2B', 'Docker', 'Linux', 'Cloudflare R2', 'Git'];
 const FOCUS = [
-  ['Web platforms', 'Responsive websites, web applications and internal tools built around real workflows.'],
-  ['APIs & backend systems', 'Secure APIs, data models and integrations that connect products and services.'],
-  ['Mobile applications', 'Android applications and mobile experiences connected to reliable backend systems.'],
-  ['Payments & automation', 'M-Pesa checkout and software that reduces repetitive work for teams.'],
+  ['Product engineering', 'Custom websites, web applications, mobile apps and business software for clients and independent products.'],
+  ['Backend & APIs', 'System architecture, database design, REST APIs, authentication, admin tools and third-party integrations.'],
+  ['Payments & integrations', 'Safaricom Daraja integrations with STK Push, C2B and callback handling, plus SMS processing.'],
+  ['Production delivery', 'Deployment, hosting, domains, DNS, Docker, production troubleshooting and ongoing maintenance.'],
 ];
 
 export default async function HumphreyPortfolio() {
@@ -37,10 +37,10 @@ export default async function HumphreyPortfolio() {
     <section className="personal-hero" id="home">
       <div className="wrap personal-hero-grid">
         <div className="personal-hero-copy">
-          <div className="eyebrow">Software Engineer - Nairobi, Kenya</div>
+          <div className="eyebrow">Full-Stack Software Engineer · Nairobi, Kenya</div>
           <h1>Building software that <span className="hl">works in the real world.</span></h1>
-          <p className="lead">I&apos;m Humphrey, a full-stack software engineer focused on practical web, mobile and backend systems for businesses and communities.</p>
-          <div className="personal-tags">{['React', 'Django', 'Python', 'Kotlin', 'REST APIs'].map((tag) => <span key={tag}>{tag}</span>)}</div>
+          <p className="lead">I&apos;m Humphrey, founder of TUVA LABS, building web, mobile and backend software for clients and independent product initiatives.</p>
+          <div className="personal-tags">{['React', 'Next.js', 'Django', 'Node.js', 'Kotlin', 'M-Pesa Daraja'].map((tag) => <span key={tag}>{tag}</span>)}</div>
           <div className="row personal-actions"><a className="btn p" href="#projects">Explore my work <span aria-hidden="true">&rarr;</span></a><a className="btn o" href="/humphrey/humphrey-tuva-cv.pdf" download>Download CV <span aria-hidden="true">&darr;</span></a></div>
         </div>
         <div className="personal-terminal" aria-label="Featured projects terminal">
@@ -60,7 +60,7 @@ export default async function HumphreyPortfolio() {
     </section>
 
     <section className="personal-proof" aria-label="Experience highlights"><div className="wrap personal-proof-grid">
-      {[['4+', 'Years building software'], ['5+', 'Systems shipped'], ['Kenya', 'Based in Nairobi'], ['Full stack', 'Web, mobile & backend']].map(([value, label]) => <div className="personal-proof-item" key={label}><strong>{value}</strong><span>{label}</span></div>)}
+      {[['3+', 'Years building software'], ['10+', 'Products & systems'], ['Kenya', 'Based in Nairobi'], ['Full stack', 'Web, mobile & backend']].map(([value, label]) => <div className="personal-proof-item" key={label}><strong>{value}</strong><span>{label}</span></div>)}
     </div></section>
 
     <section className="personal-section" id="projects"><div className="wrap">
@@ -72,7 +72,7 @@ export default async function HumphreyPortfolio() {
     </div></section>
 
     <section className="personal-section personal-about" id="about"><div className="wrap personal-about-grid">
-      <div><div className="eyebrow">A little about me</div><h2 className="h2">Thoughtful engineering, from idea to impact.</h2><p className="sub">I’m a Kenyan software engineer and founder who enjoys solving practical problems with technology. My work spans product planning, frontend and backend development, deployment and the long-term improvements that make software useful day after day.</p><p className="sub">I care about clear communication, reliable systems and building with the people who will use the product.</p><a className="more" href={`mailto:${SITE.personalEmail}`}>Get in touch <span aria-hidden="true">→</span></a></div>
+      <div><div className="eyebrow">A little about me</div><h2 className="h2">Thoughtful engineering, from idea to impact.</h2><p className="sub">I’m a Nairobi-based software engineer and founder of TUVA LABS. I take software from requirements and technical proposals through architecture, implementation, deployment and ongoing maintenance.</p><p className="sub">My work includes client systems and independent products, with a focus on dependable engineering and useful outcomes for the people who use them.</p><a className="more" href={`mailto:${SITE.personalEmail}`}>Get in touch <span aria-hidden="true">→</span></a></div>
       <div className="personal-stack-card"><div className="eyebrow">Tools I work with</div><h3>Technology stack</h3><div className="personal-stack">{STACK.map((item) => <span key={item}>{item}</span>)}</div></div>
     </div></section>
 
