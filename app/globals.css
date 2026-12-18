@@ -410,6 +410,7 @@ body:has(.personal-home) .personal-project:hover .personal-project-body>strong s
 html:has(.personal-home){scroll-behavior:smooth;scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){html:has(.personal-home){scroll-behavior:auto}}
 .personal-projects-page .personal-section{padding-top:clamp(118px,14vw,164px)}
+.personal-project-detail .personal-section{padding-top:clamp(118px,14vw,164px)}
 body:has(.personal-home) .personal-home .eyebrow{display:none}
 
 
