@@ -21,7 +21,7 @@ export default function CheckoutPage() {
     </aside>
     <CheckoutForm />
     <footer className="checkout-foot">
-      <span className="secure-icon" aria-hidden="true">♢</span>
+      <svg className="secure-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5.5c0 4.8-3.2 8-8 9.5-4.8-1.5-8-4.7-8-9.5V6l8-3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="m8.5 12 2.3 2.3 4.8-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>
       <div><strong>Secure Connection</strong><small>Payments are processed by Safaricom M-Pesa.</small></div>
       <img className="checkout-mpesa-logo checkout-mpesa-footer-logo" src="/logo/M-PESA.png" alt="M-PESA" />
     </footer>

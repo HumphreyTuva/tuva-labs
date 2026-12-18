@@ -84,6 +84,7 @@ body:has(.public-checkout){padding:0;background:#f4f6f8}body:has(.public-checkou
 .checkout-brand img{display:block;width:108px;height:auto}
 .checkout-partners .checkout-mpesa-logo{width:min(32%,120px);height:auto}
 .checkout-mpesa-footer-logo{display:block;width:48px;height:auto;flex:none;object-fit:contain}
+.secure-icon{display:block;width:16px;height:18px;flex:none;color:#728297}
 .public-checkout{font-family:Roboto,"Helvetica Neue",Arial,sans-serif}
 .public-checkout input,.public-checkout button{font-family:inherit}
 .kenya-flag{display:block;width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(17,36,58,.1)}
