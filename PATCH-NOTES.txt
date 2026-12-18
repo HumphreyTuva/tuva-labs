@@ -1,0 +1,5 @@
+Logo update: drop-in replacement for public/logo/ (same file names, no code changes needed)
+
+tuva-labs-logo-800/1600/2000.png        your new logo exactly as supplied (cyan mark, white lettering), trimmed
+tuva-labs-logo-dark-800/2000.png        the same logo with only the white lettering and divider recoloured navy, for light backgrounds
+tl-icon-32/64/180/192/512/1024.png      the TL mark from the new logo, for favicon, phone home screen and app icons
