@@ -59,7 +59,7 @@ export default function CheckoutForm() {
       <label htmlFor="quick-amount">Amount to pay</label>
       <div className="checkout-amount"><span>KES</span><input id="quick-amount" inputMode="numeric" pattern="[0-9]*" placeholder="0" min="1" max="1000000" step="1" type="number" value={amount} onChange={(event) => setAmount(event.target.value)} required disabled={waiting || busy} /></div>
       <p className="checkout-note">You will receive an M-Pesa prompt on your phone.</p>
-      <div className="checkout-security"><span className="checkout-lock" aria-hidden="true">⌑</span><div><strong>100% Secure</strong><small>Your payment is processed securely through Safaricom.</small></div></div>
+      <div className="checkout-security"><span className="checkout-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="1.8"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M12 14v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg></span><div><strong>100% Secure</strong><small>Your payment is processed securely through Safaricom.</small></div></div>
       {error && <p className="checkout-error" role="alert">{error}</p>}
       {message && <p className={status === 'failed' ? 'checkout-error' : 'checkout-result'} role={status === 'failed' ? 'alert' : 'status'}>{status === 'paid' ? 'Payment received. Thank you!' : status === 'failed' ? `Payment was not completed${failureReason ? `: ${failureReason}` : '.'}` : message}</p>}
       <div className="checkout-total"><span>TOTAL</span><strong>KES {formatKes(amount)}</strong></div>
