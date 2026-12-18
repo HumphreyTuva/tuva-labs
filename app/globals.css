@@ -90,6 +90,7 @@ body:has(.public-checkout){padding:0;background:#f4f6f8}body:has(.public-checkou
 .public-checkout input,.public-checkout button{font-family:inherit}
 .kenya-flag{display:block;width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(17,36,58,.1)}
 .country-code{gap:9px;padding:7px 14px 7px 2px;font-size:16px;font-weight:700}
+.checkout-phone{border-radius:18px}
 .kenya-flag{width:30px;height:20px;border-radius:1px;box-shadow:none}
 .country-chevron{display:block;width:18px;height:18px;flex:none;color:#9aa5b5}
 .checkout-phone input{font-size:16px;font-weight:600}
