@@ -1,5 +1,4 @@
 import CheckoutForm from '@/components/CheckoutForm';
-import { SITE } from '@/lib/config';
 
 export const metadata = {
   title: 'Pay with M-Pesa',
@@ -10,7 +9,7 @@ export const metadata = {
 export default function CheckoutPage() {
   return <section className="public-checkout">
     <header className="checkout-head">
-      <a className="checkout-mark" href="/" aria-label="TUVA LABS home"><img src={SITE.logo} alt="" /></a>
+      <a className="checkout-mark" href="/" aria-label="TUVA LABS home"><img src="/logo/tl-icon-180.png" alt="" /></a>
       <div><h1>Pay with M-Pesa</h1><p>SECURE · FAST · EASY</p></div>
     </header>
     <aside className="checkout-intro" aria-label="Payment security information">
