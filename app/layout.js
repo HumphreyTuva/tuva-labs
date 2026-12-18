@@ -4,7 +4,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import AskSheet from '@/components/AskSheet';
 import JsonLd from '@/components/JsonLd';
-import { SITE } from '@/lib/config';
+import { SITE, PROFILES } from '@/lib/config';
 const title = 'TUVA LABS | Software Engineering & Digital Solutions in Nairobi, Kenya';
 const description = SITE.description;
 export const metadata = {
@@ -49,6 +49,7 @@ async function layoutForHost(children) {
       { '@type': 'Country', name: SITE.country },
     ],
     logo: `${SITE.url}${SITE.logo}`,
+    sameAs: PROFILES,
     founder: { '@id': `${SITE.url}/about#humphrey-tuvalabs` },
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, availableLanguage: ['English'] },
   };
