@@ -1,13 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import CardCheckoutForm from '@/components/CardCheckoutForm';
 
 const money = (amount) => new Intl.NumberFormat('en-KE', { style: 'currency', currency: 'KES', maximumFractionDigits: 0 }).format(amount);
 
 export default function PaymentCheckout({ token }) {
   const [invoice, setInvoice] = useState(null);
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
   const [method, setMethod] = useState('mpesa');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -35,14 +35,15 @@ export default function PaymentCheckout({ token }) {
   }, [invoice, message, refresh]);
 
   async function submit(event) {
-    event.preventDefault(); setBusy(true); setMessage(''); setError('');
+    event.preventDefault();
+    if (method !== 'mpesa') return;
+    setBusy(true); setMessage(''); setError('');
     try {
       const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ method, phone, email }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ method, phone }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not start the M-Pesa payment.');
-      if (data.authorization_url) { window.location.assign(data.authorization_url); return; }
       setMessage(data.message); await refresh();
     } catch (err) { setError(err.message || 'Could not connect to the payment service.'); }
     finally { setBusy(false); }
@@ -66,14 +67,15 @@ export default function PaymentCheckout({ token }) {
               <label><input type="radio" name="pay-method" value="mpesa" checked={method === 'mpesa'} onChange={() => setMethod('mpesa')} /> Lipa na M-Pesa</label>
               <label><input type="radio" name="pay-method" value="card" checked={method === 'card'} onChange={() => setMethod('card')} /> Pay by card</label>
             </fieldset>
-            {method === 'mpesa' ? <><label htmlFor="pay-phone">Safaricom M-Pesa phone number</label>
+            {method === 'mpesa' && <><label htmlFor="pay-phone">Safaricom M-Pesa phone number</label>
             <input id="pay-phone" inputMode="tel" autoComplete="tel" placeholder="0712 345 678" value={phone} onChange={(event) => setPhone(event.target.value)} required maxLength={18} />
-            </> : <><label htmlFor="pay-email">Email address</label><input id="pay-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} required /></>}
-            <button className="btn p pay-submit" type="submit" disabled={busy || invoice.status === 'processing' || invoice.in_progress}>{busy ? 'Starting secure payment…' : invoice.status === 'processing' ? 'Starting payment…' : invoice.in_progress ? 'Waiting for payment confirmation…' : method === 'mpesa' ? 'Pay with M-Pesa' : 'Continue to card payment'}</button>
+            </>}
+            {method === 'mpesa' && <button className="btn p pay-submit" type="submit" disabled={busy || invoice.status === 'processing' || invoice.in_progress}>{busy ? 'Starting payment…' : invoice.status === 'processing' ? 'Starting payment…' : invoice.in_progress ? 'Waiting for payment confirmation…' : 'Pay with M-Pesa'}</button>}
+            {method === 'card' && <CardCheckoutForm token={token} amountKes={invoice.amount_kes} onPaid={refresh} />}
             {message && <p className="pay-success" role="status">{message}</p>}
             {!message && invoice.in_progress && <p className="pay-hint" role="status">An M-Pesa request was sent. Check your phone and approve the prompt, then wait for the confirmation.</p>}
             {error && <p className="pay-error" role="alert">{error}</p>}
-            <p className="pay-hint">{method === 'mpesa' ? 'You’ll receive a payment prompt on your phone. Enter your M-Pesa PIN there to authorize the payment.' : 'Your card details are entered securely on Paystack.'}</p>
+            {method === 'mpesa' && <p className="pay-hint">You’ll receive a payment prompt on your phone. Enter your M-Pesa PIN there to authorize the payment.</p>}
           </form>}
     {!done && !expired && invoice.status === 'pending' && invoice.in_progress && <button type="button" className="pay-refresh" onClick={refresh}>Check payment status</button>}
   </div>;
