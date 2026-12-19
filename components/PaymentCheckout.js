@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import CardCheckoutForm from '@/components/CardCheckoutForm';
 
 const money = (amount) => new Intl.NumberFormat('en-KE', { style: 'currency', currency: 'KES', maximumFractionDigits: 0 }).format(amount);
+const SAVED_MPESA_PHONE_KEY = 'tuva-mpesa-phone';
 
 export default function PaymentCheckout({ token }) {
   const [invoice, setInvoice] = useState(null);
@@ -12,11 +13,23 @@ export default function PaymentCheckout({ token }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  useEffect(() => {
+    try {
+      const savedPhone = window.localStorage.getItem(SAVED_MPESA_PHONE_KEY);
+      if (savedPhone) setPhone(savedPhone);
+    } catch { /* Browser storage may be unavailable; allow manual entry. */ }
+  }, []);
   const refresh = useCallback(async () => {
     try {
       const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
       const data = await response.json();
-      if (response.ok) setInvoice(data);
+      if (response.ok) {
+        setInvoice(data);
+        if (data.phone) setPhone((current) => current || data.phone);
+        if (data.status === 'paid' && data.phone) {
+          try { window.localStorage.setItem(SAVED_MPESA_PHONE_KEY, data.phone); } catch { /* Keep invoice status independent of storage. */ }
+        }
+      }
       else setError(data.error || 'This payment link is unavailable.');
     } catch { setError('Could not load this payment link. Check your internet connection and refresh.'); }
   }, [token]);

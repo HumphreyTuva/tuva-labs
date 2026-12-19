@@ -7,7 +7,7 @@ export const runtime = 'nodejs';
 
 async function findInvoice(token) {
   if (!/^[A-Za-z0-9_-]{40,50}$/.test(token || '') || !process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.NEXT_PUBLIC_SUPABASE_URL) return null;
-  const { data } = await admin().from('payment_invoices').select('id,amount_kes,description,status,checkout_request_id,card_reference,expires_at,mpesa_receipt,result_description')
+  const { data } = await admin().from('payment_invoices').select('id,amount_kes,description,status,phone,checkout_request_id,card_reference,expires_at,mpesa_receipt,result_description')
     .eq('token_hash', hashCheckoutToken(token)).maybeSingle();
   return data;
 }
@@ -51,9 +51,9 @@ export async function GET(_request, { params }) {
       console.error('[payments/card] verification failed', { message: error?.message });
     }
   }
-  const { data: current } = await admin().from('payment_invoices').select('status,mpesa_receipt,checkout_request_id,card_reference,expires_at,result_description').eq('id', invoice.id).maybeSingle();
+  const { data: current } = await admin().from('payment_invoices').select('status,phone,mpesa_receipt,checkout_request_id,card_reference,expires_at,result_description').eq('id', invoice.id).maybeSingle();
   const currentStatus = current?.status || invoice.status;
-  return NextResponse.json({ amount_kes: invoice.amount_kes, description: invoice.description, status: currentStatus,
+  return NextResponse.json({ amount_kes: invoice.amount_kes, description: invoice.description, status: currentStatus, phone: current?.phone || invoice.phone || null,
     in_progress: Boolean(current?.checkout_request_id) || Boolean(current?.card_reference),
     card_status: cardStatus || (currentStatus === 'paid' && current?.card_reference ? 'success' : null),
     card_message: cardMessage,

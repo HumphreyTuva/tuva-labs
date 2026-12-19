@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import CardCheckoutForm from '@/components/CardCheckoutForm';
 
 const formatKes = (value) => new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 }).format(Number(value) || 0);
+const SAVED_MPESA_PHONE_KEY = 'tuva-mpesa-phone';
 
 export default function CheckoutForm() {
   const [phone, setPhone] = useState('');
@@ -17,19 +18,32 @@ export default function CheckoutForm() {
   const [failureReason, setFailureReason] = useState('');
 
   useEffect(() => {
+    try {
+      const savedPhone = window.localStorage.getItem(SAVED_MPESA_PHONE_KEY);
+      if (savedPhone) setPhone(savedPhone);
+    } catch { /* Browser storage may be unavailable; allow manual entry. */ }
+  }, []);
+
+  useEffect(() => {
     if (!token || status === 'paid' || status === 'failed') return undefined;
     let active = true;
     const poll = async () => {
       try {
         const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
         const data = await response.json();
-        if (active && response.ok) { setStatus(data.status); setFailureReason(data.failure_reason || ''); }
+        if (active && response.ok) {
+          setStatus(data.status);
+          setFailureReason(data.failure_reason || '');
+          if (data.status === 'paid' && method === 'mpesa' && phone.trim()) {
+            try { window.localStorage.setItem(SAVED_MPESA_PHONE_KEY, phone.trim()); } catch { /* Keep payment confirmation independent of storage. */ }
+          }
+        }
       } catch {}
     };
     poll();
     const timer = setInterval(poll, 4000);
     return () => { active = false; clearInterval(timer); };
-  }, [token, status]);
+  }, [token, status, method, phone]);
 
   async function submit(event) {
     event.preventDefault();
