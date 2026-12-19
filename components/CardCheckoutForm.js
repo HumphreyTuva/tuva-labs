@@ -98,6 +98,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
   }
 
   const challengeField = challengeLabels[challenge];
+  const transactionNotCompleted = /transaction was not completed/i.test(displayText);
   return <div className="tuva-card-form">
     {!challenge && <div className="tuva-card-title"><strong>Card payment</strong><span>Secure checkout</span></div>}
     {!challenge ? <>
@@ -114,11 +115,16 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
     </> : challenge === 'send_address' ? <>
       <h3>Billing address</h3><p className="tuva-card-hint">{displayText || 'Your bank needs your billing address to verify this card.'}</p>
       {['street', 'city', 'state', 'zip_code'].map((field) => <label key={field}>{field === 'zip_code' ? 'Postal code' : field[0].toUpperCase() + field.slice(1)}<input required value={address[field]} onChange={(event) => setAddress({ ...address, [field]: event.target.value })} /></label>)}
-    </> : challenge === 'open_url' ? <>
+    </> : challenge === 'open_url' || authUrl ? <>
       <h3>Bank verification</h3><p className="tuva-card-hint">Complete the secure verification with your bank, then return here to check the payment.</p>
       {authUrl && <a className="tuva-card-auth-link" href={authUrl} target="_blank" rel="noreferrer">Continue bank verification ↗</a>}
     </> : <>
-      <h3>Confirming your payment</h3><p className="tuva-card-hint" role="status">{displayText || 'Your bank is processing the payment. This can take a few moments.'}</p>
+      <h3>{transactionNotCompleted ? 'Payment not confirmed' : 'Confirming your payment'}</h3>
+      <p className={transactionNotCompleted ? 'checkout-error' : 'tuva-card-hint'} role={transactionNotCompleted ? 'alert' : 'status'}>
+        {transactionNotCompleted
+          ? 'Paystack reported that the transaction was not completed. No successful payment has been verified. Check the status again, or make another payment if you did not complete bank verification.'
+          : displayText || 'Your bank is processing the payment. This can take a few moments.'}
+      </p>
     </>}
     <div className="checkout-total"><span>TOTAL</span><strong>KES {new Intl.NumberFormat('en-KE').format(Number(amountKes) || 0)}</strong></div>
     {error && <p className="checkout-error" role="alert">{error}</p>}{notice && <p className="checkout-result" role="status">{notice}</p>}
