@@ -58,12 +58,12 @@ export default function CheckoutForm() {
     <form className="checkout-form" onSubmit={submit}>
       <fieldset className="checkout-methods"><legend>Choose payment method</legend>
         <label className="checkout-method-option"><input type="radio" name="checkout-method" checked={method === 'mpesa'} onChange={() => setMethod('mpesa')} disabled={waiting || busy} />
-          <img className="checkout-method-logo checkout-method-mpesa" src="/logo/M-PESA.png" alt="" />
-          <span className="checkout-method-copy"><strong>Lipa na M-Pesa</strong><small>Pay with M-Pesa</small></span>
+          <span className="checkout-method-content"><img className="checkout-method-logo checkout-method-mpesa" src="/logo/M-PESA.png" alt="" />
+            <span className="checkout-method-copy"><strong>Lipa na M-Pesa</strong><small>Pay with M-Pesa</small></span></span>
         </label>
         <label className="checkout-method-option"><input type="radio" name="checkout-method" checked={method === 'card'} onChange={() => setMethod('card')} disabled={waiting || busy} />
-          <svg className="checkout-method-logo checkout-method-card-icon" viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="2" width="30" height="20" rx="3" fill="currentColor"/><path d="M1 7h30v4H1z" fill="#fff"/><path d="M5 17h8" stroke="#fff" strokeWidth="2" strokeLinecap="round"/></svg>
-          <span className="checkout-method-copy"><strong>Pay by card</strong><small>Visa, Mastercard and more</small></span>
+          <span className="checkout-method-content"><svg className="checkout-method-logo checkout-method-card-icon" viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="2" width="30" height="20" rx="3" fill="currentColor"/><path d="M1 7h30v4H1z" fill="#fff"/><path d="M5 17h8" stroke="#fff" strokeWidth="2" strokeLinecap="round"/></svg>
+            <span className="checkout-method-copy"><strong>Pay by card</strong><small>Visa, Mastercard and more</small></span></span>
         </label>
       </fieldset>
       {method === 'mpesa' && <>

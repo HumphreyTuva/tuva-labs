@@ -65,12 +65,12 @@ export default function PaymentCheckout({ token }) {
           : <form onSubmit={submit}>
             <fieldset className="pay-methods"><legend>Choose payment method</legend>
               <label className="checkout-method-option"><input type="radio" name="pay-method" value="mpesa" checked={method === 'mpesa'} onChange={() => setMethod('mpesa')} />
-                <img className="checkout-method-logo checkout-method-mpesa" src="/logo/M-PESA.png" alt="" />
-                <span className="checkout-method-copy"><strong>Lipa na M-Pesa</strong><small>Pay with M-Pesa</small></span>
+                <span className="checkout-method-content"><img className="checkout-method-logo checkout-method-mpesa" src="/logo/M-PESA.png" alt="" />
+                  <span className="checkout-method-copy"><strong>Lipa na M-Pesa</strong><small>Pay with M-Pesa</small></span></span>
               </label>
               <label className="checkout-method-option"><input type="radio" name="pay-method" value="card" checked={method === 'card'} onChange={() => setMethod('card')} />
-                <svg className="checkout-method-logo checkout-method-card-icon" viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="2" width="30" height="20" rx="3" fill="currentColor"/><path d="M1 7h30v4H1z" fill="#fff"/><path d="M5 17h8" stroke="#fff" strokeWidth="2" strokeLinecap="round"/></svg>
-                <span className="checkout-method-copy"><strong>Pay by card</strong><small>Visa, Mastercard and more</small></span>
+                <span className="checkout-method-content"><svg className="checkout-method-logo checkout-method-card-icon" viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="2" width="30" height="20" rx="3" fill="currentColor"/><path d="M1 7h30v4H1z" fill="#fff"/><path d="M5 17h8" stroke="#fff" strokeWidth="2" strokeLinecap="round"/></svg>
+                  <span className="checkout-method-copy"><strong>Pay by card</strong><small>Visa, Mastercard and more</small></span></span>
               </label>
             </fieldset>
             {method === 'mpesa' && <><label htmlFor="pay-phone">Safaricom M-Pesa phone number</label>
