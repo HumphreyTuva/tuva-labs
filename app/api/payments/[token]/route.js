@@ -18,22 +18,35 @@ export async function GET(_request, { params }) {
   if (!invoice) return NextResponse.json({ error: 'This payment link is invalid or unavailable.' }, { status: 404 });
   const requestUrl = new URL(_request.url);
   const reference = requestUrl.searchParams.get('reference');
-  if (reference && invoice.status !== 'paid' && reference === invoice.card_reference && process.env.PAYSTACK_SECRET_KEY) {
+  let cardStatus = null;
+  let cardFailure = null;
+  const activeCardReference = reference && reference === invoice.card_reference ? reference : invoice.card_reference;
+  if (activeCardReference && invoice.status !== 'paid' && process.env.PAYSTACK_SECRET_KEY) {
     try {
-      const verified = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
+      const verified = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(activeCardReference)}`, {
         headers: { Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}` }, cache: 'no-store',
       });
       const result = await verified.json();
       if (verified.ok && result.status && result.data?.status === 'success' && result.data?.currency === 'KES' && result.data?.amount === invoice.amount_kes * 100) {
         await admin().from('payment_invoices').update({ status: 'paid', paid_at: new Date().toISOString() })
-          .eq('id', invoice.id).eq('status', 'pending').eq('card_reference', reference);
+          .eq('id', invoice.id).eq('status', 'pending').eq('card_reference', activeCardReference);
+        cardStatus = 'success';
+      } else if (verified.ok && ['failed', 'abandoned', 'reversed'].includes(result.data?.status)) {
+        cardStatus = 'failed';
+        cardFailure = result.data?.gateway_response || result.data?.message || 'Your bank did not approve the card payment.';
+        await admin().from('payment_invoices').update({ card_reference: null, result_description: String(cardFailure).slice(0, 500) })
+          .eq('id', invoice.id).eq('status', 'pending').eq('card_reference', activeCardReference);
+      } else if (verified.ok && result.status) {
+        cardStatus = result.data?.status || 'pending';
       }
     } catch (error) { console.error('[payments/card] verification failed', { message: error?.message }); }
   }
-  const { data: current } = await admin().from('payment_invoices').select('status,mpesa_receipt,checkout_request_id,expires_at,result_description').eq('id', invoice.id).maybeSingle();
-  return NextResponse.json({ amount_kes: invoice.amount_kes, description: invoice.description, status: current?.status || invoice.status,
-    in_progress: Boolean(current?.checkout_request_id),
-    failure_reason: current?.status === 'failed' ? current.result_description : null,
+  const { data: current } = await admin().from('payment_invoices').select('status,mpesa_receipt,checkout_request_id,card_reference,expires_at,result_description').eq('id', invoice.id).maybeSingle();
+  const currentStatus = current?.status || invoice.status;
+  return NextResponse.json({ amount_kes: invoice.amount_kes, description: invoice.description, status: currentStatus,
+    in_progress: Boolean(current?.checkout_request_id) || Boolean(current?.card_reference),
+    card_status: cardStatus || (currentStatus === 'paid' && current?.card_reference ? 'success' : null),
+    failure_reason: cardFailure || (currentStatus === 'failed' ? current.result_description : null),
     receipt: current?.status === 'paid' ? current.mpesa_receipt : null, expired: new Date(current?.expires_at || invoice.expires_at) < new Date() },
   { headers: { 'Cache-Control': 'no-store' } });
 }

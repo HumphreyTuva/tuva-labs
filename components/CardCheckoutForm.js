@@ -33,6 +33,27 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
     return () => clearTimeout(timer);
   }, [pendingAt]);
 
+  useEffect(() => {
+    if (!token || !['pending', 'open_url'].includes(challenge)) return undefined;
+    let active = true;
+    const checkStatus = async () => {
+      try {
+        const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
+        const data = await response.json();
+        if (!active || !response.ok) return;
+        if (data.status === 'paid' || data.card_status === 'success') {
+          setNotice('Payment confirmed. Thank you.'); setError(''); setChallenge(''); onPaid?.();
+        } else if (data.card_status === 'failed') {
+          setError(data.failure_reason || 'Your bank did not approve the card payment. Check your details and try again.');
+          setChallenge(''); setReference(''); setPendingAt(0);
+        }
+      } catch { /* Keep showing the pending state; the next poll will retry. */ }
+    };
+    checkStatus();
+    const timer = setInterval(checkStatus, 4000);
+    return () => { active = false; clearInterval(timer); };
+  }, [token, challenge]);
+
   async function send(step, extra = {}) {
     if (step === 'initial') {
       const cardDigits = number.replace(/\D/g, '');
