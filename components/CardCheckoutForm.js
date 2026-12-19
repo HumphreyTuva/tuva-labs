@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { useEffect, useState } from 'react';
 
 const formatKes = (value) => new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 }).format(Number(value) || 0);
+const SAVED_EMAIL_KEY = 'tuva-card-checkout-email';
 
 export default function CardCheckoutForm({ token: initialToken, amountKes, onPaid, onStart }) {
   const [token, setToken] = useState(initialToken || '');
@@ -17,6 +18,13 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [complete, setComplete] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedEmail = window.localStorage.getItem(SAVED_EMAIL_KEY);
+      if (savedEmail) setEmail(savedEmail);
+    } catch { /* Browser storage may be unavailable; email autofill still works. */ }
+  }, []);
 
   useEffect(() => {
     setToken(initialToken || '');
@@ -82,6 +90,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Enter a valid email address for your receipt.'); return;
     }
+    try { window.localStorage.setItem(SAVED_EMAIL_KEY, email.trim()); } catch { /* Keep checkout usable when storage is unavailable. */ }
     if (!popupReady) { setError('Paystack checkout is still loading. Try again in a moment.'); return; }
     if (accessCode) { openPopup(accessCode); return; }
     setBusy(true); setError(''); setNotice('');
