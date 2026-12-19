@@ -99,6 +99,7 @@ export async function POST(request, { params }) {
       const [firstName, ...lastNames] = holder.split(/\s+/);
       chargeBody = { email, amount: String(invoice.amount_kes * 100), currency: 'KES', reference,
         first_name: firstName, last_name: lastNames.join(' ') || undefined,
+        use_hosted_url: true,
         card: { number, cvv, expiry_month: month, expiry_year: normalizedYear.slice(-2), cardholder_name: holder } };
     } else {
       if (!reference || reference !== invoice.card_reference) return NextResponse.json({ error: 'This card authorization session is no longer active. Start again.' }, { status: 409 });
