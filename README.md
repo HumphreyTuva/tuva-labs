@@ -42,4 +42,6 @@ The public amount-entry checkout is available at `/checkout`; add `pay.tuvalabs.
    .\scripts\new-payment-link.ps1 -AmountKes 25000 -Description "Website project deposit" -ClientName "Client name"
    ```
 
+Card checkout is available on invoice links through Paystack hosted checkout. Apply `supabase/migrations/20261219_paystack_card_checkout.sql` and add the server-only `PAYSTACK_SECRET_KEY` from the Paystack dashboard to Vercel. The customer returns to the invoice page after checkout; the page verifies the transaction and amount with Paystack before marking the invoice paid. Configure the Paystack integration to accept KES.
+
 For the public amount-entry page, add `pay.tuvalabs.co.ke` under Vercel Project Settings → Domains, then create the DNS record Vercel displays. Its root URL rewrites to `/checkout`. The client can also open a fixed-amount invoice link, enter their Safaricom number, and approve the STK prompt on their phone. Invoice links expire after 30 days. The callback requires the site to be deployed on public HTTPS. STK initiation alone is not proof of payment; wait for the checkout page to report “Payment received” and retain the M-Pesa receipt. Create a new invoice link for another attempt after an unsuccessful request.
