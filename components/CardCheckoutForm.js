@@ -46,6 +46,8 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
         } else if (data.card_status === 'failed') {
           setError(data.failure_reason || 'Your bank did not approve the card payment. Check your details and try again.');
           setChallenge(''); setReference(''); setPendingAt(0);
+        } else if (data.card_message) {
+          setDisplayText(data.card_message);
         }
       } catch { /* Keep showing the pending state; the next poll will retry. */ }
     };
@@ -114,7 +116,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
       <h3>Bank verification</h3><p className="tuva-card-hint">Complete the secure verification with your bank, then return here to check the payment.</p>
       {authUrl && <a className="tuva-card-auth-link" href={authUrl} target="_blank" rel="noreferrer">Continue bank verification ↗</a>}
     </> : <>
-      <h3>Confirming your payment</h3><p className="tuva-card-hint">Your bank is processing the payment. This can take a few moments.</p>
+      <h3>Confirming your payment</h3><p className="tuva-card-hint" role="status">{displayText || 'Your bank is processing the payment. This can take a few moments.'}</p>
     </>}
     <div className="checkout-total"><span>TOTAL</span><strong>KES {new Intl.NumberFormat('en-KE').format(Number(amountKes) || 0)}</strong></div>
     {error && <p className="checkout-error" role="alert">{error}</p>}{notice && <p className="checkout-result" role="status">{notice}</p>}

@@ -20,6 +20,7 @@ export async function GET(_request, { params }) {
   const reference = requestUrl.searchParams.get('reference');
   let cardStatus = null;
   let cardFailure = null;
+  let cardMessage = null;
   const activeCardReference = reference && reference === invoice.card_reference ? reference : invoice.card_reference;
   if (activeCardReference && invoice.status !== 'paid' && process.env.PAYSTACK_SECRET_KEY) {
     try {
@@ -38,14 +39,24 @@ export async function GET(_request, { params }) {
           .eq('id', invoice.id).eq('status', 'pending').eq('card_reference', activeCardReference);
       } else if (verified.ok && result.status) {
         cardStatus = result.data?.status || 'pending';
+        cardMessage = result.data?.gateway_response || 'Paystack has not confirmed the transaction yet.';
+      } else {
+        cardStatus = 'pending';
+        cardMessage = result.message || 'Paystack has not returned a transaction result yet.';
+        console.warn('[payments/card] verification inconclusive', { httpStatus: verified.status, providerMessage: result.message || 'No provider message' });
       }
-    } catch (error) { console.error('[payments/card] verification failed', { message: error?.message }); }
+    } catch (error) {
+      cardStatus = 'pending';
+      cardMessage = 'Could not reach Paystack to confirm this payment. We will keep checking.';
+      console.error('[payments/card] verification failed', { message: error?.message });
+    }
   }
   const { data: current } = await admin().from('payment_invoices').select('status,mpesa_receipt,checkout_request_id,card_reference,expires_at,result_description').eq('id', invoice.id).maybeSingle();
   const currentStatus = current?.status || invoice.status;
   return NextResponse.json({ amount_kes: invoice.amount_kes, description: invoice.description, status: currentStatus,
     in_progress: Boolean(current?.checkout_request_id) || Boolean(current?.card_reference),
     card_status: cardStatus || (currentStatus === 'paid' && current?.card_reference ? 'success' : null),
+    card_message: cardMessage,
     failure_reason: cardFailure || (currentStatus === 'failed' ? current.result_description : null),
     receipt: current?.status === 'paid' ? current.mpesa_receipt : null, expired: new Date(current?.expires_at || invoice.expires_at) < new Date() },
   { headers: { 'Cache-Control': 'no-store' } });
