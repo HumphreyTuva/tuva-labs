@@ -75,7 +75,13 @@ export default function CheckoutForm() {
       {method === 'mpesa' && <button className="checkout-pay" type="submit" disabled={busy || waiting || status === 'paid'}>
         {busy ? 'Starting secure payment…' : waiting ? 'Waiting for payment confirmation…' : status === 'paid' ? 'Payment received' : method === 'mpesa' ? `Pay KES ${formatKes(amount)}` : 'Continue to card payment'}
       </button>}
-      {method === 'card' && <CardCheckoutForm token={token} amountKes={amount} onStart={(newToken) => { setToken(newToken); setStatus('processing'); }} onPaid={() => { setStatus('paid'); setMessage('Payment received. Thank you.'); }} />}
+      {method === 'card' && <CardCheckoutForm token={token} amountKes={amount} onStart={(newToken) => {
+        setToken(newToken);
+        setStatus('processing');
+        setMessage('');
+        setError('');
+        setFailureReason('');
+      }} onPaid={() => { setStatus('paid'); setMessage('Payment received. Thank you.'); }} />}
       {token && <button type="button" className="checkout-new" onClick={() => { setToken(''); setStatus(''); setMessage(''); setError(''); setPhone(''); setAmount(''); }}>Make another payment</button>}
     </form>
   </>;
