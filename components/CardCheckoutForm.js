@@ -27,6 +27,8 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
   const [pendingAt, setPendingAt] = useState(0);
   const [pendingReady, setPendingReady] = useState(false);
 
+  useEffect(() => { setToken(initialToken || ''); }, [initialToken]);
+
   useEffect(() => {
     if (!pendingAt) { setPendingReady(false); return undefined; }
     const timer = setTimeout(() => setPendingReady(true), Math.max(0, 10000 - (Date.now() - pendingAt)));
