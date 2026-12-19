@@ -76,6 +76,32 @@ export async function POST(request, { params }) {
     let reference = typeof payload.reference === 'string' ? payload.reference : '';
     let endpoint = '/charge';
     let chargeBody = {};
+    if (step === 'initialize_popup') {
+      if (invoice.card_reference) return NextResponse.json({ error: 'A card payment is already in progress. Check its status or start another payment.' }, { status: 409 });
+      const email = typeof payload.email === 'string' ? payload.email.trim().slice(0, 254) : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
+      reference = `tuva-${invoice.id.slice(0, 8)}-${randomUUID()}`;
+      const { data: saved, error: saveError } = await admin().from('payment_invoices').update({ card_reference: reference, client_email: email })
+        .eq('id', invoice.id).eq('status', 'pending').is('checkout_request_id', null).is('card_reference', null).select('id').maybeSingle();
+      if (saveError || !saved) return NextResponse.json({ error: 'Could not prepare this card payment. Refresh and try again.' }, { status: 409 });
+      try {
+        const response = await fetch('https://api.paystack.co/transaction/initialize', {
+          method: 'POST', headers: { Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`, 'Content-Type': 'application/json' }, cache: 'no-store',
+          body: JSON.stringify({ email, amount: String(invoice.amount_kes * 100), currency: 'KES', reference, channels: ['card'] }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.status || !result.data?.access_code) {
+          await admin().from('payment_invoices').update({ card_reference: null }).eq('id', invoice.id).eq('status', 'pending').eq('card_reference', reference);
+          console.error('[payments/card] checkout initialization rejected', { status: response.status, message: result.message });
+          return NextResponse.json({ error: 'Paystack could not start card checkout. Please try again.' }, { status: 502 });
+        }
+        return NextResponse.json({ status: 'initialized', access_code: result.data.access_code, reference }, { headers: { 'Cache-Control': 'no-store' } });
+      } catch (error) {
+        await admin().from('payment_invoices').update({ card_reference: null }).eq('id', invoice.id).eq('status', 'pending').eq('card_reference', reference);
+        console.error('[payments/card] checkout initialization failed', { message: error?.message });
+        return NextResponse.json({ error: 'Could not connect to Paystack. Please try again.' }, { status: 502 });
+      }
+    }
     if (step === 'initial') {
       if (invoice.card_reference) return NextResponse.json({ error: 'A card payment is already in progress. Continue or refresh to check its status.' }, { status: 409 });
       const email = typeof payload.email === 'string' ? payload.email.trim().slice(0, 254) : '';
