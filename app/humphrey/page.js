@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { getPersonalProjects } from '@/lib/personal-projects';
 import { SITE } from '@/lib/config';
 import WorkCarousel from '@/components/WorkCarousel';
@@ -109,7 +110,7 @@ const EXPERIENCE = [
 export default async function HumphreyPortfolio() {
   const projects = await getPersonalProjects();
   const featured = projects.slice(0, 3);
-  const carouselProjects = projects;
+  const carouselProjects = projects.slice(0, 6);
   const liveCount = projects.filter((project) => Boolean(project.live_url)).length;
   const projectMetric = liveCount > 0
     ? [`${liveCount} live`, `${projects.length} synced projects`]
@@ -161,11 +162,12 @@ export default async function HumphreyPortfolio() {
 
             <aside className="pf-dossier" aria-label="Engineer profile and featured systems">
               <div className="pf-dossier-head">
-                <img
+                <Image
                   src="/humphrey/humphrey-tuva.jpeg"
                   alt="Humphrey Tuva Ngalla"
                   width={56}
                   height={56}
+                  sizes="56px"
                   className="pf-avatar"
                 />
                 <div>
