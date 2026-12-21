@@ -150,7 +150,7 @@ export default function PaymentCheckout({ token }) {
               <input type="radio" name="pay-method" value="mpesa" checked={method === 'mpesa'} onChange={() => selectMethod('mpesa')} disabled={locked} />
               <span className="checkout-method-content">
                 <img className="checkout-method-logo checkout-method-mpesa" src="/logo/M-PESA.png" alt="" />
-                <span className="checkout-method-copy"><strong>Lipa na M-Pesa</strong><small>Pay with M-Pesa</small></span>
+                <span className="checkout-method-copy"><strong>Lipa na M-Pesa</strong></span>
               </span>
             </label>
             <label className="checkout-method-option">

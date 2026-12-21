@@ -190,7 +190,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
         onReady={() => setPopupReady(true)}
         onError={() => setError('Could not load Paystack checkout. Refresh and try again.')}
       />
-      <div className="tuva-card-title"><strong>Card payment</strong></div>
+      <div className="tuva-card-title"><strong>Card payment</strong><span>Paystack</span></div>
       <label htmlFor="card-email">Email for your receipt</label>
       <input
         id="card-email"
@@ -208,7 +208,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
         required
         disabled={busy || complete || Boolean(accessCode)}
       />
-      <p className="tuva-card-hint">A secure overlay collects your card details and handles any bank verification.</p>
+      <p className="tuva-card-hint">A Paystack popup will open for card details and bank verification.</p>
       {error && <p className="checkout-error" role="alert">{error}</p>}
       {notice && <p className={complete ? 'checkout-result' : 'tuva-card-hint'} role="status">{notice}</p>}
       {!complete && !reference ? (
@@ -229,7 +229,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
           </button>
         </>
       )}
-      <p className="tuva-card-secure">Secure checkout via Paystack. Card details aren’t stored by TUVA LABS.</p>
+      <p className="tuva-card-secure">Card details stay with Paystack.</p>
     </div>
   );
 }

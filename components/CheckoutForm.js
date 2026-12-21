@@ -123,7 +123,7 @@ export default function CheckoutForm() {
           <input type="radio" name="checkout-method" checked={method === 'mpesa'} onChange={() => selectMethod('mpesa')} disabled={waiting || busy} />
           <span className="checkout-method-content">
             <img className="checkout-method-logo checkout-method-mpesa" src="/logo/M-PESA.png" alt="" />
-            <span className="checkout-method-copy"><strong>Lipa na M-Pesa</strong><small>Pay with M-Pesa</small></span>
+            <span className="checkout-method-copy"><strong>Lipa na M-Pesa</strong></span>
           </span>
         </label>
         <label className="checkout-method-option">
