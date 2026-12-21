@@ -5,7 +5,12 @@ export const maxDuration = 60;
 export async function GET(req) {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) return new Response('Unauthorized', { status: 401 });
-  const out = await syncAll();
-  revalidatePath('/', 'layout');
-  return Response.json(out);
+  try {
+    const out = await syncAll();
+    revalidatePath('/', 'layout');
+    return Response.json(out);
+  } catch (err) {
+    console.error('[cron-sync] failed:', err);
+    return Response.json({ error: err?.message || 'Sync failed' }, { status: 500 });
+  }
 }
