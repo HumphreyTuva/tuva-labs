@@ -2182,3 +2182,20 @@ body:has(.personal-project-detail) .big.project-shot:not(:has(.shot-zoom)) {
     color: #7a8a92;
   }
 }
+
+/* Keep the checkout disclosure and TUVA brand anchored below the method form on small screens. */
+@media (max-width: 899px) {
+  .public-checkout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  .public-checkout .checkout-form { flex: 0 0 auto; }
+  .public-checkout .checkout-terms { margin-top: auto; }
+  .public-checkout .checkout-brand { margin: 12px auto 0; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .public-checkout { min-height: calc(100svh - 72px); }
+}
