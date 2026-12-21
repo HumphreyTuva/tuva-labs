@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getProject } from '@/lib/projects';
 import { getPersonalProjects } from '@/lib/personal-projects';
 import { Shot, Tags } from '@/components/ProjectCard';
 import { SITE } from '@/lib/config';
@@ -9,37 +8,35 @@ export const revalidate = 300;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const project = await getProject(slug);
+  const projects = await getPersonalProjects();
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     return {
-      title: 'Project not found | Humphrey Tuva',
+      title: { absolute: 'Project not found | Humphrey Tuva' },
       robots: { index: false, follow: false },
     };
   }
 
   return {
     metadataBase: new URL('https://humphrey.tuvalabs.co.ke'),
-    title: `${project.title} | Humphrey Tuva`,
-    description:
-      project.description || `${project.title} software project by Humphrey Tuva.`,
+    title: { absolute: `${project.title} | Humphrey Tuva` },
+    description: project.description || `${project.title} software project by Humphrey Tuva.`,
     alternates: { canonical: `/projects/${encodeURIComponent(project.slug)}` },
     openGraph: {
       type: 'article',
       title: `${project.title} | Humphrey Tuva`,
-      description:
-        project.description || `${project.title} software project by Humphrey Tuva.`,
+      description: project.description || `${project.title} software project by Humphrey Tuva.`,
       url: `https://humphrey.tuvalabs.co.ke/projects/${encodeURIComponent(project.slug)}`,
+      ...(project.image_url ? { images: [project.image_url] } : {}),
     },
   };
 }
 
 export default async function HumphreyProject({ params }) {
   const { slug } = await params;
-  const [project, allProjects] = await Promise.all([
-    getProject(slug),
-    getPersonalProjects(),
-  ]);
+  const allProjects = await getPersonalProjects();
+  const project = allProjects.find((item) => item.slug === slug);
 
   if (!project) notFound();
 
@@ -52,7 +49,7 @@ export default async function HumphreyProject({ params }) {
   const hasStack = Array.isArray(project.languages) && project.languages.length > 0;
 
   return (
-    <main className="personal-home personal-project-detail">
+    <div className="personal-home personal-project-detail">
       <section className="pd-hero">
         <div className="pp-hero-glow" aria-hidden="true" />
         <div className="pf-wrap">
@@ -122,6 +119,16 @@ export default async function HumphreyProject({ params }) {
                 </span>
               </div>
 
+              {project.status && (
+                <div className="pd-meta-row">
+                  <span className="pd-meta-label">Status</span>
+                  <span className="pd-meta-value pd-status">
+                    <span className="pf-dot" aria-hidden="true" />
+                    {project.status}
+                  </span>
+                </div>
+              )}
+
               <div className="pd-meta-row">
                 <span className="pd-meta-label">Engineer</span>
                 <span className="pd-meta-value">Humphrey Tuva · TUVA LABS</span>
@@ -159,9 +166,11 @@ export default async function HumphreyProject({ params }) {
           <div className="pd-stage">
             <Shot p={project} big />
           </div>
-          <p className="pd-stage-note">
-            Click the preview to inspect full size.
-          </p>
+          {project.image_url && (
+            <p className="pd-stage-note">
+              Click the preview to inspect full size.
+            </p>
+          )}
         </div>
       </section>
 
@@ -202,6 +211,6 @@ export default async function HumphreyProject({ params }) {
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }

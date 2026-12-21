@@ -5,7 +5,7 @@ import { SITE } from '@/lib/config';
 
 export const metadata = {
   metadataBase: new URL('https://humphrey.tuvalabs.co.ke'),
-  title: 'Projects | Humphrey Tuva',
+  title: { absolute: 'Projects | Humphrey Tuva' },
   description: 'Selected web, mobile, and backend systems built by Humphrey Tuva Ngalla.',
   alternates: { canonical: '/projects' },
   openGraph: {
@@ -22,7 +22,7 @@ export default async function HumphreyProjectsPage() {
   const projects = await getPersonalProjects();
 
   return (
-    <main className="personal-home personal-projects-page">
+    <div className="personal-home personal-projects-page">
       <section className="pp-hero">
         <div className="pp-hero-glow" aria-hidden="true" />
         <div className="pf-wrap">
@@ -88,7 +88,7 @@ export default async function HumphreyProjectsPage() {
                       )}
 
                       <div className="pp-card-foot">
-                        <span>View case study</span>
+                        <span>View project</span>
                         <span className="pp-card-arrow" aria-hidden="true">&nearr;</span>
                       </div>
                     </div>
@@ -127,6 +127,6 @@ export default async function HumphreyProjectsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -31,29 +31,28 @@ export const metadata = {
 
 export const revalidate = 300;
 
-const METRICS = [
-  ['3+ yrs', 'Shipping production software'],
-  ['10+', 'Client & independent systems'],
-  ['Daraja', 'STK Push, C2B & callbacks'],
-  ['UTC+3', 'Nairobi · Remote-ready'],
-];
-
 const STACK_GROUPS = [
   {
     label: 'Frontend & Mobile',
-    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Framer Motion', 'Kotlin', 'Android', 'Dart', 'Flutter'],
+    items: [
+      'React', 'Next.js', 'Vite', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Framer Motion',
+      'Kotlin', 'Android', 'MVVM', 'Coroutines & Flow', 'WorkManager', 'Room', 'Dart', 'Flutter',
+    ],
   },
   {
     label: 'Backend & Data',
-    items: ['Python', 'Django', 'Django REST Framework', 'Node.js', 'NestJS', 'Prisma', 'REST APIs', 'JWT', 'PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'Supabase', 'Firebase', 'SQL'],
+    items: [
+      'Python', 'Django', 'Django REST Framework', 'Channels', 'Node.js', 'NestJS', 'Prisma',
+      'REST APIs', 'JWT', 'PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'Supabase', 'Firebase', 'SQL',
+    ],
   },
   {
     label: 'Payments & Integrations',
-    items: ['M-Pesa Daraja', 'STK Push', 'C2B', 'Callback handling', 'SMS processing'],
+    items: ['M-Pesa Daraja', 'STK Push', 'C2B', 'Callback handling', 'SMS processing', 'Cloudflare R2 / S3'],
   },
   {
     label: 'Infrastructure & Delivery',
-    items: ['Docker', 'Linux', 'Cloudflare R2', 'Git', 'DNS & Hosting'],
+    items: ['Docker', 'Linux', 'Git', 'GitHub', 'DNS & Hosting', 'Cloud deployment'],
   },
 ];
 
@@ -66,7 +65,7 @@ const CAPABILITIES = [
   {
     index: '02',
     title: 'Backend & APIs',
-    text: 'Relational schema design, REST APIs, JWT auth, admin consoles, and dependable third-party integrations.',
+    text: 'Relational schema design, REST APIs, real-time WebSockets, JWT auth, admin consoles, and dependable third-party integrations.',
   },
   {
     index: '03',
@@ -99,23 +98,39 @@ const EXPERIENCE = [
     org: 'Kenyatta University · Nairobi',
     text: 'Bachelor of Science in Mathematics and Computer Science.',
   },
+  {
+    period: 'Leadership',
+    title: 'Class Representative, Treasurer & Assets Manager',
+    org: 'Kenyatta University · ICC · KUCU',
+    text: 'Represented 200+ students as Overall Class Representative, managed budgeting for ICT campus activities as ICC Treasurer, and tracked resources for a 500+ member organisation as KUCU Assets Manager.',
+  },
 ];
 
 export default async function HumphreyPortfolio() {
   const projects = await getPersonalProjects();
   const featured = projects.slice(0, 3);
+  const carouselProjects = projects;
+  const liveCount = projects.filter((project) => Boolean(project.live_url)).length;
+  const projectMetric = liveCount > 0
+    ? [`${liveCount} live`, `${projects.length} synced projects`]
+    : [`${projects.length}`, 'Synced projects'];
+  const metrics = [
+    ['3+ yrs', 'Building production software'],
+    ...(projects.length ? [projectMetric] : [['End-to-end', 'Web, mobile & API delivery']]),
+    ['Daraja', 'STK Push, C2B & callbacks'],
+    ['UTC+3', 'Nairobi · Remote-ready'],
+  ];
 
   return (
     <div className="personal-home pf-page">
 
-      <main>
         <section className="pf-hero" id="home">
           <div className="pf-hero-glow" aria-hidden="true" />
           <div className="pf-wrap pf-hero-grid">
             <div className="pf-hero-copy">
               <div className="pf-status">
                 <span className="pf-dot" aria-hidden="true" />
-                <span>Open for Q1 2027 · Nairobi, Kenya</span>
+                <span>Full-time, part-time &amp; contract · Nairobi, Kenya</span>
               </div>
 
               <h1 className="pf-h1">
@@ -125,7 +140,7 @@ export default async function HumphreyPortfolio() {
               <p className="pf-lead">
                 I&apos;m Humphrey Tuva—founder of TUVA LABS. I design, build, and
                 ship web apps, mobile products, and M-Pesa payment systems across
-                Next.js, Django, Node.js, and Kotlin.
+                Next.js, Django, NestJS, and Kotlin.
               </p>
 
               <div className="pf-actions">
@@ -199,7 +214,7 @@ export default async function HumphreyPortfolio() {
 
         <section className="pf-metrics" aria-label="Key highlights">
           <div className="pf-wrap pf-metrics-grid">
-            {METRICS.map(([value, label]) => (
+            {metrics.map(([value, label]) => (
               <div className="pf-metric" key={label}>
                 <strong>{value}</strong>
                 <span>{label}</span>
@@ -221,8 +236,8 @@ export default async function HumphreyPortfolio() {
             </div>
 
             <div className="pf-carousel-slot">
-              {featured.length ? (
-                <WorkCarousel projects={featured} hrefBase={PROJECTS_BASE} />
+              {carouselProjects.length ? (
+                <WorkCarousel projects={carouselProjects} hrefBase={PROJECTS_BASE} />
               ) : (
                 <p className="pf-muted">No projects published yet. Check back soon.</p>
               )}
@@ -287,7 +302,7 @@ export default async function HumphreyPortfolio() {
         <section className="pf-section" id="experience">
           <div className="pf-wrap">
             <div className="pf-section-head pf-section-head-stack">
-              <p className="pf-eyebrow">Experience &amp; Education</p>
+              <p className="pf-eyebrow">Experience, Education &amp; Leadership</p>
               <h2 className="pf-h2">Background.</h2>
             </div>
 
@@ -313,8 +328,8 @@ export default async function HumphreyPortfolio() {
                 <p className="pf-eyebrow pf-eyebrow-cyan">Have something in mind?</p>
                 <h2 className="pf-h2">Let&apos;s build something dependable.</h2>
                 <p className="pf-body">
-                  Available for select client builds, technical collaborations, and
-                  full-stack engineering roles.
+                  Open to full-time, part-time, and contract opportunities across client builds
+                  and full-stack engineering roles.
                 </p>
               </div>
               <div className="pf-contact-actions">
@@ -339,8 +354,6 @@ export default async function HumphreyPortfolio() {
             </div>
           </div>
         </section>
-      </main>
-
       <footer className="pf-footer">
         <div className="pf-wrap pf-footer-inner">
           <a href="#home" className="pf-footer-name">Humphrey Tuva</a>
