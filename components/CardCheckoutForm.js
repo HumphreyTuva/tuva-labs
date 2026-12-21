@@ -190,7 +190,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
         onReady={() => setPopupReady(true)}
         onError={() => setError('Could not load Paystack checkout. Refresh and try again.')}
       />
-      <div className="tuva-card-title"><strong>Card payment</strong><span>Secure Paystack checkout</span></div>
+      <div className="tuva-card-title"><strong>Card payment</strong></div>
       <label htmlFor="card-email">Email for your receipt</label>
       <input
         id="card-email"
@@ -208,8 +208,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
         required
         disabled={busy || complete || Boolean(accessCode)}
       />
-      <p className="tuva-card-hint">Paystack’s secure checkout will open over this page to collect your card details and handle any bank verification.</p>
-      <div className="checkout-total"><span>TOTAL</span><strong>KES {formatKes(amountKes)}</strong></div>
+      <p className="tuva-card-hint">A secure overlay collects your card details and handles any bank verification.</p>
       {error && <p className="checkout-error" role="alert">{error}</p>}
       {notice && <p className={complete ? 'checkout-result' : 'tuva-card-hint'} role="status">{notice}</p>}
       {!complete && !reference ? (
@@ -230,13 +229,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
           </button>
         </>
       )}
-      <p className="tuva-card-secure">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: '6px' }}>
-          <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-        Card details are entered securely with Paystack and are not stored by TUVA LABS.
-      </p>
+      <p className="tuva-card-secure">Secure checkout via Paystack. Card details aren’t stored by TUVA LABS.</p>
     </div>
   );
 }

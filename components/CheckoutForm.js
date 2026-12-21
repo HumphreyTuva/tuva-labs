@@ -2,16 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import CardCheckoutForm from '@/components/CardCheckoutForm';
+import KenyanPhoneInput, { normalizeKenyanLocalPhone } from '@/components/KenyanPhoneInput';
 
 const formatKes = (value) => new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 }).format(Number(value) || 0);
 const SAVED_MPESA_PHONE_KEY = 'tuva-mpesa-phone';
-
-function formatLocalPhone(value) {
-  const digits = String(value || '').replace(/\D/g, '');
-  if (/^254[17]\d{8}$/.test(digits)) return digits.slice(3);
-  if (/^0[17]\d{8}$/.test(digits)) return digits.slice(1);
-  return String(value || '').trim();
-}
 
 export default function CheckoutForm() {
   const [phone, setPhone] = useState('');
@@ -27,7 +21,7 @@ export default function CheckoutForm() {
   useEffect(() => {
     try {
       const savedPhone = window.localStorage.getItem(SAVED_MPESA_PHONE_KEY);
-      if (savedPhone) setPhone(formatLocalPhone(savedPhone));
+      if (savedPhone) setPhone(normalizeKenyanLocalPhone(savedPhone));
     } catch { /* Browser storage may be unavailable; allow manual entry. */ }
   }, []);
 
@@ -108,6 +102,21 @@ export default function CheckoutForm() {
 
   return (
     <form className="checkout-form" onSubmit={submit}>
+      <label htmlFor="quick-amount">Amount to pay</label>
+      <div className="checkout-amount">
+        <span>KES</span>
+        <input
+          id="quick-amount"
+          inputMode="numeric"
+          placeholder="0"
+          type="text"
+          value={amount}
+          onChange={(event) => setAmount(event.target.value.replace(/\D/g, '').slice(0, 7))}
+          required
+          disabled={waiting || busy}
+        />
+      </div>
+
       <fieldset className="checkout-methods">
         <legend>Choose payment method</legend>
         <label className="checkout-method-option">
@@ -120,10 +129,9 @@ export default function CheckoutForm() {
         <label className="checkout-method-option">
           <input type="radio" name="checkout-method" checked={method === 'card'} onChange={() => selectMethod('card')} disabled={waiting || busy} />
           <span className="checkout-method-content">
-            <svg className="checkout-method-logo checkout-method-card-icon" viewBox="0 0 32 24" aria-hidden="true">
-              <rect x="1" y="2" width="30" height="20" rx="3" fill="currentColor" />
-              <path d="M1 7h30v4H1z" fill="#fff" />
-              <path d="M5 17h8" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+            <svg className="checkout-method-logo checkout-method-card-icon" viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="1.5" y="2.5" width="29" height="19" rx="3" />
+              <path d="M2 8h28M6 16h7" strokeLinecap="round" />
             </svg>
             <span className="checkout-method-copy"><strong>Pay by card</strong><small>Visa, Mastercard and more</small></span>
           </span>
@@ -133,69 +141,14 @@ export default function CheckoutForm() {
       {method === 'mpesa' && (
         <>
           <label htmlFor="quick-phone">Enter your phone number</label>
-          <div className="checkout-phone">
-            <span className="country-code">
-              <svg className="kenya-flag" viewBox="0 0 24 16" aria-hidden="true">
-                <rect width="24" height="16" rx="1.5" fill="#fff" />
-                <path fill="#111" d="M0 1h24v4H0z" />
-                <path fill="#b21f32" d="M0 6h24v4H0z" />
-                <path fill="#176b3a" d="M0 11h24v4H0z" />
-                <path fill="#fff" d="M0 5h24v1H0zm0 4h24v1H0z" />
-              </svg>
-              <span>+254</span>
-              <svg className="country-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            <input
-              id="quick-phone"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="712 345 678"
-              maxLength={18}
-              value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              required
-              disabled={waiting || busy}
-            />
-          </div>
+          <KenyanPhoneInput id="quick-phone" value={phone} onChange={setPhone} disabled={waiting || busy} />
         </>
       )}
 
-      <label htmlFor="quick-amount">Amount to pay</label>
-      <div className="checkout-amount">
-        <span>KES</span>
-        <input
-          id="quick-amount"
-          inputMode="numeric"
-          pattern="[0-9]*"
-          placeholder="0"
-          min="1"
-          max="1000000"
-          step="1"
-          type="number"
-          value={amount}
-          onChange={(event) => setAmount(event.target.value)}
-          required
-          disabled={waiting || busy}
-        />
-      </div>
-
       {method === 'mpesa' && (
         <>
-          <p className="checkout-note">You will receive an M-Pesa prompt on your phone.</p>
-          <div className="checkout-security">
-            <span className="checkout-lock" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="1.8" />
-                <path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M12 14v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </span>
-            <div><strong>100% Secure</strong><small>Your payment is processed securely through Safaricom.</small></div>
-          </div>
           {error && <p className="checkout-error" role="alert">{error}</p>}
-          {message && (
+          {message && !waiting && (
             <p className={status === 'failed' ? 'checkout-error' : 'checkout-result'} role={status === 'failed' ? 'alert' : 'status'}>
               {status === 'paid'
                 ? 'Payment received. Thank you!'
@@ -204,7 +157,6 @@ export default function CheckoutForm() {
                   : message}
             </p>
           )}
-          <div className="checkout-total"><span>TOTAL</span><strong>KES {formatKes(amount)}</strong></div>
           <button className="checkout-pay" type="submit" disabled={busy || waiting || status === 'paid'}>
             {busy
               ? 'Starting secure payment…'
@@ -216,6 +168,8 @@ export default function CheckoutForm() {
                     ? `Pay KES ${formatKes(amount)}`
                     : 'Pay with M-Pesa'}
           </button>
+          <p className="checkout-provider-note">Processed via Safaricom M-Pesa.</p>
+          {waiting && <p className="checkout-waiting" role="status"><span className="checkout-spinner" aria-hidden="true" />Prompt sent to {phone ? `+254 ${phone.slice(0, 3)} ••• ${phone.slice(-3)}` : 'your phone'} — enter your M-Pesa PIN.</p>}
         </>
       )}
 
@@ -242,7 +196,7 @@ export default function CheckoutForm() {
         />
       )}
 
-      {token && <button type="button" className="checkout-new" onClick={resetCheckout}>Make another payment</button>}
+      {token && ['paid', 'failed'].includes(status) && <button type="button" className="checkout-new" onClick={resetCheckout}>Make another payment</button>}
     </form>
   );
 }
