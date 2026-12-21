@@ -138,7 +138,7 @@ export default function PaymentCheckout({ token }) {
         <p className="pay-error" role="alert">This payment link has expired. Contact TUVA LABS for a new link.</p>
       ) : (
         <form onSubmit={submit}>
-          {failed && (
+          {failed && method === 'mpesa' && (
             <div className="pay-error" role="alert">
               The previous payment was not completed{invoice.failure_reason ? `: ${invoice.failure_reason}` : '.'} You can try again below.
             </div>
