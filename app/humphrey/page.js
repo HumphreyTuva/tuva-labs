@@ -48,7 +48,7 @@ const STACK_GROUPS = [
   },
   {
     label: 'Payments & Integrations',
-    items: ['M-Pesa Daraja', 'STK Push', 'C2B', 'Callback handling', 'SMS processing', 'Cloudflare R2 / S3'],
+    items: ['M-Pesa Daraja', 'STK Push', 'C2B', 'Paystack', 'Card payments', 'Callback handling', 'SMS processing', 'Cloudflare R2 / S3'],
   },
   {
     label: 'Infrastructure & Delivery',
@@ -70,7 +70,7 @@ const CAPABILITIES = [
   {
     index: '03',
     title: 'Payments & messaging',
-    text: 'Production Safaricom M-Pesa Daraja flows—STK Push, C2B validation, idempotent callbacks, and SMS hooks.',
+    text: 'Production Safaricom M-Pesa Daraja flows (STK Push, C2B validation, idempotent callbacks), Paystack card payments, and SMS hooks.',
   },
   {
     index: '04',
@@ -84,7 +84,7 @@ const EXPERIENCE = [
     period: '2023 — Present',
     title: 'Founder & Full-Stack Software Engineer',
     org: 'TUVA LABS · Nairobi, Kenya',
-    text: 'Lead client and independent builds from technical scoping and architecture through web/mobile implementation, M-Pesa integrations, deployment, and post-launch support.',
+    text: 'Lead client and independent builds from technical scoping and architecture through web/mobile implementation, M-Pesa Daraja and Paystack card payment integrations, deployment, and post-launch support.',
   },
   {
     period: 'June 2025 — Present',
@@ -117,7 +117,7 @@ export default async function HumphreyPortfolio() {
   const metrics = [
     ['3+ yrs', 'Building production software'],
     ...(projects.length ? [projectMetric] : [['End-to-end', 'Web, mobile & API delivery']]),
-    ['Daraja', 'STK Push, C2B & callbacks'],
+    ['Payments', 'M-Pesa Daraja & Paystack cards'],
     ['UTC+3', 'Nairobi · Remote-ready'],
   ];
 
@@ -139,7 +139,8 @@ export default async function HumphreyPortfolio() {
 
               <p className="pf-lead">
                 I&apos;m Humphrey Tuva—founder of TUVA LABS. I design, build, and
-                ship web apps, mobile products, and M-Pesa payment systems across
+                ship web apps, mobile products, and M-Pesa &amp; Paystack payment systems
+                across
                 Next.js, Django, NestJS, and Kotlin.
               </p>
 

@@ -116,7 +116,7 @@ export default async function HumphreyProjectsPage() {
               <p className="pf-eyebrow pf-eyebrow-cyan">Next build</p>
               <h2 className="pf-h2">Have a system to ship?</h2>
               <p className="pf-body">
-                Available for select web, mobile, and M-Pesa integration projects.
+                Available for select web, mobile, and payment integration projects (M-Pesa &amp; Paystack).
               </p>
             </div>
             <div className="pf-contact-actions">
