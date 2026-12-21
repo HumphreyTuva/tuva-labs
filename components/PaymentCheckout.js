@@ -38,6 +38,12 @@ export default function PaymentCheckout({ token }) {
       if (response.ok) {
         setInvoice(data);
         setLoadError('');
+        if (data.active_method === 'card' || data.active_method === 'mpesa') {
+          setMethod(data.active_method);
+        }
+        if (data.card_status === 'failed' && data.failure_reason) {
+          setError(data.failure_reason);
+        }
         if (data.phone) setPhone((current) => current || formatInvoicePhone(data.phone));
         if (data.status === 'paid' && data.phone) {
           try { window.localStorage.setItem(SAVED_MPESA_PHONE_KEY, data.phone); } catch { /* Keep invoice status independent of storage. */ }
@@ -120,12 +126,14 @@ export default function PaymentCheckout({ token }) {
         <div className="pay-success" role="status">Payment confirmed{invoice.receipt ? ` · Receipt ${invoice.receipt}` : ''}. Thank you.</div>
       ) : expired ? (
         <p className="pay-error" role="alert">This payment link has expired. Contact TUVA LABS for a new link.</p>
-      ) : failed ? (
-        <div className="pay-error" role="alert">
-          The previous payment was not completed{invoice.failure_reason ? `: ${invoice.failure_reason}` : '.'} Contact TUVA LABS for a new link if you need to retry.
-        </div>
       ) : (
         <form onSubmit={submit}>
+          {failed && (
+            <div className="pay-error" role="alert">
+              The previous payment was not completed{invoice.failure_reason ? `: ${invoice.failure_reason}` : '.'} You can try again below.
+            </div>
+          )}
+          {error && <p className="pay-error" role="alert">{error}</p>}
           <fieldset className="pay-methods">
             <legend>Choose payment method</legend>
             <label className="checkout-method-option">
@@ -173,26 +181,31 @@ export default function PaymentCheckout({ token }) {
               {!message && invoice.in_progress && (
                 <p className="pay-hint" role="status">An M-Pesa request was sent. Check your phone and approve the prompt, then wait for the confirmation.</p>
               )}
-              {error && <p className="pay-error" role="alert">{error}</p>}
               <p className="pay-hint">You’ll receive a payment prompt on your phone. Enter your M-Pesa PIN there to authorize the payment.</p>
             </>
           )}
 
           {method === 'card' && (
-            <CardCheckoutForm
-              token={token}
-              amountKes={invoice.amount_kes}
-              onStart={() => setCardActive(true)}
-              onFailed={() => setCardActive(false)}
-              onPaid={() => {
-                setCardActive(false);
-                refresh();
-              }}
-            />
+            invoice.card_in_progress && !cardActive ? (
+              <p className="pay-hint" role="status">
+                {invoice.card_message || 'A card payment is already in progress. Complete it in Paystack if it is still open, or check its status below.'}
+              </p>
+            ) : (
+              <CardCheckoutForm
+                token={token}
+                amountKes={invoice.amount_kes}
+                onStart={() => setCardActive(true)}
+                onFailed={() => setCardActive(false)}
+                onPaid={() => {
+                  setCardActive(false);
+                  refresh();
+                }}
+              />
+            )
           )}
         </form>
       )}
-      {!done && !expired && method === 'mpesa' && !cardActive && invoice.status === 'pending' && invoice.in_progress && (
+      {!done && !expired && !cardActive && invoice.status === 'pending' && invoice.in_progress && (
         <button type="button" className="pay-refresh" onClick={() => refresh()}>Check payment status</button>
       )}
     </div>

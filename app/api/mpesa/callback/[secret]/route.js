@@ -28,10 +28,12 @@ export async function POST(request, { params }) {
     }
     await supabase.from('payment_invoices').update({ status: 'paid', mpesa_receipt: String(value('MpesaReceiptNumber')).slice(0, 32),
       phone: value('PhoneNumber') ? String(value('PhoneNumber')).slice(0, 20) : null, result_code: 0,
-      result_description: 'Payment confirmed', paid_at: new Date().toISOString() }).eq('id', invoice.id).neq('status', 'paid');
+      result_description: 'Payment confirmed', paid_at: new Date().toISOString() })
+      .eq('id', invoice.id).eq('checkout_request_id', callback.CheckoutRequestID).neq('status', 'paid');
   } else {
     await supabase.from('payment_invoices').update({ status: 'failed', result_code: callback.ResultCode,
-      result_description: String(callback.ResultDesc || 'Payment was not completed').slice(0, 500) }).eq('id', invoice.id).neq('status', 'paid');
+      result_description: String(callback.ResultDesc || 'Payment was not completed').slice(0, 500) })
+      .eq('id', invoice.id).eq('checkout_request_id', callback.CheckoutRequestID).neq('status', 'paid');
   }
   return NextResponse.json({ ResultCode: 0, ResultDesc: 'Callback processed' });
 }
