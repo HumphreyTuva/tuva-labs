@@ -18,6 +18,8 @@ export default function CheckoutForm() {
   const [status, setStatus] = useState('');
   const [failureReason, setFailureReason] = useState('');
   const amountInputRef = useRef(null);
+  const formRef = useRef(null);
+  const [sheetDismissed, setSheetDismissed] = useState(false);
 
   useEffect(() => {
     try {
@@ -68,6 +70,7 @@ export default function CheckoutForm() {
     event.preventDefault();
     if (method !== 'mpesa') return;
     setBusy(true);
+    setSheetDismissed(false);
     setError('');
     setMessage('');
     setStatus('');
@@ -102,7 +105,7 @@ export default function CheckoutForm() {
   const numericAmount = Number(amount);
 
   return (
-    <form className="checkout-form" onSubmit={submit}>
+    <form ref={formRef} className="checkout-form" onSubmit={submit}>
       <label htmlFor="quick-amount">Amount to pay</label>
       <div className="checkout-amount">
         <span>KES</span>
@@ -200,6 +203,30 @@ export default function CheckoutForm() {
             setMessage('');
           }}
         />
+      )}
+
+      {method === 'mpesa' && !sheetDismissed && (busy || waiting || status === 'failed') && (
+        <div className="mpesa-sheet-layer">
+          <button className="mpesa-sheet-backdrop" type="button" aria-label="Close payment status" onClick={() => status === 'failed' && setSheetDismissed(true)} disabled={status !== 'failed'} />
+          <section className={`mpesa-status-sheet${status === 'failed' ? ' is-failed' : ''}`} role="status" aria-live="polite" aria-label="M-Pesa payment status">
+            <span className="mpesa-sheet-handle" aria-hidden="true" />
+            {status === 'failed' ? (
+              <>
+                <button className="mpesa-sheet-close" type="button" aria-label="Close" onClick={() => setSheetDismissed(true)}>×</button>
+                <div className="mpesa-sheet-card">
+                  <span className="mpesa-sheet-symbol" aria-hidden="true">!</span>
+                  <span><strong>Payment failed</strong><small>{failureReason || 'The transaction request was declined.'}</small></span>
+                </div>
+                <button className="mpesa-sheet-retry" type="button" onClick={() => formRef.current?.requestSubmit()}>Try again</button>
+              </>
+            ) : (
+              <div className={`mpesa-sheet-card${waiting ? ' dispatched' : ''}`}>
+                <span className="mpesa-sheet-spinner" aria-hidden="true" />
+                <span><strong>{waiting ? 'STK push dispatched' : 'Initializing payment'}</strong><small>{waiting ? 'Please input your M-Pesa PIN on your phone screen.' : 'Setting up your secure M-Pesa payment…'}</small></span>
+              </div>
+            )}
+          </section>
+        </div>
       )}
 
       {token && ['paid', 'failed'].includes(status) && <button type="button" className="checkout-new" onClick={resetCheckout}>Make another payment</button>}
