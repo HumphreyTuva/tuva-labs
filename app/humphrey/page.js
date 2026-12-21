@@ -332,8 +332,14 @@ export default async function HumphreyPortfolio() {
                 <p className="pf-eyebrow pf-eyebrow-cyan">Have something in mind?</p>
                 <h2 className="pf-h2">Let&apos;s build something dependable.</h2>
                 <p className="pf-body">
-                  Open to full-time, part-time, and contract opportunities across client builds
-                  and full-stack engineering roles.
+                  Open to full-time, part-time, and contract software engineering roles.
+                </p>
+                <p className="pf-muted pf-contact-client-note">
+                  For client project builds, visit{' '}
+                  <a href="https://tuvalabs.co.ke" target="_blank" rel="noopener noreferrer">
+                    TUVA LABS <span aria-hidden="true">↗</span>
+                  </a>
+                  .
                 </p>
               </div>
               <div className="pf-contact-actions">

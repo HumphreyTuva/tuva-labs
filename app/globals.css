@@ -1094,6 +1094,10 @@ body:has(.personal-home) .arr:hover {
   font-size: 0.9rem;
 }
 
+.pf-contact-client-note {
+  margin-top: 8px;
+}
+
 .pf-empty-inline {
   padding: 12px 0;
   margin: 0;

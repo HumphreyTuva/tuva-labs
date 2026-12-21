@@ -98,7 +98,9 @@ export default function Nav({ personal = false }) {
     <nav className="top" ref={top}>
       <Link className={'brand' + (personal ? ' personal-brand' : '')} href={personal ? (personalSubpage ? personalHome : '#home') : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
       <div className="tl"><span className="pill" />{links.map(([h, l]) => <Link key={h} href={h} onClick={closeMenu} className={on(h) ? 'on' : ''}>{l}</Link>)}</div>
-      <Link className="btn d gt" href={personal ? (personalSubpage ? personalSection('contact') : '#contact') : '/contact'} onClick={closeMenu}>{personal ? 'Hire Me' : 'Get in Touch'} <Icon n="plane" /></Link>
+      <Link className="btn d gt" href={personal ? (personalSubpage ? personalSection('contact') : '#contact') : '/contact'} onClick={closeMenu}>
+        {personal ? 'Hire me' : 'Get in Touch'} {personal ? <span aria-hidden="true">→</span> : <Icon n="plane" />}
+      </Link>
     </nav>
     <Link className={'mlogo' + (personal ? ' personal-brand' : '')} href={personal ? (personalSubpage ? personalHome : '#home') : '/'} aria-label={personal ? 'Humphrey Tuva home' : 'Tuva Labs'}>{brand}</Link>
     <nav className="tabs" ref={bar}>
