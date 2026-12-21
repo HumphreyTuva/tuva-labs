@@ -3,89 +3,351 @@ import { getPersonalProjects } from '@/lib/personal-projects';
 import { SITE } from '@/lib/config';
 import WorkCarousel from '@/components/WorkCarousel';
 
+// Middleware maps the portfolio subdomain /projects route to this page.
+const PROJECTS_BASE = '/projects';
+
 export const metadata = {
   metadataBase: new URL('https://humphrey.tuvalabs.co.ke'),
   title: { absolute: 'Humphrey Tuva | Software Engineer' },
-  description: 'Humphrey Tuva Ngalla is a Nairobi-based full-stack software engineer and founder of TUVA LABS, building web, mobile and backend systems.',
+  description:
+    'Humphrey Tuva Ngalla is a Nairobi-based full-stack software engineer and founder of TUVA LABS, building web, mobile, and payment systems.',
   alternates: { canonical: '/' },
   openGraph: {
-    type: 'website', title: 'Humphrey Tuva | Software Engineer',
-    description: 'Full-stack software engineer and founder of TUVA LABS, building web, mobile and backend products in Nairobi, Kenya.',
-    url: 'https://humphrey.tuvalabs.co.ke/', images: ['/humphrey/humphrey-tuva.jpeg'],
+    type: 'website',
+    title: 'Humphrey Tuva | Software Engineer',
+    description:
+      'Full-stack software engineer and founder of TUVA LABS, building web, mobile, and backend products in Nairobi, Kenya.',
+    url: 'https://humphrey.tuvalabs.co.ke/',
+    images: ['/humphrey/humphrey-tuva.jpeg'],
   },
-  twitter: { card: 'summary_large_image', title: 'Humphrey Tuva | Software Engineer', images: ['/humphrey/humphrey-tuva.jpeg'] },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Humphrey Tuva | Software Engineer',
+    description:
+      'Full-stack software engineer and founder of TUVA LABS in Nairobi, Kenya.',
+    images: ['/humphrey/humphrey-tuva.jpeg'],
+  },
 };
 
 export const revalidate = 300;
 
-const EXPERIENCE = [
-  { period: '2023 — Present', title: 'Founder & Full-Stack Software Engineer', org: 'TUVA LABS · Nairobi, Kenya', text: 'Lead client and independent product work from requirements and architecture through web and mobile development, payment integrations, deployment and production support.' },
-  { period: 'June 2025 — Present', title: 'Full-Stack Web Developer', org: 'Imarika Foundation · Nairobi, Kenya', text: 'Develop and maintain the organisation’s React and Django platform, resolve frontend, backend and API issues, and build responsive leadership dashboards for clearer reporting.' },
-  { period: 'Education', title: 'BSc Mathematics & Computer Science', org: 'Kenyatta University, Nairobi', text: 'Bachelor of Science in Mathematics and Computer Science.' },
+const METRICS = [
+  ['3+ yrs', 'Shipping production software'],
+  ['10+', 'Client & independent systems'],
+  ['Daraja', 'STK Push, C2B & callbacks'],
+  ['UTC+3', 'Nairobi · Remote-ready'],
 ];
 
-const STACK = ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'Dart', 'SQL', 'React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Django', 'Django REST Framework', 'Node.js', 'NestJS', 'Prisma', 'REST APIs', 'JWT', 'Android', 'Flutter', 'PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'Supabase', 'Firebase', 'M-Pesa Daraja', 'STK Push', 'C2B', 'Docker', 'Linux', 'Cloudflare R2', 'Git'];
-const FOCUS = [
-  ['Product engineering', 'Custom websites, web applications, mobile apps and business software for clients and independent products.'],
-  ['Backend & APIs', 'System architecture, database design, REST APIs, authentication, admin tools and third-party integrations.'],
-  ['Payments & integrations', 'Safaricom Daraja integrations with STK Push, C2B and callback handling, plus SMS processing.'],
-  ['Production delivery', 'Deployment, hosting, domains, DNS, Docker, production troubleshooting and ongoing maintenance.'],
+const STACK_GROUPS = [
+  {
+    label: 'Frontend & Mobile',
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Framer Motion', 'Kotlin', 'Android', 'Dart', 'Flutter'],
+  },
+  {
+    label: 'Backend & Data',
+    items: ['Python', 'Django', 'Django REST Framework', 'Node.js', 'NestJS', 'Prisma', 'REST APIs', 'JWT', 'PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'Supabase', 'Firebase', 'SQL'],
+  },
+  {
+    label: 'Payments & Integrations',
+    items: ['M-Pesa Daraja', 'STK Push', 'C2B', 'Callback handling', 'SMS processing'],
+  },
+  {
+    label: 'Infrastructure & Delivery',
+    items: ['Docker', 'Linux', 'Cloudflare R2', 'Git', 'DNS & Hosting'],
+  },
+];
+
+const CAPABILITIES = [
+  {
+    index: '01',
+    title: 'Product engineering',
+    text: 'Web applications, mobile apps, and internal business tools scoped cleanly from architecture to release.',
+  },
+  {
+    index: '02',
+    title: 'Backend & APIs',
+    text: 'Relational schema design, REST APIs, JWT auth, admin consoles, and dependable third-party integrations.',
+  },
+  {
+    index: '03',
+    title: 'Payments & messaging',
+    text: 'Production Safaricom M-Pesa Daraja flows—STK Push, C2B validation, idempotent callbacks, and SMS hooks.',
+  },
+  {
+    index: '04',
+    title: 'Production delivery',
+    text: 'Containerized deployments, DNS and SSL setup, troubleshooting live regressions, and ongoing maintenance.',
+  },
+];
+
+const EXPERIENCE = [
+  {
+    period: '2023 — Present',
+    title: 'Founder & Full-Stack Software Engineer',
+    org: 'TUVA LABS · Nairobi, Kenya',
+    text: 'Lead client and independent builds from technical scoping and architecture through web/mobile implementation, M-Pesa integrations, deployment, and post-launch support.',
+  },
+  {
+    period: 'June 2025 — Present',
+    title: 'Full-Stack Web Developer',
+    org: 'Imarika Foundation · Nairobi, Kenya',
+    text: 'Maintain and extend the organisation’s React and Django platform, resolve frontend/backend API issues, and ship responsive leadership dashboards for clearer reporting.',
+  },
+  {
+    period: 'Education',
+    title: 'BSc Mathematics & Computer Science',
+    org: 'Kenyatta University · Nairobi',
+    text: 'Bachelor of Science in Mathematics and Computer Science.',
+  },
 ];
 
 export default async function HumphreyPortfolio() {
   const projects = await getPersonalProjects();
+  const featured = projects.slice(0, 3);
 
-  return <div className="personal-home">
-    <section className="personal-hero" id="home">
-      <div className="wrap personal-hero-grid">
-        <div className="personal-hero-copy">
-          <div className="eyebrow">Full-Stack Software Engineer · Nairobi, Kenya</div>
-          <h1>Building software that <span className="hl">works in the real world.</span></h1>
-          <p className="lead">I&apos;m Humphrey, founder of TUVA LABS, building web, mobile and backend software for clients and independent product initiatives.</p>
-          <div className="personal-tags">{['React', 'Next.js', 'Django', 'Node.js', 'Kotlin', 'M-Pesa Daraja'].map((tag) => <span key={tag}>{tag}</span>)}</div>
-          <div className="row personal-actions"><a className="btn p" href="#projects">Explore my work <span aria-hidden="true">&rarr;</span></a><a className="btn o" href="/humphrey/humphrey-tuva-cv.pdf" download>Download CV <span aria-hidden="true">&darr;</span></a></div>
-        </div>
-        <div className="personal-terminal" aria-label="Featured projects terminal">
-          <div className="personal-terminal-titlebar"><i /><i /><i /><span>Terminal</span></div>
-          <div className="personal-terminal-body">
-            <div className="personal-terminal-line"><b>$</b><strong>whoami</strong></div>
-            <div className="personal-terminal-out">Humphrey Tuva Ngalla</div>
-            <div className="personal-terminal-out">Software Engineer</div>
-            <div className="personal-terminal-line personal-terminal-command"><b>$</b><strong>projects --featured</strong></div>
-            {projects.length ? projects.map((project) => <div className="personal-terminal-project" key={project.slug}><b aria-hidden="true">✓</b><span>{project.title}</span><small>[portfolio]</small></div>) : <div className="personal-terminal-out">No projects published yet.</div>}
-            <div className="personal-terminal-line personal-terminal-command"><b>$</b><strong>mission</strong></div>
-            <div className="personal-terminal-out">Building useful software for real-world needs.</div>
-            <div className="personal-terminal-line personal-terminal-cursor"><b>$</b><i /></div>
+  return (
+    <div className="personal-home pf-page">
+
+      <main>
+        <section className="pf-hero" id="home">
+          <div className="pf-hero-glow" aria-hidden="true" />
+          <div className="pf-wrap pf-hero-grid">
+            <div className="pf-hero-copy">
+              <div className="pf-status">
+                <span className="pf-dot" aria-hidden="true" />
+                <span>Open for Q1 2027 · Nairobi, Kenya</span>
+              </div>
+
+              <h1 className="pf-h1">
+                Software built for <span>production.</span>
+              </h1>
+
+              <p className="pf-lead">
+                I&apos;m Humphrey Tuva—founder of TUVA LABS. I design, build, and
+                ship web apps, mobile products, and M-Pesa payment systems across
+                Next.js, Django, Node.js, and Kotlin.
+              </p>
+
+              <div className="pf-actions">
+                <a className="pf-btn pf-btn-primary" href="#projects">
+                  View selected work <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a
+                  className="pf-btn pf-btn-ghost"
+                  href="/humphrey/humphrey-tuva-cv.pdf"
+                  download
+                >
+                  Download CV <span aria-hidden="true">&darr;</span>
+                </a>
+              </div>
+            </div>
+
+            <aside className="pf-dossier" aria-label="Engineer profile and featured systems">
+              <div className="pf-dossier-head">
+                <img
+                  src="/humphrey/humphrey-tuva.jpeg"
+                  alt="Humphrey Tuva Ngalla"
+                  width={56}
+                  height={56}
+                  className="pf-avatar"
+                />
+                <div>
+                  <div className="pf-dossier-name">Humphrey Tuva Ngalla</div>
+                  <div className="pf-dossier-role">Full-Stack Engineer · TUVA LABS</div>
+                </div>
+              </div>
+
+              <div className="pf-dossier-label">
+                <span>Featured systems</span>
+                <span className="pf-dossier-count">{String(featured.length).padStart(2, '0')}</span>
+              </div>
+
+              <div className="pf-dossier-list">
+                {featured.length ? (
+                  featured.map((project, index) => (
+                    <Link
+                      key={project.slug}
+                      href={`${PROJECTS_BASE}/${encodeURIComponent(project.slug)}`}
+                      className="pf-dossier-item"
+                    >
+                      <span className="pf-dossier-idx">0{index + 1}</span>
+                      <span className="pf-dossier-title">{project.title}</span>
+                      <span className="pf-dossier-arrow" aria-hidden="true">&nearr;</span>
+                    </Link>
+                  ))
+                ) : (
+                  <p className="pf-muted pf-empty-inline">
+                    Case studies are being updated.
+                  </p>
+                )}
+              </div>
+
+              <div className="pf-dossier-foot">
+                <span>Next.js · Django · Kotlin · Daraja</span>
+                <div className="pf-dossier-social">
+                  <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                  <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </div>
+              </div>
+            </aside>
           </div>
+        </section>
+
+        <section className="pf-metrics" aria-label="Key highlights">
+          <div className="pf-wrap pf-metrics-grid">
+            {METRICS.map(([value, label]) => (
+              <div className="pf-metric" key={label}>
+                <strong>{value}</strong>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="pf-section" id="projects">
+          <div className="pf-wrap">
+            <div className="pf-section-head">
+              <div>
+                <p className="pf-eyebrow">Selected Work</p>
+                <h2 className="pf-h2">Recent builds &amp; systems.</h2>
+              </div>
+              <Link className="pf-link-inline" href={PROJECTS_BASE}>
+                View all projects <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+
+            <div className="pf-carousel-slot">
+              {featured.length ? (
+                <WorkCarousel projects={featured} hrefBase={PROJECTS_BASE} />
+              ) : (
+                <p className="pf-muted">No projects published yet. Check back soon.</p>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="pf-section" id="capabilities">
+          <div className="pf-wrap">
+            <div className="pf-section-head pf-section-head-stack">
+              <p className="pf-eyebrow">What I do</p>
+              <h2 className="pf-h2">End-to-end engineering, minus the handoffs.</h2>
+            </div>
+
+            <div className="pf-bento-grid">
+              {CAPABILITIES.map((item) => (
+                <article className="pf-bento-card" key={item.index}>
+                  <span className="pf-bento-index">{item.index}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="pf-section" id="about">
+          <div className="pf-wrap pf-about-grid">
+            <div className="pf-about-copy">
+              <p className="pf-eyebrow">About &amp; Stack</p>
+              <h2 className="pf-h2">Scoped carefully. Shipped cleanly.</h2>
+              <p className="pf-body">
+                I work across both client deliveries and independent products—owning
+                requirements, database design, backend APIs, UI implementation,
+                deployments, and ongoing fixes once real users hit production.
+              </p>
+              <p className="pf-body">
+                My strength sits at the seam between clean interfaces and reliable
+                backend systems, especially around African payment rails and mobile
+                workflows.
+              </p>
+              <a className="pf-link-inline" href={`mailto:${SITE.personalEmail}`}>
+                Start a conversation <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <div className="pf-stack-panel">
+              {STACK_GROUPS.map((group) => (
+                <div className="pf-stack-group" key={group.label}>
+                  <h3>{group.label}</h3>
+                  <div className="pf-stack-items">
+                    {group.items.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="pf-section" id="experience">
+          <div className="pf-wrap">
+            <div className="pf-section-head pf-section-head-stack">
+              <p className="pf-eyebrow">Experience &amp; Education</p>
+              <h2 className="pf-h2">Background.</h2>
+            </div>
+
+            <div className="pf-timeline">
+              {EXPERIENCE.map((item) => (
+                <article className="pf-timeline-row" key={`${item.org}-${item.period}`}>
+                  <div className="pf-timeline-period">{item.period}</div>
+                  <div className="pf-timeline-main">
+                    <h3>{item.title}</h3>
+                    <p className="pf-timeline-org">{item.org}</p>
+                    <p className="pf-body">{item.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="pf-section pf-contact-section" id="contact">
+          <div className="pf-wrap">
+            <div className="pf-contact-card">
+              <div>
+                <p className="pf-eyebrow pf-eyebrow-cyan">Have something in mind?</p>
+                <h2 className="pf-h2">Let&apos;s build something dependable.</h2>
+                <p className="pf-body">
+                  Available for select client builds, technical collaborations, and
+                  full-stack engineering roles.
+                </p>
+              </div>
+              <div className="pf-contact-actions">
+                <a
+                  className="pf-btn pf-btn-primary"
+                  href={`mailto:${SITE.personalEmail}`}
+                >
+                  Email me <span aria-hidden="true">&nearr;</span>
+                </a>
+                <div className="pf-contact-links">
+                  <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                  <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                  <a href="/humphrey/humphrey-tuva-cv.pdf" download>
+                    CV (PDF)
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="pf-footer">
+        <div className="pf-wrap pf-footer-inner">
+          <a href="#home" className="pf-footer-name">Humphrey Tuva</a>
+          <span>Software engineer · Nairobi, Kenya</span>
+          <small>&copy; {new Date().getFullYear()} Humphrey Tuva Ngalla</small>
         </div>
-      </div>
-    </section>
-
-    <section className="personal-proof" aria-label="Experience highlights"><div className="wrap personal-proof-grid">
-      {[['3+', 'Years building software'], ['10+', 'Products & systems'], ['Kenya', 'Based in Nairobi'], ['Full stack', 'Web, mobile & backend']].map(([value, label]) => <div className="personal-proof-item" key={label}><strong>{value}</strong><span>{label}</span></div>)}
-    </div></section>
-
-    <section className="work-band personal-work-band" id="projects"><div className="wrap work">
-      <div className="work-intro">
-        <div className="eyebrow">My work</div>
-        <h2 className="h2">Ideas in Action.</h2>
-        <p className="sub">Explore some of my recent projects.</p>
-        <Link className="btn p" style={{ marginTop: 18 }} href="/humphrey/projects">View All Projects <span aria-hidden="true">&rarr;</span></Link>
-      </div>
-      {projects.length ? <WorkCarousel projects={projects.slice(0, 3)} hrefBase="/projects" /> : <p className="sub personal-project-empty">No projects published yet. Check back soon.</p>}
-    </div></section>
-
-    <section className="personal-section personal-about" id="about"><div className="wrap personal-about-grid">
-      <div><div className="eyebrow">A little about me</div><h2 className="h2">Thoughtful engineering, from idea to impact.</h2><p className="sub">I’m a Nairobi-based software engineer and founder of TUVA LABS. I take software from requirements and technical proposals through architecture, implementation, deployment and ongoing maintenance.</p><p className="sub">My work includes client systems and independent products, with a focus on dependable engineering and useful outcomes for the people who use them.</p><a className="more" href={`mailto:${SITE.personalEmail}`}>Get in touch <span aria-hidden="true">→</span></a></div>
-      <div className="personal-stack-card"><div className="eyebrow">Tools I work with</div><h3>Technology stack</h3><div className="personal-stack">{STACK.map((item) => <span key={item}>{item}</span>)}</div></div>
-    </div></section>
-
-    <section className="personal-section" id="services"><div className="wrap"><div className="eyebrow">What I do</div><h2 className="h2">From product idea to dependable software.</h2><div className="personal-focus-grid">{FOCUS.map(([title, text], index) => <article className="personal-focus" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
-
-    <section className="personal-section personal-experience" id="experience"><div className="wrap personal-experience-grid"><div><div className="eyebrow">Experience & education</div><h2 className="h2">Learning by building.</h2><p className="sub">A few milestones from my journey in software and product development.</p></div><div className="personal-timeline">{EXPERIENCE.map((item) => <article className="personal-timeline-item" key={item.org}><span>{item.period}</span><h3>{item.title}</h3><strong>{item.org}</strong><p>{item.text}</p></article>)}</div></div></section>
-
-    <section className="personal-contact" id="contact"><div className="wrap personal-contact-card"><div><div className="eyebrow lt">Have something in mind?</div><h2>Let’s build something useful.</h2><p>Open to thoughtful collaborations, software projects and engineering opportunities.</p></div><div className="personal-contact-actions"><a className="btn p" href={`mailto:${SITE.personalEmail}`}>Email me <span aria-hidden="true">↗</span></a><div><a href={SITE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={SITE.github} target="_blank" rel="noreferrer">GitHub</a></div></div></div></section>
-
-    <footer className="personal-footer"><div className="wrap"><a href="#home" className="personal-footer-name">Humphrey Tuva</a><span>Software engineer · Nairobi, Kenya</span><small>© {new Date().getFullYear()} Humphrey Tuva Ngalla</small></div></footer>
-  </div>;
+      </footer>
+    </div>
+  );
 }
