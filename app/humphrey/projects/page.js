@@ -89,7 +89,7 @@ export default async function HumphreyProjectsPage() {
 
                       <div className="pp-card-foot">
                         <span>View project</span>
-                        <span className="pp-card-arrow" aria-hidden="true">&nearr;</span>
+                        <span className="pp-card-arrow" aria-hidden="true">↗</span>
                       </div>
                     </div>
                   </Link>
@@ -102,7 +102,7 @@ export default async function HumphreyProjectsPage() {
               <h2>No projects published yet.</h2>
               <p>Case studies are being prepared—check back soon or reach out directly.</p>
               <a className="pf-btn pf-btn-primary" href={`mailto:${SITE.personalEmail}`}>
-                Email me <span aria-hidden="true">&nearr;</span>
+                Email me <span aria-hidden="true">↗</span>
               </a>
             </div>
           )}
@@ -121,7 +121,7 @@ export default async function HumphreyProjectsPage() {
             </div>
             <div className="pf-contact-actions">
               <a className="pf-btn pf-btn-primary" href={`mailto:${SITE.personalEmail}`}>
-                Get in touch <span aria-hidden="true">&nearr;</span>
+                Get in touch <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

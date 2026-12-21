@@ -187,7 +187,7 @@ export default async function HumphreyPortfolio() {
                     >
                       <span className="pf-dossier-idx">0{index + 1}</span>
                       <span className="pf-dossier-title">{project.title}</span>
-                      <span className="pf-dossier-arrow" aria-hidden="true">&nearr;</span>
+                      <span className="pf-dossier-arrow" aria-hidden="true">↗</span>
                     </Link>
                   ))
                 ) : (
@@ -337,7 +337,7 @@ export default async function HumphreyPortfolio() {
                   className="pf-btn pf-btn-primary"
                   href={`mailto:${SITE.personalEmail}`}
                 >
-                  Email me <span aria-hidden="true">&nearr;</span>
+                  Email me <span aria-hidden="true">↗</span>
                 </a>
                 <div className="pf-contact-links">
                   <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">

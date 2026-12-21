@@ -73,7 +73,7 @@ export default async function HumphreyProject({ params }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Visit live site <span aria-hidden="true">&nearr;</span>
+                    Visit live site <span aria-hidden="true">↗</span>
                   </a>
                 ) : hasRepo ? (
                   <a
@@ -82,14 +82,14 @@ export default async function HumphreyProject({ params }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    View source code <span aria-hidden="true">&nearr;</span>
+                    View source code <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
                   <a
                     className="pf-btn pf-btn-primary"
                     href={`mailto:${SITE.personalEmail}`}
                   >
-                    Ask about this build <span aria-hidden="true">&nearr;</span>
+                    Ask about this build <span aria-hidden="true">↗</span>
                   </a>
                 )}
 
@@ -145,12 +145,12 @@ export default async function HumphreyProject({ params }) {
                 <div className="pd-meta-links">
                   {hasLive && (
                     <a href={project.live_url} target="_blank" rel="noopener noreferrer">
-                      Live site <span aria-hidden="true">&nearr;</span>
+                      Live site <span aria-hidden="true">↗</span>
                     </a>
                   )}
                   {hasRepo && (
                     <a href={project.repo_url} target="_blank" rel="noopener noreferrer">
-                      Source code <span aria-hidden="true">&nearr;</span>
+                      Source code <span aria-hidden="true">↗</span>
                     </a>
                   )}
                 </div>
@@ -202,7 +202,7 @@ export default async function HumphreyProject({ params }) {
                     {item.description && <p>{item.description}</p>}
                     <div className="pp-card-foot">
                       <span>View project</span>
-                      <span className="pp-card-arrow" aria-hidden="true">&nearr;</span>
+                      <span className="pp-card-arrow" aria-hidden="true">↗</span>
                     </div>
                   </div>
                 </Link>
