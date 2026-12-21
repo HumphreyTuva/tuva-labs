@@ -2036,3 +2036,149 @@ body:has(.personal-project-detail) .big.project-shot:not(:has(.shot-zoom)) {
   .public-checkout .checkout-intro { display: flex; flex-direction: column; grid-row: 2; align-self: stretch; }
   .public-checkout .checkout-terms { grid-column: 1; grid-row: 3; margin: 16px 0 0; padding: 0; border: 0; text-align: left; }
 }
+
+/* Full-viewport split for desktop checkout */
+@media (min-width: 900px) {
+  body:has(.public-checkout) {
+    display: block;
+    min-height: 100svh;
+    padding: 0;
+    background: #fff;
+  }
+
+  .public-checkout {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    min-height: 100svh;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(380px, 44%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .public-checkout::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: max(380px, 44%);
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(0, 194, 198, .15), transparent 52%),
+      linear-gradient(165deg, #f3f8f8 0%, #e7f0f0 100%);
+    border-right: 1px solid #d9e4e6;
+  }
+
+  .public-checkout .checkout-head {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 460px);
+    justify-self: center;
+    margin: 0;
+    padding: clamp(24px, 5vh, 44px) clamp(28px, 4vw, 48px) 16px;
+    gap: 14px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .public-checkout .checkout-mark {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(32, 45, 52, .12);
+    background: #202d34;
+    box-shadow: 0 6px 16px -8px rgba(18, 42, 50, .45);
+  }
+
+  .public-checkout .checkout-mark img { width: 34px; height: 34px; }
+  .public-checkout .checkout-head h1 { font-size: 19px; color: #16242a; }
+  .public-checkout .checkout-head p { font-size: 10px; letter-spacing: .12em; color: #007e87; }
+
+  .public-checkout .checkout-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    width: min(100%, 460px);
+    justify-self: center;
+    align-self: stretch;
+    margin: 0;
+    padding: 0 clamp(28px, 4vw, 48px) clamp(28px, 6vh, 48px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #16242a;
+  }
+
+  .public-checkout .checkout-intro-kicker { color: #007e87; }
+  .public-checkout .checkout-intro h2 { margin-top: 12px; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; color: #16242a; }
+  .public-checkout .checkout-intro > p { margin-top: 12px; font-size: 14px; line-height: 1.55; color: #52646b; }
+  .public-checkout .checkout-points { gap: 14px; margin-top: 22px; }
+  .public-checkout .checkout-points i { background: rgba(0, 174, 178, .14); color: #007e87; }
+
+  .public-checkout .checkout-partners {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #d5e0e2;
+  }
+  .public-checkout .checkout-partners > img { width: 144px; height: auto; }
+  .public-checkout .checkout-providers { display: flex; align-items: center; gap: 12px; }
+  .public-checkout .checkout-partners .checkout-mpesa-logo { width: auto; height: 20px; }
+  .public-checkout .checkout-provider-sep { width: 1px; height: 16px; background: #d5dfe1; }
+  .public-checkout .checkout-paystack-mark { color: #0b2239; font-size: 14px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+
+  .public-checkout .checkout-form {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: min(100%, 460px);
+    justify-self: center;
+    align-self: center;
+    margin: 0;
+    padding: clamp(20px, 4vh, 36px) 32px 10px;
+    gap: 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .public-checkout .checkout-form > label { margin-top: 6px; font-size: 13px; }
+  .public-checkout .checkout-form > label:first-child { margin-top: 0; }
+  .public-checkout .checkout-method-option { min-height: 58px !important; padding: 8px 10px !important; }
+  .public-checkout .checkout-method-mpesa { width: auto; height: 22px; }
+  .public-checkout .checkout-phone,
+  .public-checkout .checkout-amount,
+  .public-checkout .checkout-email { height: 48px; }
+  .public-checkout .checkout-note { margin: 0; font-size: 11.5px; }
+  .public-checkout .checkout-security,
+  .public-checkout .checkout-foot,
+  .public-checkout .checkout-brand { display: none; }
+  .public-checkout .checkout-total { margin-top: 8px; padding-top: 12px; }
+  .public-checkout .checkout-pay { min-height: 48px; }
+
+  .public-checkout .checkout-terms {
+    grid-column: 2;
+    grid-row: 3;
+    width: min(100%, 460px);
+    justify-self: center;
+    margin: 0;
+    padding: 6px 32px clamp(18px, 4vh, 32px);
+    border: 0;
+    text-align: center;
+    font-size: 11px;
+    color: #7a8a92;
+  }
+}
