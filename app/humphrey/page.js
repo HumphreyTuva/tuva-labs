@@ -151,7 +151,7 @@ export default async function HumphreyPortfolio() {
                 </a>
                 <a
                   className="pf-btn pf-btn-ghost"
-                  href="/humphrey/humphrey-tuva-cv.pdf"
+                  href="/humphrey/humphrey_tuva_cv.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -356,7 +356,7 @@ export default async function HumphreyPortfolio() {
                   <a href={SITE.github} target="_blank" rel="noopener noreferrer">
                     GitHub
                   </a>
-                  <a href="/humphrey/humphrey-tuva-cv.pdf" download="Humphrey-Tuva-Software-Engineer-CV.pdf">
+                  <a href="/humphrey/humphrey_tuva_cv.pdf" download="Humphrey-Tuva-Software-Engineer-CV.pdf">
                     Download CV
                   </a>
                 </div>
