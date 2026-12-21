@@ -40,7 +40,7 @@ export async function GET(_request, { params }) {
           .select('id').maybeSingle();
         if (markedPaid) cardStatus = 'success';
         didUpdate = true;
-      } else if (verified.ok && ['failed', 'abandoned', 'reversed'].includes(result.data?.status)) {
+      } else if (verified.ok && ['failed', 'reversed'].includes(result.data?.status)) {
         cardStatus = 'failed';
         cardFailure = result.data?.gateway_response || result.data?.message || 'Your bank did not approve the card payment.';
         if (result.data?.status === 'reversed') {
@@ -51,8 +51,16 @@ export async function GET(_request, { params }) {
           .eq('id', invoice.id).eq('status', 'pending').eq('card_reference', activeCardReference);
         didUpdate = true;
       } else if (verified.ok && result.status) {
-        cardStatus = result.data?.status || 'pending';
-        cardMessage = result.data?.gateway_response || 'Paystack has not confirmed the transaction yet.';
+        const providerStatus = result.data?.status;
+        if (providerStatus === 'abandoned') {
+          // Paystack can report an initialized popup transaction as abandoned
+          // before the customer has entered card details. Keep polling it.
+          cardStatus = 'pending';
+          cardMessage = 'Complete the payment in the Paystack popup.';
+        } else {
+          cardStatus = providerStatus || 'pending';
+          cardMessage = result.data?.gateway_response || 'Paystack has not confirmed the transaction yet.';
+        }
       } else {
         cardStatus = 'pending';
         cardMessage = result.message || 'Paystack has not returned a transaction result yet.';
