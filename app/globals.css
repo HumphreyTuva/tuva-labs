@@ -198,7 +198,7 @@ a.sc:hover{transform:translateY(-3px)}
 .shot-fallback::before{content:"";position:absolute;inset:16px;border:1px solid rgba(0,194,198,.22);border-radius:12px;pointer-events:none}
 .shot-fallback b{max-width:22ch;color:#f4f7f7;font-size:clamp(18px,3vw,27px);line-height:1.12}
 .shot-fallback small{color:var(--acc);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.bd{padding:18px}.bd h2{font-size:20px;letter-spacing:-.03em;line-height:1.1}.bd p{color:var(--mut);margin:6px 0 12px;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bd{padding:18px}.bd h2{font-size:20px;letter-spacing:-.03em;line-height:1.1}.bd p{color:var(--mut);margin:6px 0 12px;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font:500 12px var(--f2),ui-monospace,monospace;padding:4px 11px;border-radius:999px;background:#eee;color:#333;border:1px solid #ccc}
 .vp{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--acc2);font-weight:600;font-size:15px}.vp svg{width:18px;height:18px;transition:transform .3s}.pc:hover .vp svg{transform:translateX(4px)}
 .back{display:inline-block;text-decoration:none;color:var(--mut);margin-bottom:16px}.back:hover{color:var(--ink)}
@@ -1690,6 +1690,7 @@ body:has(.personal-project-detail) .big.project-shot:not(:has(.shot-zoom)) {
   line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1964,3 +1965,74 @@ body:has(.personal-project-detail) .big.project-shot:not(:has(.shot-zoom)) {
 .payment-receipt{display:grid;gap:14px;margin-top:14px;padding:18px;border:1px solid #d9edeb;border-radius:16px;background:linear-gradient(145deg,#f5fbfa,#fff 74%)}.payment-receipt-head{display:flex;align-items:center;gap:10px}.payment-receipt-check{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#dff4ed;color:#087b5b;font-weight:800}.payment-receipt-head div{display:grid;gap:2px}.payment-receipt-head strong{color:#17633f;font-size:14px}.payment-receipt-head small,.payment-receipt-time{color:#718184;font-size:11px}.payment-receipt-amount{color:#18352e;font-size:30px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.payment-receipt-description{margin:-10px 0 0;color:#535c5d;font-size:13px}.payment-receipt-code{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding-top:12px;border-top:1px solid #e4eeeb}.payment-receipt-code span{grid-column:1/-1;color:#718184;font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:.06em}.payment-receipt-code code{overflow-wrap:anywhere;color:#253747;font-size:12px}.payment-receipt-code button{padding:6px 10px;border:1px solid #cfe4e1;border-radius:8px;background:#fff;color:#007e87;font:600 11px var(--f1),sans-serif;cursor:pointer}.payment-receipt-time{font-variant-numeric:tabular-nums}
 /* Checkout refinements from live mobile review */
 .tuva-card-form{margin:4px 0 2px;padding:20px 0 0;border:0;border-top:1px solid rgba(15,35,42,.1);border-radius:0;background:transparent;box-shadow:none}.tuva-card-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.tuva-card-title span{padding:4px 10px;font-size:11px;letter-spacing:.04em;line-height:1.2;white-space:nowrap}.tuva-card-hint{font-size:12px}.tuva-card-secure{text-align:left;line-height:1.35}.tuva-card-secure svg{flex-shrink:0;margin-right:0!important}.checkout-amount,.checkout-phone,.tuva-card-form input{background:#fff}.checkout-amount input{background:transparent;font-size:16px;font-variant-numeric:tabular-nums}.checkout-method-logo{height:24px;width:auto;object-fit:contain}.checkout-method-mpesa{width:88px}.checkout-method-copy small{display:none}.checkout-partners{justify-content:flex-start;flex-wrap:wrap;gap:14px}.checkout-partners>img:first-child{width:min(43%,180px)}.checkout-partners .checkout-mpesa-logo{width:min(24%,100px)}.checkout-paystack-wordmark{color:#00a875;font-size:18px;font-weight:800;letter-spacing:-.07em;white-space:nowrap}
+
+/* Checkout polish overrides (matches the #202d34 / #007e87 / #00aeb2 palette) */
+.public-checkout .checkout-phone,
+.public-checkout .checkout-amount,
+.public-checkout .checkout-email,
+.public-checkout .tuva-card-form input {
+  border-color: #d9e0e4;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.public-checkout .checkout-phone input::placeholder,
+.public-checkout .checkout-amount input::placeholder,
+.public-checkout .checkout-email::placeholder,
+.public-checkout .tuva-card-form input::placeholder { color: #9aa5b5; }
+
+.public-checkout .checkout-phone:focus-within,
+.public-checkout .checkout-amount:focus-within,
+.public-checkout .checkout-email:focus,
+.public-checkout .tuva-card-form input:focus {
+  outline: none;
+  border-color: #00aeb2;
+  box-shadow: 0 0 0 3px rgba(0, 194, 198, .15);
+}
+
+.public-checkout .tuva-card-form {
+  margin: 6px 0 0;
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid #e3ecee;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.public-checkout .tuva-card-title { flex-wrap: wrap; gap: 8px; }
+.public-checkout .tuva-card-title strong { color: #1b2c32; }
+.public-checkout .tuva-card-title span { white-space: nowrap; padding: 4px 10px; font-size: 11px; letter-spacing: .04em; line-height: 1.2; }
+.public-checkout .tuva-card-secure { text-align: left; line-height: 1.35; }
+.public-checkout .tuva-card-secure svg { flex-shrink: 0; }
+
+.public-checkout .checkout-intro {
+  border-color: #e3ecee;
+  background: linear-gradient(155deg, #f2fafa, #fff 75%);
+  color: #1b2c32;
+}
+.public-checkout .checkout-intro-kicker { color: #007e87; }
+.public-checkout .checkout-points i { background: #e4f8f8; color: #007e87; }
+
+.public-checkout .checkout-partners {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top-color: #e3ecee;
+}
+.public-checkout .checkout-partners > img { width: 152px; height: auto; }
+.public-checkout .checkout-providers { display: flex; align-items: center; gap: 12px; }
+.public-checkout .checkout-partners .checkout-mpesa-logo { width: auto; height: 22px; }
+.public-checkout .checkout-provider-sep { width: 1px; height: 16px; background: #d5dfe1; }
+.public-checkout .checkout-paystack-mark { color: #0b2239; font-size: 14px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.public-checkout .checkout-terms { margin-top: 20px; font-size: 10px; line-height: 1.45; }
+
+@media (min-width: 900px) {
+  .public-checkout { grid-template-rows: auto 1fr auto; }
+  .public-checkout .checkout-form { grid-row: 2; align-self: start; }
+  .public-checkout .checkout-intro { display: flex; flex-direction: column; grid-row: 2; align-self: stretch; }
+  .public-checkout .checkout-terms { grid-column: 1; grid-row: 3; margin: 16px 0 0; padding: 0; border: 0; text-align: left; }
+}
