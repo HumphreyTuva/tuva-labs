@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 const formatKes = (value) => new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 }).format(Number(value) || 0);
 const SAVED_EMAIL_KEY = 'tuva-card-checkout-email';
 
-export default function CardCheckoutForm({ token: initialToken, amountKes, onPaid, onStart, onFailed }) {
+export default function CardCheckoutForm({ token: initialToken, amountKes, onPaid, onStart, onFailed, onInvalidAmount }) {
   const [token, setToken] = useState(initialToken || '');
   const [email, setEmail] = useState('');
   const [reference, setReference] = useState('');
@@ -128,6 +128,10 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
   async function startCheckout() {
     if (busy || complete) return;
     if (!validAmount) {
+      if (isQuick && !String(amountKes ?? '').trim()) {
+        onInvalidAmount?.();
+        return;
+      }
       setError(isQuick ? 'Enter a whole amount between KES 1 and KES 1,000,000.' : 'This invoice amount is invalid.');
       return;
     }

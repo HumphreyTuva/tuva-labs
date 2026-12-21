@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CardCheckoutForm from '@/components/CardCheckoutForm';
 import KenyanPhoneInput, { normalizeKenyanLocalPhone } from '@/components/KenyanPhoneInput';
 
@@ -17,6 +17,7 @@ export default function CheckoutForm() {
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
   const [failureReason, setFailureReason] = useState('');
+  const amountInputRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -107,6 +108,7 @@ export default function CheckoutForm() {
         <span>KES</span>
         <input
           id="quick-amount"
+          ref={amountInputRef}
           inputMode="numeric"
           placeholder="0"
           type="text"
@@ -177,6 +179,10 @@ export default function CheckoutForm() {
         <CardCheckoutForm
           token={token}
           amountKes={amount}
+          onInvalidAmount={() => {
+            amountInputRef.current?.focus();
+            amountInputRef.current?.reportValidity();
+          }}
           onStart={(newToken) => {
             setToken(newToken);
             setStatus('processing');
