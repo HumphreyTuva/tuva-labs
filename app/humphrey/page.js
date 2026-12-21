@@ -100,9 +100,9 @@ const EXPERIENCE = [
   },
   {
     period: 'Leadership',
-    title: 'Class Representative, Treasurer & Assets Manager',
-    org: 'Kenyatta University · ICC · KUCU',
-    text: 'Represented 200+ students as Overall Class Representative, managed budgeting for ICT campus activities as ICC Treasurer, and tracked resources for a 500+ member organisation as KUCU Assets Manager.',
+    title: 'Class Representative, Asset Manager & ICC Treasurer',
+    org: 'Kenyatta University · KUCU Main Campus',
+    text: 'Represented 200+ students as Overall Class Representative. Within KUCU (~3,000 members), served as Asset Manager—overseeing the asset register, maintenance, and hardware/software upgrades—and ICC Treasurer across IT & Research, Media, Publicity, Editorial, and Library.',
   },
 ];
 
