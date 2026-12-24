@@ -8,6 +8,10 @@ import Icon from '@/components/Icon';
 import PageJsonLd from '@/components/PageJsonLd';
 import { SITE } from '@/lib/config';
 const HOME_DESCRIPTION = SITE.description;
+export const metadata = {
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: '/' },
+};
 export const revalidate = 300;
 export default async function Home() {
   const all = await getProjects();
@@ -18,7 +22,7 @@ export default async function Home() {
     ['shield', 'End to end', 'Design to deployment'],
   ];
   return (<>
-    <PageJsonLd path="/" name="TUVA LABS | Software Engineering and Digital Solutions in Nairobi, Kenya" description={HOME_DESCRIPTION} />
+    <PageJsonLd path="/" name="TUVA LABS | Software Engineering & Digital Solutions in Nairobi, Kenya" description={HOME_DESCRIPTION} />
     <section className="hero">
       <picture className="hero-media">
         <source media="(min-width: 820px)" srcSet="/hero/hero.webp" />
