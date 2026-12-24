@@ -39,8 +39,8 @@ function localAnswer(q, projects) {
     const details = mobile.map((p) => `${p.title}: ${p.description}`).join(' ');
     return `Yes. ${details || 'Mobile app development is one of our services.'} You can discuss your app idea at ${SITE.email}.`;
   }
-  if (/m.?pesa|payment|pay/.test(question)) {
-    return 'Yes. TUVA LABS offers M-Pesa Daraja integrations for websites, apps and business systems. Share your requirements at ' + SITE.email + '.';
+  if (/m.?pesa|daraja|payment|paystack|card|pay/.test(question)) {
+    return 'Yes. TUVA LABS integrates card payments through Paystack and M-Pesa payments through Daraja STK Push for websites, apps and business systems. Share your requirements at ' + SITE.email + '.';
   }
   if (/hire|available|availability|job|contract|freelance|full.?time/.test(question)) {
     return 'TUVA LABS works with organisations on software projects and delivery needs. Share your requirements at ' + SITE.email + ' to discuss a fit.';
