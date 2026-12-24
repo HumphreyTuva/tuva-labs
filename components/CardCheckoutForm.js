@@ -155,7 +155,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
     setNotice('');
     try {
       let activeToken = tokenRef.current;
-      const needsQuickToken = !activeToken || (isQuick && tokenAmountRef.current !== numericAmount);
+      const needsQuickToken = !activeToken || (tokenAmountRef.current !== null && tokenAmountRef.current !== numericAmount);
       if (needsQuickToken) {
         const createResponse = await fetch('/api/payments/quick', {
           method: 'POST',
@@ -172,7 +172,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
       const response = await fetch(`/api/payments/${encodeURIComponent(activeToken)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ method: 'card', card_step: 'initialize_popup', email: cleanEmail }),
+        body: JSON.stringify({ method: 'card', card_step: 'initialize_popup', email: cleanEmail, amount_kes: numericAmount }),
       });
       const data = await readApiResponse(response);
       if (!response.ok) throw new Error(data.error || 'Could not start Paystack checkout.');

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { admin } from '@/lib/supabase';
 import { SITE } from '@/lib/config';
+import { checkPaymentAttemptRateLimit } from '@/lib/payment-rate-limit';
 import { hashCheckoutToken, normalizePhone, darajaConfigured, getDarajaAccessToken, darajaTimestamp, darajaBaseUrl } from '@/lib/mpesa';
 
 export const runtime = 'nodejs';
@@ -124,6 +125,9 @@ export async function POST(request, { params }) {
   if (!invoice) return NextResponse.json({ error: 'This payment link is invalid or unavailable.' }, { status: 404 });
 
   const payload = await request.json().catch(() => ({}));
+  if (payload.amount_kes !== undefined && Number(payload.amount_kes) !== Number(invoice.amount_kes)) {
+    return NextResponse.json({ error: 'The amount changed. Refresh checkout and start a new payment.' }, { status: 409 });
+  }
   if (invoice.status === 'paid') {
     return payload.method === 'card'
       ? NextResponse.json({ status: 'success' })
@@ -151,6 +155,9 @@ export async function POST(request, { params }) {
     }
     const email = typeof payload.email === 'string' ? payload.email.trim().slice(0, 254) : '';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 400 });
+    const attemptRate = await checkPaymentAttemptRateLimit({ invoiceId: invoice.id, phone: null });
+    if (attemptRate.unavailable) return NextResponse.json({ error: 'Checkout is temporarily unavailable. Please try again later.' }, { status: 503 });
+    if (!attemptRate.allowed) return NextResponse.json({ error: 'Too many payment attempts. Wait 15 minutes or contact TUVA LABS for help.' }, { status: 429 });
 
     const reference = `tuva-${invoice.id.slice(0, 8)}-${randomUUID()}`;
     const claimQuery = isFailedRetry
@@ -189,6 +196,9 @@ export async function POST(request, { params }) {
   }
   const phone = normalizePhone(payload.phone);
   if (!phone) return NextResponse.json({ error: 'Enter a valid Kenyan Safaricom number, for example 0712345678.' }, { status: 400 });
+  const attemptRate = await checkPaymentAttemptRateLimit({ invoiceId: invoice.id, phone });
+  if (attemptRate.unavailable) return NextResponse.json({ error: 'Checkout is temporarily unavailable. Please try again later.' }, { status: 503 });
+  if (!attemptRate.allowed) return NextResponse.json({ error: 'Too many payment attempts. Wait 15 minutes or contact TUVA LABS for help.' }, { status: 429 });
 
   const claimQuery = isFailedRetry
     ? admin().from('payment_invoices')

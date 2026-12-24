@@ -98,7 +98,7 @@ export default function PaymentCheckout({ token }) {
       const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ method, phone }),
+        body: JSON.stringify({ method, phone, amount_kes: Number(invoice.amount_kes) }),
       });
       const data = await readApiResponse(response);
       if (!response.ok) throw new Error(data.error || 'Could not start the M-Pesa payment.');

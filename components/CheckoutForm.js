@@ -52,9 +52,22 @@ export default function CheckoutForm() {
 
   function selectMethod(nextMethod) {
     setMethod(nextMethod);
+    setToken('');
+    setStatus('');
     setError('');
     setMessage('');
     setFailureReason('');
+  }
+
+  function changeAmount(value) {
+    if (value !== amount) {
+      setToken('');
+      setStatus('');
+      setMessage('');
+      setError('');
+      setFailureReason('');
+    }
+    setAmount(value);
   }
 
   function resetCheckout() {
@@ -88,7 +101,7 @@ export default function CheckoutForm() {
       const pushResponse = await fetch(`/api/payments/${encodeURIComponent(created.token)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ method, phone }),
+        body: JSON.stringify({ method, phone, amount_kes: Number(amount) }),
       });
       const pushed = await readApiResponse(pushResponse);
       if (!pushResponse.ok) throw new Error(pushed.error || 'Unable to send the M-Pesa prompt.');
@@ -117,7 +130,7 @@ export default function CheckoutForm() {
           placeholder="0"
           type="text"
           value={amount}
-          onChange={(event) => setAmount(event.target.value.replace(/\D/g, '').slice(0, 7))}
+          onChange={(event) => changeAmount(event.target.value.replace(/\D/g, '').slice(0, 7))}
           required
           disabled={waiting || busy}
         />
