@@ -118,7 +118,7 @@ export async function GET(_request, { params }) {
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
-export async function POST(_request, { params }) {
+export async function POST(request, { params }) {
   const { token } = await params;
   const invoice = await findInvoice(token);
   if (!invoice) return NextResponse.json({ error: 'This payment link is invalid or unavailable.' }, { status: 404 });
