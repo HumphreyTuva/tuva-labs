@@ -8,7 +8,7 @@ export default function Contact() {
   const items = [
     ['mail', 'Email', SITE.email, `mailto:${SITE.email}`],
     ['phoneCall', 'Phone', SITE.phone, SITE.phoneHref],
-    ['linkedin', 'LinkedIn', 'humphrey-tuva', SITE.linkedin],
+    ['linkedin', 'LinkedIn', 'TUVA LABS', SITE.companyLinkedin],
     ['github', 'GitHub', 'HumphreyTuva', SITE.github],
   ];
   return (<>

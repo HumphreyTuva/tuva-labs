@@ -2,14 +2,12 @@ import { SITE } from '@/lib/config';
 import { Banner, CtaBand } from '@/components/Sections';
 import { Tags } from '@/components/ProjectCard';
 import PageJsonLd from '@/components/PageJsonLd';
-import JsonLd from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata('/about', 'About TUVA LABS', 'Learn about TUVA LABS, a Nairobi software engineering business delivering websites, applications, custom software and digital solutions for organisations.', '/graphics/about.webp');
-const AREAS = ['Custom full-stack web applications, from frontend interfaces to backend systems', 'Fintech software and M-Pesa payment integrations', 'Student management and booking platforms', 'Inventory and point-of-sale software', 'Android mobile applications', 'REST API development and backend systems'];
+const AREAS = ['Custom full-stack web applications, from frontend interfaces to backend systems', 'Fintech software, Paystack card payments and M-Pesa Daraja integrations', 'Student management and booking platforms', 'Inventory and point-of-sale software', 'Android mobile applications', 'REST API development and backend systems'];
 export default function About() {
   return (<>
     <PageJsonLd path="/about" name="About TUVA LABS" description="Learn about TUVA LABS, its software engineering services, delivery approach, expertise and founder." breadcrumbs={[["Home", ""], ["About", "/about"]]} />
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://tuvalabs.co.ke/about#humphrey-tuvalabs', name: 'Humphrey Tuva Ngalla', jobTitle: 'Software Engineer', url: 'https://tuvalabs.co.ke/about', worksFor: { '@id': 'https://tuvalabs.co.ke/#organization' }, sameAs: ['https://github.com/HumphreyTuva', 'https://linkedin.com/in/humphrey-tuva'] }} />
     <Banner d="/graphics/about.svg" m="/graphics/about-m.svg" eyebrow="About TUVA LABS" title="Software built around your business." text="TUVA LABS is a Nairobi-based software engineering business helping organisations turn practical needs into dependable digital products." />
     <section><div className="wrap two">
       <div className="glass"><h2 className="h2">What we do</h2>

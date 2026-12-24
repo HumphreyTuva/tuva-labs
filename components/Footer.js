@@ -11,7 +11,7 @@ export default function Footer() {
         <a href={SITE.phoneHref}><Icon n="phoneCall" />{SITE.phone}</a>
         <a href={`mailto:${SITE.email}`}><Icon n="mail" />{SITE.email}</a>
         <span className="soc">
-          <a href={SITE.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon n="linkedin" /></a>
+          <a href={SITE.companyLinkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon n="linkedin" /></a>
           <a href={SITE.github} target="_blank" rel="noopener" aria-label="GitHub"><Icon n="github" /></a>
         </span>
       </div>

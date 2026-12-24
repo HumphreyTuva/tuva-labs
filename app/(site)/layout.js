@@ -38,7 +38,7 @@ export default function SiteLayout({ children }) {
     areaServed: [{ '@type': 'City', name: SITE.city }, { '@type': 'Country', name: SITE.country }],
     logo: `${SITE.url}${SITE.logo}`,
     sameAs: PROFILES,
-    founder: { '@id': `${SITE.url}/about#humphrey-tuvalabs` },
+    founder: { '@id': 'https://humphrey.tuvalabs.co.ke/#humphrey-ngalla' },
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, availableLanguage: ['English'] },
   };
   const website = {

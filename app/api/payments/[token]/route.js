@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { admin } from '@/lib/supabase';
+import { SITE } from '@/lib/config';
 import { hashCheckoutToken, normalizePhone, darajaConfigured, getDarajaAccessToken, darajaTimestamp, darajaBaseUrl } from '@/lib/mpesa';
 
 export const runtime = 'nodejs';
@@ -26,7 +27,19 @@ export async function GET(_request, { params }) {
   const expectedAmount = Math.round(Number(invoice.amount_kes) * 100);
   const activeCardReference = invoice.card_reference;
 
-  if (activeCardReference && invoice.status !== 'paid' && process.env.PAYSTACK_SECRET_KEY) {
+  const shouldVerifyCard = activeCardReference && invoice.status !== 'paid' && process.env.PAYSTACK_SECRET_KEY;
+  let verificationClaimed = false;
+  if (shouldVerifyCard) {
+    const staleBefore = new Date(Date.now() - 15_000).toISOString();
+    const { data: claim } = await admin().from('payment_invoices')
+      .update({ card_checked_at: new Date().toISOString() })
+      .eq('id', invoice.id).eq('status', 'pending').eq('card_reference', activeCardReference)
+      .or(`card_checked_at.is.null,card_checked_at.lt.${staleBefore}`)
+      .select('id').maybeSingle();
+    verificationClaimed = Boolean(claim);
+  }
+
+  if (verificationClaimed) {
     try {
       const verified = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(activeCardReference)}`, {
         headers: { Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}` },
@@ -105,7 +118,7 @@ export async function GET(_request, { params }) {
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
-export async function POST(request, { params }) {
+export async function POST(_request, { params }) {
   const { token } = await params;
   const invoice = await findInvoice(token);
   if (!invoice) return NextResponse.json({ error: 'This payment link is invalid or unavailable.' }, { status: 404 });
@@ -142,10 +155,10 @@ export async function POST(request, { params }) {
     const reference = `tuva-${invoice.id.slice(0, 8)}-${randomUUID()}`;
     const claimQuery = isFailedRetry
       ? admin().from('payment_invoices')
-        .update({ status: 'pending', card_reference: reference, client_email: email, checkout_request_id: null, merchant_request_id: null, result_description: null })
+        .update({ status: 'pending', card_reference: reference, card_checked_at: null, client_email: email, checkout_request_id: null, merchant_request_id: null, result_description: null })
         .eq('id', invoice.id).eq('status', 'failed')
       : admin().from('payment_invoices')
-        .update({ card_reference: reference, client_email: email, result_description: null })
+        .update({ card_reference: reference, card_checked_at: null, client_email: email, result_description: null })
         .eq('id', invoice.id).eq('status', 'pending').is('checkout_request_id', null).is('card_reference', null);
     const { data: saved, error: saveError } = await claimQuery.select('id').maybeSingle();
     if (saveError || !saved) return NextResponse.json({ error: 'Could not prepare this card payment. Refresh and try again.' }, { status: 409 });
@@ -197,7 +210,7 @@ export async function POST(request, { params }) {
       ? process.env.MPESA_PARTY_B
       : (process.env.MPESA_PARTY_B || shortcode);
     const password = Buffer.from(`${shortcode}${process.env.MPESA_PASSKEY}${timestamp}`).toString('base64');
-    const callbackUrl = `${new URL(request.url).origin}/api/mpesa/callback/${encodeURIComponent(process.env.MPESA_CALLBACK_TOKEN)}`;
+    const callbackUrl = `${SITE.url}/api/mpesa/callback/${encodeURIComponent(process.env.MPESA_CALLBACK_TOKEN)}`;
     const transactionDesc = String(invoice.description || 'TUVA LABS').replace(/[^a-zA-Z0-9 ]/g, '').trim().slice(0, 13) || 'Payment';
 
     const response = await fetch(`${darajaBaseUrl()}/mpesa/stkpush/v1/processrequest`, {
