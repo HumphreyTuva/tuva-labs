@@ -2,6 +2,7 @@
 
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
+import { readApiResponse } from '@/lib/read-api-response';
 
 const formatKes = (value) => new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 }).format(Number(value) || 0);
 const SAVED_EMAIL_KEY = 'tuva-card-checkout-email';
@@ -96,7 +97,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
     setError('');
     try {
       const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
-      const data = await response.json();
+      const data = await readApiResponse(response);
       if (!response.ok) throw new Error(data.error || 'Could not check the payment status.');
       const resolved = handleStatusData(data);
       if (!resolved && !data.card_message) {
@@ -115,7 +116,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
     const poll = async () => {
       try {
         const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
-        const data = await response.json();
+        const data = await readApiResponse(response);
         if (!active || !response.ok) return;
         handleStatusData(data);
       } catch { /* Retry status checks while the popup flow is active. */ }
@@ -161,7 +162,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ amount_kes: numericAmount, method: 'card', email: cleanEmail }),
         });
-        const created = await createResponse.json();
+        const created = await readApiResponse(createResponse);
         if (!createResponse.ok) throw new Error(created.error || 'Could not prepare this payment.');
         activeToken = created.token;
         tokenRef.current = activeToken;
@@ -173,7 +174,7 @@ export default function CardCheckoutForm({ token: initialToken, amountKes, onPai
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ method: 'card', card_step: 'initialize_popup', email: cleanEmail }),
       });
-      const data = await response.json();
+      const data = await readApiResponse(response);
       if (!response.ok) throw new Error(data.error || 'Could not start Paystack checkout.');
       setReference(data.reference);
       setAccessCode(data.access_code);

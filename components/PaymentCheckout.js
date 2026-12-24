@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import CardCheckoutForm from '@/components/CardCheckoutForm';
 import KenyanPhoneInput, { normalizeKenyanLocalPhone } from '@/components/KenyanPhoneInput';
+import { readApiResponse } from '@/lib/read-api-response';
 
 const money = (amount) => new Intl.NumberFormat('en-KE', { style: 'currency', currency: 'KES', maximumFractionDigits: 0 }).format(amount);
 const SAVED_MPESA_PHONE_KEY = 'tuva-mpesa-phone';
@@ -29,7 +30,7 @@ export default function PaymentCheckout({ token }) {
     try {
       const query = paystackReference ? `?reference=${encodeURIComponent(paystackReference)}` : '';
       const response = await fetch(`/api/payments/${encodeURIComponent(token)}${query}`, { cache: 'no-store' });
-      const data = await response.json();
+      const data = await readApiResponse(response);
       if (response.ok) {
         setInvoice(data);
         setLoadError('');
@@ -99,7 +100,7 @@ export default function PaymentCheckout({ token }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ method, phone }),
       });
-      const data = await response.json();
+      const data = await readApiResponse(response);
       if (!response.ok) throw new Error(data.error || 'Could not start the M-Pesa payment.');
       setMessage(data.message);
       await refresh();

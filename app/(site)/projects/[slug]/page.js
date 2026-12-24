@@ -36,7 +36,7 @@ export default async function Project({ params }) {
       <Tags list={p.languages} /><Shot p={p} big />
       <div className="row">
         {p.live_url && <a className="btn p" href={p.live_url} target="_blank" rel="noopener">Visit live site</a>}
-        <a className={'btn' + (p.live_url ? '' : ' p')} href={p.repo_url} target="_blank" rel="noopener">View on GitHub</a>
+        {p.repo_url && <a className={'btn' + (p.live_url ? '' : ' p')} href={p.repo_url} target="_blank" rel="noopener">View on GitHub</a>}
       </div>
     </div></section>
     <CtaBand />

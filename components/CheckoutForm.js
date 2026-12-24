@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CardCheckoutForm from '@/components/CardCheckoutForm';
 import KenyanPhoneInput, { normalizeKenyanLocalPhone } from '@/components/KenyanPhoneInput';
+import { readApiResponse } from '@/lib/read-api-response';
 
 const formatKes = (value) => new Intl.NumberFormat('en-KE', { maximumFractionDigits: 0 }).format(Number(value) || 0);
 const SAVED_MPESA_PHONE_KEY = 'tuva-mpesa-phone';
@@ -34,7 +35,7 @@ export default function CheckoutForm() {
     const poll = async () => {
       try {
         const response = await fetch(`/api/payments/${encodeURIComponent(token)}`, { cache: 'no-store' });
-        const data = await response.json();
+        const data = await readApiResponse(response);
         if (active && response.ok) {
           setStatus(data.status);
           setFailureReason(data.failure_reason || '');
@@ -82,14 +83,14 @@ export default function CheckoutForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount_kes: Number(amount), method, phone }),
       });
-      const created = await createResponse.json();
+      const created = await readApiResponse(createResponse);
       if (!createResponse.ok) throw new Error(created.error || 'Unable to prepare this payment.');
       const pushResponse = await fetch(`/api/payments/${encodeURIComponent(created.token)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ method, phone }),
       });
-      const pushed = await pushResponse.json();
+      const pushed = await readApiResponse(pushResponse);
       if (!pushResponse.ok) throw new Error(pushed.error || 'Unable to send the M-Pesa prompt.');
       setToken(created.token);
       setStatus('pending');
