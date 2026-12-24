@@ -28,7 +28,7 @@ export function Shot({ p, big }) {
   </div> : null;
   return <>
     <div className={big ? 'big project-shot' : 'im project-shot'} role={big ? 'group' : 'img'} aria-label={`${p.title} project preview`}>
-      {hasImage ? <img src={p.image_url} alt="" loading="lazy" decoding="async" onError={() => setFailedSrc(p.image_url)} /> :
+      {hasImage ? <img src={p.image_url} alt={`${p.title} project preview`} loading="lazy" decoding="async" onError={() => setFailedSrc(p.image_url)} /> :
         <span className="shot-fallback" aria-hidden="true"><b>{p.title}</b><small>Project preview</small></span>}
       {big && hasImage && <button className="shot-zoom" type="button" aria-label={`View ${p.title} preview full screen`} onClick={(event) => { triggerRef.current = event.currentTarget; setZoom(true); }}><Icon n="expand" /></button>}
     </div>

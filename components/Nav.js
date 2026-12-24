@@ -92,7 +92,7 @@ export default function Nav({ personal = false }) {
     b.addEventListener('transitionend', te); b.addEventListener('pointermove', pm);
     return () => { removeEventListener('scroll', sc); removeEventListener('resize', pos); removeEventListener('load', pos); b.removeEventListener('transitionend', te); b.removeEventListener('pointermove', pm); };
   }, [path, activeHash]);
-  const brand = personal ? <><span className="personal-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M57 9 83 24Q89 27.5 89 34v32q0 6.5-6 10L57 91q-7 4-14 0L17 76q-6-3.5-6-10V34q0-6.5 6-10L43 9q7-4 14 0Z" /></svg><b>HT</b></span><span className="personal-brand-copy"><strong>Humphrey Tuva Ngalla</strong><small>Software Engineer</small></span></> : <img className="logo" alt="Tuva Labs" src={LOGO} fetchPriority="high" />;
+  const brand = personal ? <><span className="personal-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M57 9 83 24Q89 27.5 89 34v32q0 6.5-6 10L57 91q-7 4-14 0L17 76q-6-3.5-6-10V34q0-6.5 6-10L43 9q7-4 14 0Z" /></svg><b>HT</b></span><span className="personal-brand-copy"><strong>Humphrey Tuva Ngalla</strong><small>Software Engineer</small></span></> : <img className="logo" alt="TUVA LABS logo" src={LOGO} fetchPriority="high" />;
   const email = personal ? SITE.personalEmail : SITE.email;
   return (<>
     <nav className="top" ref={top}>
@@ -110,7 +110,7 @@ export default function Nav({ personal = false }) {
     <div className={'dim nav-dim' + (menu ? ' o' : '')} onClick={() => { setMenu(false); menuButton.current?.focus(); }} />
     <div id="mobile-navigation" ref={menuSheet} className={'sheet nav-sheet' + (menu ? ' o' : '')} role="dialog" aria-modal={menu} aria-label="Site navigation" inert={!menu}>
       <div className="nav-sheet-head">
-        {personal ? <div className="personal-sheet-brand">{brand}</div> : <img className="logo" alt="" src={LOGO} />}
+        {personal ? <div className="personal-sheet-brand">{brand}</div> : <img className="logo" alt="TUVA LABS logo" src={LOGO} />}
         <button className="nav-sheet-close" type="button" aria-label="Close menu" onClick={() => { setMenu(false); menuButton.current?.focus(); }}><Icon n="x" /></button>
       </div>
       <div className="mlinks">

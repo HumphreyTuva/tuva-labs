@@ -7,7 +7,7 @@ import Testimonials from '@/components/Testimonials';
 import Icon from '@/components/Icon';
 import PageJsonLd from '@/components/PageJsonLd';
 import { SITE } from '@/lib/config';
-const HOME_DESCRIPTION = 'TUVA LABS is a Nairobi software engineering and digital solutions company building custom websites, web and mobile applications, desktop software, APIs and business automation for organisations in Kenya and beyond.';
+const HOME_DESCRIPTION = SITE.description;
 export const revalidate = 300;
 export default async function Home() {
   const all = await getProjects();
@@ -22,7 +22,7 @@ export default async function Home() {
     <section className="hero">
       <picture className="hero-media">
         <source media="(min-width: 820px)" srcSet="/hero/hero.webp" />
-        <img src="/hero/hero-mobile.webp" alt="" fetchPriority="high" />
+        <img src="/hero/hero-mobile.webp" alt="Digital solutions for businesses by TUVA LABS" fetchPriority="high" />
       </picture>
       <div className="wrap"><div className="in">
         <div className="eyebrow">Software engineering · Digital solutions</div>

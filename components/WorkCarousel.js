@@ -104,7 +104,7 @@ export default function WorkCarousel({ projects, hrefBase = '/projects' }) {
                 <Image
                   className="wcard-image"
                   src={project.image_url}
-                  alt=""
+                  alt={`${project.title} project preview`}
                   width={640}
                   height={360}
                   sizes={optimizable ? '(max-width: 819px) 88vw, 620px' : undefined}
